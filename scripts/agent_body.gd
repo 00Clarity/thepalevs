@@ -17,11 +17,14 @@ var body_material: StandardMaterial3D
 var tint_timer: float = 0.0
 const TINT_INTERVAL: float = 1.0
 
+var _base_move_speed: float = 3.5
+
 
 func initialize(agent_data: AgentData, world_ref: WorldManager) -> void:
 	data = agent_data
 	world = world_ref
 	global_position = data.position
+	_base_move_speed = move_speed
 
 	mesh_instance = find_child("MeshInstance3D", false, false) as MeshInstance3D
 	if mesh_instance != null:
@@ -49,6 +52,19 @@ func _physics_process(delta: float) -> void:
 		return
 	if not data.is_alive:
 		return
+
+	data.age += delta
+	if data.age > data.max_age:
+		world.start_agent_death(data.id, true)
+		return
+
+	if not data.elderly_debuff_applied and data.age > data.max_age * 0.7:
+		data.elderly_debuff_applied = true
+		data.max_health *= 0.8
+		data.health = minf(data.health, data.max_health)
+		_base_move_speed *= 0.8
+
+	move_speed = _base_move_speed
 
 	# Sync position back to logical state
 	data.position = global_position
@@ -102,6 +118,10 @@ func reevaluate_action() -> void:
 			var pos_a = world.get_agent_position(choice.target_id)
 			if pos_a != null:
 				nav_agent.target_position = pos_a
+		"attack_wall":
+			var wp = world.get_wall_position(choice.target_id)
+			if wp != null:
+				nav_agent.target_position = wp as Vector3
 
 
 func play_death_visual() -> void:
@@ -178,3 +198,8 @@ func execute_current_action(delta: float) -> void:
 				var other: AgentData = world.get_agent_data(data.current_target_id)
 				if other != null and global_position.distance_to(other.position) <= 15.0:
 					world.apply_melee_attack(data.id, data.current_target_id)
+		"attack_wall":
+			if nav_agent.is_navigation_finished():
+				var wp = world.get_wall_position(data.current_target_id)
+				if wp != null and global_position.distance_to(wp as Vector3) <= 15.0:
+					world.apply_wall_attack(data.id, data.current_target_id)

@@ -2,9 +2,29 @@ extends NavigationRegion3D
 
 ## Builds a walkable navmesh from StaticBody3D / MeshInstance3D children (Godot 4.6 bake pipeline).
 
+var _rebake_queued: bool = false
+
 
 func _ready() -> void:
 	call_deferred("_deferred_bake")
+
+
+## Debounced rebake after walls spawn/destroy (WorldManager calls once per frame max).
+func request_rebake() -> void:
+	if _rebake_queued:
+		return
+	_rebake_queued = true
+	call_deferred("_deferred_rebake")
+
+
+func _deferred_rebake() -> void:
+	_rebake_queued = false
+	if not is_inside_tree():
+		return
+	var nm: NavigationMesh = navigation_mesh
+	if nm == null:
+		return
+	bake_navigation_mesh(false)
 
 
 func _deferred_bake() -> void:

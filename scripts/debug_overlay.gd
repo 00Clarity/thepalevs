@@ -12,6 +12,7 @@ var font: Font
 const HUD_TEXT := Color(0.98, 0.88, 0.12, 1.0)
 const HUD_OUTLINE := Color(0.02, 0.02, 0.05, 0.92)
 const PANEL_TEXT := Color(0.96, 0.96, 0.98, 1.0)
+const TERRITORY_SEGMENTS: int = 32
 
 
 func _draw_hud_string(pos: Vector2, text: String, font_size: int, fg: Color) -> void:
@@ -57,6 +58,24 @@ func _process(_delta: float) -> void:
 func _draw() -> void:
 	if world_manager == null or camera == null:
 		return
+
+	# Territory rings (ground plane, faction color @ 40% alpha)
+	var rings: Array = world_manager.get_territory_overlay_rings()
+	for entry in rings:
+		if entry is Dictionary:
+			var cen: Vector3 = entry["centroid"] as Vector3
+			var rad: float = float(entry["radius"])
+			var col: Color = entry["color"] as Color
+			for i in range(TERRITORY_SEGMENTS):
+				var a0: float = TAU * float(i) / float(TERRITORY_SEGMENTS)
+				var a1: float = TAU * float(i + 1) / float(TERRITORY_SEGMENTS)
+				var p0: Vector3 = cen + Vector3(cos(a0) * rad, 0.1, sin(a0) * rad)
+				var p1: Vector3 = cen + Vector3(cos(a1) * rad, 0.1, sin(a1) * rad)
+				if camera.is_position_behind(p0) and camera.is_position_behind(p1):
+					continue
+				var s0: Vector2 = camera.unproject_position(p0)
+				var s1: Vector2 = camera.unproject_position(p1)
+				draw_line(s0, s1, col, 2.0)
 
 	# Instructions
 	_draw_hud_string(Vector2(10, 20), "Hover an agent for details", 14, HUD_TEXT)

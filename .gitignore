@@ -19,3 +19,7 @@ mono_crash.*.json
 
 # Local headless capture logs
 headless_*.log
+
+# Ad-hoc desktop screenshots
+Screenshot*.png
+Screenshot*.import

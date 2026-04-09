@@ -26,8 +26,22 @@ var position: Vector3 = Vector3.ZERO
 
 # Faction: union-find root id when in a multi-agent clique (mutual affection), else -1.
 var faction_id: int = -1
+var max_health: float = 100.0
 var health: float = 100.0
 var is_alive: bool = true
+
+# Aging (sim seconds)
+var age: float = 0.0
+## Lifespan cap; randomized at spawn (typically 180–240s).
+var max_age: float = 200.0
+## One-shot flags for elderly modifiers
+var elderly_debuff_applied: bool = false
+
+# Reproduction (sim seconds)
+var last_reproduction_time: float = -10000.0
+
+# Completed shelter this agent treats as home (-1 = none)
+var home_site_id: int = -1
 
 # What the agent is currently doing
 var current_action: String = "wander"
@@ -39,8 +53,14 @@ var carrying: String = "none"
 # Relationships - keyed by other agent's id, value is affection (-100..100)
 var relationships: Dictionary = {}
 
+## Known reputation from witnessed events etc. (-100..100)
+var reputation: Dictionary = {}
+
 ## Rate limit for create_build_site eligibility (world_manager.should_start_build_site).
 var last_build_site_attempt: float = 0.0
+
+## Throttle melee / wall strikes (sim time seconds).
+var last_melee_strike_sim_time: float = -1000.0
 
 # Memory - last 10 significant events
 var memory: Array = []
@@ -60,6 +80,15 @@ func get_affection(other_id: int) -> float:
 func modify_affection(other_id: int, delta: float) -> void:
 	var current: float = get_affection(other_id)
 	relationships[other_id] = clamp(current + delta, -100.0, 100.0)
+
+
+func get_reputation(target_agent_id: int) -> float:
+	return reputation.get(target_agent_id, 0.0)
+
+
+func modify_reputation(target_agent_id: int, delta: float) -> void:
+	var current: float = get_reputation(target_agent_id)
+	reputation[target_agent_id] = clamp(current + delta, -100.0, 100.0)
 
 
 func has_memory_containing(substr: String) -> bool:

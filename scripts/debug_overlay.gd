@@ -42,7 +42,11 @@ func _process(_delta: float) -> void:
 	if result.has("collider"):
 		var body = result.collider
 		if body is AgentBody:
-			hovered_agent = body.data
+			var ad: AgentData = body.data
+			if ad != null and ad.is_alive:
+				hovered_agent = ad
+			else:
+				hovered_agent = null
 		else:
 			hovered_agent = null
 	else:
@@ -59,6 +63,8 @@ func _draw() -> void:
 
 	# Agent name labels above heads
 	for a in world_manager.agents.values():
+		if not a.is_alive:
+			continue
 		var screen_pos: Vector2 = camera.unproject_position(a.position + Vector3(0, 2, 0))
 		if camera.is_position_behind(a.position):
 			continue
@@ -76,7 +82,7 @@ func _draw() -> void:
 		y += 20
 		draw_string(font, Vector2(panel_pos.x + 10, y), "Personality: soc %.2f ind %.2f agg %.2f cau %.2f" % [a.sociability, a.industriousness, a.aggression, a.caution], HORIZONTAL_ALIGNMENT_LEFT, -1, 11, PANEL_TEXT)
 		y += 16
-		draw_string(font, Vector2(panel_pos.x + 10, y), "Needs: hunger %.0f  rest %.0f  social %.0f" % [a.hunger, a.rest, a.social], HORIZONTAL_ALIGNMENT_LEFT, -1, 11, PANEL_TEXT)
+		draw_string(font, Vector2(panel_pos.x + 10, y), "Health: %.0f  Needs: hunger %.0f  rest %.0f  social %.0f" % [a.health, a.hunger, a.rest, a.social], HORIZONTAL_ALIGNMENT_LEFT, -1, 11, PANEL_TEXT)
 		y += 16
 		draw_string(font, Vector2(panel_pos.x + 10, y), "Action: " + a.current_action + "  Carrying: " + a.carrying, HORIZONTAL_ALIGNMENT_LEFT, -1, 11, PANEL_TEXT)
 		y += 24

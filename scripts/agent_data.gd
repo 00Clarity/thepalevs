@@ -24,6 +24,11 @@ var social: float = 100.0
 # Position in world space. Updated by AgentBody when bodied.
 var position: Vector3 = Vector3.ZERO
 
+# Faction: union-find root id when in a multi-agent clique (mutual affection), else -1.
+var faction_id: int = -1
+var health: float = 100.0
+var is_alive: bool = true
+
 # What the agent is currently doing
 var current_action: String = "wander"
 var current_target_id: int = -1
@@ -55,3 +60,12 @@ func get_affection(other_id: int) -> float:
 func modify_affection(other_id: int, delta: float) -> void:
 	var current: float = get_affection(other_id)
 	relationships[other_id] = clamp(current + delta, -100.0, 100.0)
+
+
+func has_memory_containing(substr: String) -> bool:
+	for entry in memory:
+		if entry is Dictionary and entry.has("description"):
+			var desc: String = str(entry.description)
+			if desc.find(substr) >= 0:
+				return true
+	return false

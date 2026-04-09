@@ -1,0 +1,15 @@
+[gd_scene load_steps=3 format=3 uid="uid://d4m9woodsource001"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_brown"]
+albedo_color = Color(0.45, 0.28, 0.12, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_wood"]
+top_radius = 0.25
+bottom_radius = 0.25
+height = 0.8
+
+[node name="WoodSource" type="Node3D"]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+material_override = SubResource("StandardMaterial3D_brown")
+mesh = SubResource("CylinderMesh_wood")

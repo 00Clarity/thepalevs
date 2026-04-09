@@ -1,0 +1,14 @@
+[gd_scene load_steps=3 format=3 uid="uid://c8k2foodsource001"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_red"]
+albedo_color = Color(1, 0.2, 0.2, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_food"]
+radius = 0.35
+height = 0.7
+
+[node name="FoodSource" type="Node3D"]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+material_override = SubResource("StandardMaterial3D_red")
+mesh = SubResource("SphereMesh_food")

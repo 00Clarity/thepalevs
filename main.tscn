@@ -1,0 +1,62 @@
+[gd_scene format=3 uid="uid://d3nv1f471glow"]
+
+[ext_resource type="PackedScene" uid="uid://c1ibsaekbmgm7" path="res://prefabs/agent.tscn" id="1_ag"]
+[ext_resource type="PackedScene" uid="uid://6d5814xhg3d1" path="res://prefabs/food_source.tscn" id="2_fd"]
+[ext_resource type="PackedScene" uid="uid://b6r1nvd8kx681" path="res://prefabs/wood_source.tscn" id="3_wd"]
+[ext_resource type="PackedScene" uid="uid://c5ts47xbu5l4k" path="res://prefabs/build_site.tscn" id="4_bs"]
+[ext_resource type="Script" uid="uid://doskd2hs12i3e" path="res://scripts/world_manager.gd" id="5_wm"]
+[ext_resource type="Script" uid="uid://bd0qfitsw8bfi" path="res://scripts/debug_overlay.gd" id="6_db"]
+[ext_resource type="Script" uid="uid://cq7c384kwm3q2" path="res://scripts/fly_camera.gd" id="7_fc"]
+[ext_resource type="Script" uid="uid://biu6hl1fnwyoe" path="res://scripts/nav_region_bake.gd" id="8_nav"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_7dm0k"]
+size = Vector2(100, 100)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ground"]
+size = Vector3(100, 0.2, 100)
+
+[node name="Node3D" type="Node3D" unique_id=576871555]
+
+[node name="NavigationRegion3D" type="NavigationRegion3D" parent="." unique_id=766829738]
+script = ExtResource("8_nav")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="NavigationRegion3D" unique_id=1678500386]
+mesh = SubResource("PlaneMesh_7dm0k")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="NavigationRegion3D" unique_id=1000953642]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/StaticBody3D" unique_id=57364415]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
+shape = SubResource("BoxShape3D_ground")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1503224242]
+transform = Transform3D(0.8660254, 0.38302222, -0.32139382, 0, 0.64278764, 0.76604444, 0.5, -0.66341394, 0.5566704, 0, 0, 0)
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=2109441822]
+transform = Transform3D(-0.026369952, 0.38006595, -0.92458344, -0.014854956, 0.92465395, 0.38051865, 0.999542, 0.02376893, -0.018737197, -3.3862598, 1.8590467, 0)
+current = true
+fov = 55.0
+script = ExtResource("7_fc")
+
+[node name="WorldManager" type="Node3D" parent="." unique_id=2031409731]
+script = ExtResource("5_wm")
+agent_scene = ExtResource("1_ag")
+food_source_scene = ExtResource("2_fd")
+wood_source_scene = ExtResource("3_wd")
+build_site_scene = ExtResource("4_bs")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1423204657]
+layer = 128
+
+[node name="DebugOverlay" type="Control" parent="CanvasLayer" unique_id=720804983]
+z_index = 100
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("6_db")
+world_manager = NodePath("../WorldManager")
+camera = NodePath("../Camera3D")

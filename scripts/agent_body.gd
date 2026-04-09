@@ -47,6 +47,8 @@ func update_faction_visual() -> void:
 func _physics_process(delta: float) -> void:
 	if data == null:
 		return
+	if not data.is_alive:
+		return
 
 	# Sync position back to logical state
 	data.position = global_position
@@ -75,7 +77,6 @@ func reevaluate_action() -> void:
 	var choice: Dictionary = UtilityAI.choose_action(data, world)
 	data.current_action = choice.action
 	data.current_target_id = choice.target_id
-	print(data.agent_name, " -> ", choice.action)
 
 	match choice.action:
 		"gather":
@@ -97,6 +98,31 @@ func reevaluate_action() -> void:
 			nav_agent.target_position = wander_target
 		"rest", "eat":
 			nav_agent.target_position = global_position
+		"attack":
+			var pos_a = world.get_agent_position(choice.target_id)
+			if pos_a != null:
+				nav_agent.target_position = pos_a
+
+
+func play_death_visual() -> void:
+	set_physics_process(false)
+	collision_layer = 0
+	collision_mask = 0
+	for ch in get_children():
+		if ch is CollisionShape3D:
+			(ch as CollisionShape3D).disabled = true
+	var tw: Tween = create_tween()
+	tw.set_parallel(true)
+	tw.tween_property(self, "scale", Vector3(0.01, 0.01, 0.01), 0.5).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	if body_material != null:
+		var c0: Color = body_material.albedo_color
+		body_material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+		tw.tween_method(
+			func (alpha: float) -> void:
+				body_material.albedo_color = Color(c0.r, c0.g, c0.b, alpha),
+			c0.a, 0.0, 0.5
+		)
+	tw.chain().tween_callback(queue_free)
 
 
 func move_along_path(delta: float) -> void:
@@ -147,3 +173,8 @@ func execute_current_action(delta: float) -> void:
 					var c: AgentData = world.get_agent_data(c_id)
 					if c != null:
 						c.modify_affection(data.id, 5.0)
+		"attack":
+			if nav_agent.is_navigation_finished():
+				var other: AgentData = world.get_agent_data(data.current_target_id)
+				if other != null and global_position.distance_to(other.position) <= 15.0:
+					world.apply_melee_attack(data.id, data.current_target_id)

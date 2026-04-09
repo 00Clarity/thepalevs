@@ -8,6 +8,8 @@ extends RefCounted
 
 static func choose_action(agent: AgentData, world) -> Dictionary:
 	var best: Dictionary = {"action": "wander", "score": 0.0, "target_id": -1}
+	if not agent.is_alive:
+		return best
 
 	# EAT - only if carrying food
 	if agent.carrying == "food":
@@ -50,6 +52,19 @@ static func choose_action(agent: AgentData, world) -> Dictionary:
 	var nearest_agent: int = world.find_nearest_agent(agent.id, agent.position)
 	if nearest_agent >= 0 and social_score > best.score:
 		best = {"action": "socialize", "score": social_score, "target_id": nearest_agent}
+
+	# ATTACK - cross-faction only; juiced base so combat is visible in short test runs
+	if agent.carrying == "none":
+		var atk_tid: int = world.find_nearest_attack_target(agent.id, agent.position)
+		if atk_tid >= 0:
+			var other: AgentData = world.get_agent_data(atk_tid)
+			if other != null:
+				var grudge_bonus: float = 30.0 if agent.has_memory_containing("Attack") else 0.0
+				var atk_score: float = (
+					80.0 + (100.0 - other.health) * 0.3 + agent.aggression * 40.0 + grudge_bonus
+				)
+				if atk_score > best.score:
+					best = {"action": "attack", "score": atk_score, "target_id": atk_tid}
 
 	# BUILD - if carrying wood and there's an active build site
 	if agent.carrying == "wood":

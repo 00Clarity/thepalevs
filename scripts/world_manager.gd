@@ -23,29 +23,30 @@ var resources: Dictionary = {}       # id -> resource dict
 var build_sites: Dictionary = {}    # id -> build_site dict
 var next_id: int = 1
 
-## Faction tint per agent (mutual affection > 40, transitive). Updated every 2s.
-var _faction_colors: Dictionary = {} # agent_id -> Color
+## Faction tint (mutual affection > threshold, transitive). Recomputed every 3s.
+var _faction_colors: Dictionary = {} # agent_id -> Color (rebuilt each recompute)
+## Persistent color per faction_id (clique root); pruned when no clique uses that id.
+var _faction_color_assignments: Dictionary = {} # faction_id -> Color
+## Hues for active assignments — used to keep new factions visually separated on the wheel.
+var _faction_assignment_hues: Dictionary = {} # faction_id -> float in [0, 1)
 var _faction_tick: float = 0.0
-const FACTION_RECOMPUTE_INTERVAL: float = 2.0
+const FACTION_RECOMPUTE_INTERVAL: float = 3.0
 
 var _diag_tick: float = 0.0
 const DIAG_INTERVAL: float = 5.0
 var _sim_time_total: float = 0.0
-const MUTUAL_FACTION_THRESHOLD: float = 40.0
+const MUTUAL_FACTION_THRESHOLD: float = 30.0
+
+var combat_attacks_total: int = 0
+var deaths_total: int = 0
+var shelters_completed: int = 0
+var _final_metrics_printed: bool = false
 
 const FACTION_LONER_COLOR := Color(0.82, 0.82, 0.86)
-const FACTION_PALETTE: Array[Color] = [
-	Color(0.90, 0.18, 0.14),
-	Color(0.12, 0.53, 0.90),
-	Color(0.16, 0.72, 0.22),
-	Color(0.96, 0.78, 0.10),
-	Color(0.58, 0.12, 0.65),
-	Color(0.98, 0.48, 0.0),
-	Color(0.0, 0.62, 0.68),
-	Color(0.82, 0.09, 0.38),
-	Color(0.40, 0.26, 0.20),
-	Color(0.22, 0.29, 0.67),
-]
+const FACTION_HSV_S: float = 1.0
+const FACTION_HSV_V: float = 0.85
+const FACTION_HUE_MIN_SEP: float = 0.08
+const FACTION_HUE_MAX_ATTEMPTS: int = 10
 
 const NAME_POOL: Array = [
 	"Bram", "Mira", "Cael", "Esra", "Joren", "Lyse", "Toma", "Veda",
@@ -84,27 +85,56 @@ func _print_sim_diagnostic() -> void:
 		"========== SIM DIAGNOSTIC (sim_time=%.2fs wall_clock=%.1fs frames=%d) =========="
 		% [_sim_time_total, t_wall, Engine.get_process_frames()]
 	)
-	print("[agents] count=%d" % agents.size())
+	var alive_n: int = 0
+	for a in agents.values():
+		if a.is_alive:
+			alive_n += 1
+	print("[agents] data_entries=%d alive=%d" % [agents.size(), alive_n])
 	var action_counts: Dictionary = {
-		"wander": 0, "gather": 0, "eat": 0, "rest": 0, "socialize": 0, "build": 0, "_other": 0
+		"wander": 0, "gather": 0, "eat": 0, "rest": 0, "socialize": 0, "build": 0, "attack": 0, "_other": 0
 	}
 	for a in agents.values():
+		if not a.is_alive:
+			continue
 		var act: String = a.current_action
 		if action_counts.has(act):
 			action_counts[act] = action_counts[act] + 1
 		else:
 			action_counts["_other"] = action_counts["_other"] + 1
 	print(
-		"[actions] wander=%d gather=%d eat=%d rest=%d socialize=%d build=%d other=%d"
+		"[actions] wander=%d gather=%d eat=%d rest=%d socialize=%d build=%d attack=%d other=%d"
 		% [
 			action_counts["wander"], action_counts["gather"], action_counts["eat"],
 			action_counts["rest"], action_counts["socialize"], action_counts["build"],
-			action_counts["_other"]
+			action_counts["attack"], action_counts["_other"]
 		]
 	)
+	print(
+		"[combat] melee_hits=%d deaths_total=%d shelters_completed=%d"
+		% [combat_attacks_total, deaths_total, shelters_completed]
+	)
+	var faction_cliques: int = 0
+	var largest_faction: int = 0
+	var seen_f: Dictionary = {}
+	for a in agents.values():
+		if not a.is_alive or a.faction_id < 0:
+			continue
+		if seen_f.has(a.faction_id):
+			continue
+		seen_f[a.faction_id] = true
+		var sz: int = 0
+		for b in agents.values():
+			if b.is_alive and b.faction_id == a.faction_id:
+				sz += 1
+		if sz >= 2:
+			faction_cliques += 1
+			largest_faction = maxi(largest_faction, sz)
+	print("[factions] cliques(size>=2)=%d largest_member_count=%d" % [faction_cliques, largest_faction])
 	var directed_edges: int = 0
 	var max_affection: float = 0.0
 	for a in agents.values():
+		if not a.is_alive:
+			continue
 		for other_id in a.relationships:
 			directed_edges += 1
 			max_affection = maxf(max_affection, a.relationships[other_id])
@@ -137,6 +167,8 @@ func _print_sim_diagnostic() -> void:
 	var crit_parts: PackedStringArray = PackedStringArray()
 	const EPS: float = 0.0001
 	for a in agents.values():
+		if not a.is_alive:
+			continue
 		var pegged: PackedStringArray = PackedStringArray()
 		if a.hunger <= EPS:
 			pegged.append("hunger")
@@ -163,10 +195,62 @@ func _faction_union(parent: Dictionary, a: int, b: int) -> void:
 		parent[rb] = ra
 
 
+func _hue_circular_distance(a: float, b: float) -> float:
+	var d: float = absf(a - b)
+	return minf(d, 1.0 - d)
+
+
+func _existing_assignment_hues_excluding(exclude_fid: int) -> Array[float]:
+	var out: Array[float] = []
+	for k in _faction_assignment_hues.keys():
+		if k == exclude_fid:
+			continue
+		out.append(_faction_assignment_hues[k] as float)
+	return out
+
+
+func _pick_new_faction_hue(exclude_fid: int) -> float:
+	var taken: Array[float] = _existing_assignment_hues_excluding(exclude_fid)
+	for _attempt in FACTION_HUE_MAX_ATTEMPTS:
+		var h: float = randf()
+		var ok: bool = true
+		for th: float in taken:
+			if _hue_circular_distance(h, th) < FACTION_HUE_MIN_SEP:
+				ok = false
+				break
+		if ok:
+			return h
+	return randf()
+
+
+func _ensure_faction_color_assigned(fid: int) -> void:
+	if _faction_color_assignments.has(fid):
+		return
+	var h: float = _pick_new_faction_hue(fid)
+	var c: Color = Color.from_hsv(h, FACTION_HSV_S, FACTION_HSV_V, 1.0)
+	_faction_color_assignments[fid] = c
+	_faction_assignment_hues[fid] = h
+
+
+func _prune_faction_color_assignments(active_faction_ids: Array) -> void:
+	var active: Dictionary = {}
+	for x in active_faction_ids:
+		active[x as int] = true
+	for k in _faction_color_assignments.keys():
+		if not active.has(k):
+			_faction_color_assignments.erase(k)
+			_faction_assignment_hues.erase(k)
+
+
 func _recompute_factions() -> void:
 	_faction_colors.clear()
-	var ids: Array = agents.keys()
+	var ids: Array = []
+	for id in agents.keys():
+		var ad: AgentData = agents[id]
+		if ad.is_alive:
+			ids.append(id)
 	if ids.is_empty():
+		_prune_faction_color_assignments([])
 		return
 	var parent: Dictionary = {}
 	for id in ids:
@@ -188,17 +272,25 @@ func _recompute_factions() -> void:
 		groups[r].append(id)
 	var roots: Array = groups.keys()
 	roots.sort()
-	var palette_i: int = 0
+	var active_fids: Array = []
+	for root in roots:
+		var members: Array = groups[root]
+		if members.size() >= 2:
+			active_fids.append(root as int)
+	_prune_faction_color_assignments(active_fids)
 	for root in roots:
 		var members: Array = groups[root]
 		if members.size() < 2:
 			for mid in members:
 				_faction_colors[mid] = FACTION_LONER_COLOR
+				agents[mid].faction_id = -1
 		else:
-			var c: Color = FACTION_PALETTE[palette_i % FACTION_PALETTE.size()]
-			palette_i += 1
+			var fid: int = root
+			_ensure_faction_color_assigned(fid)
+			var c: Color = _faction_color_assignments[fid] as Color
 			for mid in members:
 				_faction_colors[mid] = c
+				agents[mid].faction_id = fid
 
 
 func get_faction_color(agent_id: int) -> Color:
@@ -296,10 +388,29 @@ func find_nearest_agent(exclude_id: int, from: Vector3) -> int:
 	var best_dist: float = INF
 	var best_id: int = -1
 	for a in agents.values():
-		if a.id == exclude_id:
+		if not a.is_alive or a.id == exclude_id:
 			continue
 		var d: float = from.distance_squared_to(a.position)
 		if d < best_dist:
+			best_dist = d
+			best_id = a.id
+	return best_id
+
+
+func find_nearest_attack_target(from_id: int, from_pos: Vector3, max_range: float = 15.0) -> int:
+	var self_d: AgentData = agents.get(from_id)
+	if self_d == null or not self_d.is_alive or self_d.faction_id < 0:
+		return -1
+	var max_sq: float = max_range * max_range
+	var best_dist: float = INF
+	var best_id: int = -1
+	for a in agents.values():
+		if not a.is_alive or a.id == from_id:
+			continue
+		if a.faction_id < 0 or a.faction_id == self_d.faction_id:
+			continue
+		var d: float = from_pos.distance_squared_to(a.position)
+		if d <= max_sq and d < best_dist:
 			best_dist = d
 			best_id = a.id
 	return best_id
@@ -311,6 +422,8 @@ func find_build_site_for_agent(agent_id: int) -> int:
 		if not s.complete and agent_id in s.contributors:
 			return s.id
 	# Otherwise nearest incomplete
+	if not agents.has(agent_id):
+		return -1
 	var agent: AgentData = agents[agent_id]
 	var best_dist: float = INF
 	var best_id: int = -1
@@ -363,6 +476,8 @@ func create_build_site(agent: AgentData) -> int:
 		"wood_needed": wood_per_shelter, "wood_contributed": 0,
 		"complete": false, "contributors": []
 	}
+	if node.has_method("set_opacity"):
+		node.set_opacity(0.25)
 	agent.record_memory("Started building shelter")
 	return id
 
@@ -405,19 +520,20 @@ func contribute_wood_to_build_site(site_id: int, agent_id: int) -> void:
 	s.wood_contributed += 1
 	if not agent_id in s.contributors:
 		s.contributors.append(agent_id)
+	var node_bs: Node = s.node
+	if node_bs != null and node_bs.has_method("set_opacity"):
+		var frac: float = clampf(float(s.wood_contributed) / float(s.wood_needed), 0.0, 1.0)
+		node_bs.set_opacity(lerpf(0.25, 0.95, frac))
 	if s.wood_contributed >= s.wood_needed:
 		s.complete = true
+		shelters_completed += 1
 		var names := PackedStringArray()
 		for c_id in s.contributors:
-			names.append(agents[c_id].agent_name)
+			if agents.has(c_id):
+				names.append(agents[c_id].agent_name)
 		print("Shelter ", s.id, " completed by ", ", ".join(names))
-		# Visual: tint the build site green
-		if s.node != null:
-			var mesh_inst: MeshInstance3D = s.node.find_child("MeshInstance3D", true, false) as MeshInstance3D
-			if mesh_inst and mesh_inst.mesh:
-				var mat: StandardMaterial3D = StandardMaterial3D.new()
-				mat.albedo_color = Color(0.3, 0.9, 0.3)
-				mesh_inst.material_override = mat
+		if node_bs != null and node_bs.has_method("mark_complete"):
+			node_bs.mark_complete()
 
 
 func get_build_site_contributors(site_id: int) -> Array:
@@ -434,7 +550,9 @@ func get_resource_position(id: int):
 
 func get_agent_position(id: int):
 	if agents.has(id):
-		return agents[id].position
+		var ad: AgentData = agents[id]
+		if ad.is_alive:
+			return ad.position
 	return null
 
 
@@ -446,5 +564,64 @@ func get_build_site_position(id: int):
 
 func get_agent_data(id: int) -> AgentData:
 	if agents.has(id):
-		return agents[id]
+		var ad: AgentData = agents[id]
+		if ad.is_alive:
+			return ad
 	return null
+
+
+func apply_melee_attack(attacker_id: int, victim_id: int) -> void:
+	var att: AgentData = agents.get(attacker_id)
+	var vic: AgentData = agents.get(victim_id)
+	if att == null or vic == null or not att.is_alive or not vic.is_alive:
+		return
+	const DMG: float = 28.0
+	vic.health -= DMG
+	combat_attacks_total += 1
+	att.modify_affection(victim_id, -15.0)
+	vic.modify_affection(attacker_id, -25.0)
+	att.record_memory("Attacked " + vic.agent_name)
+	vic.record_memory("Attack from " + att.agent_name)
+	if vic.health <= 0.0:
+		vic.health = 0.0
+		start_agent_death(victim_id)
+
+
+func start_agent_death(agent_id: int) -> void:
+	var d: AgentData = agents.get(agent_id)
+	if d == null or not d.is_alive:
+		return
+	d.is_alive = false
+	var body: AgentBody = bodies.get(agent_id)
+	bodies.erase(agent_id)
+	deaths_total += 1
+	_schedule_agent_data_removal(agent_id, 10.0)
+	if body != null:
+		body.play_death_visual()
+
+
+func _schedule_agent_data_removal(agent_id: int, delay_sec: float) -> void:
+	var tw: SceneTreeTimer = get_tree().create_timer(delay_sec)
+	tw.timeout.connect(
+		func () -> void:
+			if agents.has(agent_id):
+				agents.erase(agent_id)
+			_faction_colors.erase(agent_id)
+	)
+
+
+func _exit_tree() -> void:
+	if _final_metrics_printed:
+		return
+	_final_metrics_printed = true
+	var alive_n: int = 0
+	var max_aff: float = 0.0
+	for a in agents.values():
+		if a.is_alive:
+			alive_n += 1
+		for v in a.relationships.values():
+			max_aff = maxf(max_aff, v)
+	print("========== FINAL METRICS (sim_time=%.2fs frames=%d) ==========" % [_sim_time_total, Engine.get_process_frames()])
+	print("alive_agents=%d data_entries=%d" % [alive_n, agents.size()])
+	print("combat_melee_hits=%d deaths_total=%d shelters_completed=%d max_affection=%.2f" % [combat_attacks_total, deaths_total, shelters_completed, max_aff])
+	print("========== END FINAL METRICS ==========")

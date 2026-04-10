@@ -25,7 +25,7 @@ const _BanditPersonality = preload("res://scripts/bandit.gd")
 @export var wall_gate_scene: PackedScene
 @export var animal_deer_scene: PackedScene
 @export var bandit_spawn_position: Vector3 = Vector3(28.0, 0.5, 28.0)
-@export var bandit_count: int = 3
+@export var bandit_count: int = 0
 
 var agents: Dictionary = {}          # id -> AgentData
 var bodies: Dictionary = {}        # id -> AgentBody node
@@ -49,6 +49,12 @@ var _workshop_start_cooldown_wall_sec: Dictionary = {}
 var _workshop_prioritized_log_sim_by_faction: Dictionary = {}
 ## First completed storehouse per civilizational faction (town center).
 var _faction_town_center_site_id: Dictionary = {}
+## Mean member position when faction first forms; used for merge resistance until town center exists.
+var _faction_origin_position: Dictionary = {}
+## { aggression, industriousness, sociability, caution } in [0,1]; born at formation, blended on merge.
+var _faction_archetype: Dictionary = {}
+## Sim time when faction identity was first recorded (birth or merge into this fid).
+var _faction_formed_sim_time: Dictionary = {}
 
 var _nav_region: NavigationRegion3D = null
 var _nav_rebake_pending: bool = false
@@ -76,16 +82,26 @@ var _sim_time_total: float = 0.0
 const MUTUAL_FACTION_THRESHOLD: float = 30.0
 ## Hysteresis: mutual edges stay until both directions fall below this (prevents flicker near 30).
 const MUTUAL_FACTION_BREAK_THRESHOLD: float = 20.0
+## Distant settlements (both have completed town centers & centers > this apart) need stronger bonds to merge.
+const MERGE_RESIST_TOWN_CENTER_DISTANCE: float = 40.0
+## Cluster-of-origin anchors (until town center); rougher than TC distance.
+const MERGE_RESIST_ORIGIN_DISTANCE: float = 35.0
+const MERGE_RESIST_ARCHETYPE_DISTANCE: float = 1.2
+const MERGE_RESIST_AFFECTION_THRESHOLD: float = 60.0
 
 ## Tuned for short runs (user spec)
 const REPRO_MIN_AGE: float = 15.0
 const REPRO_COOLDOWN: float = 30.0
 const REPRO_MUTUAL_AFFECTION: float = 70.0
+## Newborns get mutual affection with parents and factionmates so _recompute_factions keeps them in the clique (was loner with empty relationships).
+const CHILD_FACTION_ALLEGIANCE_START: float = 50.0
 const POPULATION_CAP: int = 40
 ## Hunger at or below this counts as starving; after STARVATION_TIME_LIMIT consecutive sim seconds, death.
 const STARVATION_HUNGER_THRESHOLD: float = 15.0
 const STARVATION_TIME_LIMIT: float = 42.0
 const MELEE_STRIKE_INTERVAL: float = 0.5
+## Utility AI action commitment (sim seconds) for hunt/build/craft/deposit/withdraw.
+const ACTION_COMMITMENT_DURATION_SEC: float = 5.0
 ## Gossip: reputation bleeds into affection each faction tick. Negative spreads faster than positive.
 const GOSSIP_BLEED_NEGATIVE: float = 0.4
 const GOSSIP_BLEED_POSITIVE: float = 0.15
@@ -130,6 +146,11 @@ var sprint_clothing_crafted: int = 0
 var sprint_bandits_killed: int = 0
 var sprint_civilians_killed_by_bandits: int = 0
 var _sprint_profession_mid_printed: bool = false
+var sprint_commitment_overrides: int = 0
+var sprint_faction_born: int = 0
+var sprint_merge_resisted_geographic: int = 0
+var sprint_merge_resisted_cultural: int = 0
+var sprint_merge_resisted_both: int = 0
 
 ## Sprint 1 faction goals: faction_id -> Array of goal Dictionary (see _faction_goals_tick).
 var _faction_goals: Dictionary = {}
@@ -547,8 +568,37 @@ func _compute_territory_centroids() -> void:
 		if not by_f.has(fid):
 			by_f[fid] = {}
 		(by_f[fid] as Dictionary)[a.home_site_id] = st.position as Vector3
-	for fid in by_f.keys():
-		var pos_map: Dictionary = by_f[fid]
+	var fids_to_compute: Dictionary = {}
+	for fk in by_f.keys():
+		fids_to_compute[int(fk)] = true
+	for a2 in agents.values():
+		if not a2.is_alive or a2.faction_id < 0:
+			continue
+		if _faction_town_center_site_id.has(a2.faction_id):
+			fids_to_compute[a2.faction_id] = true
+	for fid in fids_to_compute.keys():
+		var fid_i: int = int(fid)
+		var tc_id: int = int(_faction_town_center_site_id.get(fid_i, -1))
+		if tc_id >= 0 and build_sites.has(tc_id):
+			var tc_site: Dictionary = build_sites[tc_id]
+			if bool(tc_site.get("complete", false)):
+				var anchor: Vector3 = tc_site.position as Vector3
+				var max_d: float = 0.0
+				var n_mem: int = 0
+				for am in agents.values():
+					if not am.is_alive or am.faction_id != fid_i:
+						continue
+					n_mem += 1
+					max_d = maxf(max_d, anchor.distance_to(am.position))
+				if n_mem == 0:
+					continue
+				var radius_tc: float = maxf(max_d, 20.0)
+				radius_tc = maxf(radius_tc, 12.0 + sqrt(float(n_mem)) * 5.0)
+				_territory_centroids[fid_i] = {"centroid": anchor, "radius": radius_tc}
+				continue
+		if not by_f.has(fid_i):
+			continue
+		var pos_map: Dictionary = by_f[fid_i]
 		if pos_map.is_empty():
 			continue
 		var positions: Array[Vector3] = []
@@ -563,7 +613,7 @@ func _compute_territory_centroids() -> void:
 			radius = maxf(radius, centroid.distance_to(p))
 		if positions.size() == 1:
 			radius = maxf(radius, 20.0)
-		_territory_centroids[fid] = {"centroid": centroid, "radius": radius}
+		_territory_centroids[fid_i] = {"centroid": centroid, "radius": radius}
 	territories_peak = maxi(territories_peak, _territory_centroids.size())
 
 
@@ -810,6 +860,25 @@ func _unique_agent_name() -> String:
 	return "Spawn-" + str(next_id)
 
 
+func _seed_child_faction_allegiance(child: AgentData, p1: AgentData, p2: AgentData) -> void:
+	var cid: int = child.id
+	var fid: int = p1.faction_id
+	if fid < 0:
+		return
+	child.relationships[p1.id] = CHILD_FACTION_ALLEGIANCE_START
+	child.relationships[p2.id] = CHILD_FACTION_ALLEGIANCE_START
+	p1.relationships[cid] = CHILD_FACTION_ALLEGIANCE_START
+	p2.relationships[cid] = CHILD_FACTION_ALLEGIANCE_START
+	for a in agents.values():
+		var ad: AgentData = a as AgentData
+		if ad.id == cid or not ad.is_alive or ad.faction_id != fid:
+			continue
+		if ad.id == p1.id or ad.id == p2.id:
+			continue
+		child.relationships[ad.id] = CHILD_FACTION_ALLEGIANCE_START
+		ad.relationships[cid] = CHILD_FACTION_ALLEGIANCE_START
+
+
 func _spawn_child_from_parents(p1: AgentData, p2: AgentData) -> void:
 	var id: int = next_id
 	next_id += 1
@@ -837,6 +906,7 @@ func _spawn_child_from_parents(p1: AgentData, p2: AgentData) -> void:
 	data.home_site_id = -1
 	assign_profession_for_child(data, p1, p2)
 	agents[id] = data
+	_seed_child_faction_allegiance(data, p1, p2)
 	log_debug_event("profession", "child %s -> %s" % [child_name, data.profession])
 	var body: AgentBody = agent_scene.instantiate() as AgentBody
 	add_child(body)
@@ -990,6 +1060,19 @@ func _print_sim_diagnostic() -> void:
 			action_counts["deposit"], action_counts["withdraw"], action_counts["craft"],
 			action_counts["_other"]
 		]
+	)
+	var hunt_animal_ids: Dictionary = {}
+	var committed_n: int = 0
+	for a2 in agents.values():
+		if not a2.is_alive:
+			continue
+		if a2.current_action == "hunt" and a2.current_target_id >= 0:
+			hunt_animal_ids[a2.current_target_id] = true
+		if a2.current_action_commitment_remaining > 0.0:
+			committed_n += 1
+	print(
+		"[hunt_commitment] hunt_agents=%d distinct_hunt_animal_targets=%d agents_in_commitment=%d commitment_overrides_total=%d"
+		% [action_counts["hunt"], hunt_animal_ids.size(), committed_n, sprint_commitment_overrides]
 	)
 	print(
 		"[combat] melee_hits=%d deaths_combat=%d deaths_natural=%d shelters_completed=%d"
@@ -1246,7 +1329,153 @@ func _faction_pair_key(id_a: int, id_b: int) -> String:
 	return "%d:%d" % [lo, hi]
 
 
+func _faction_merge_pair_faction_key(fa: int, fb: int) -> String:
+	var lo: int = fa if fa < fb else fb
+	var hi: int = fb if fa < fb else fa
+	return "%d:%d" % [lo, hi]
+
+
+func _faction_geographic_anchor_position(faction_id: int) -> Variant:
+	if faction_id < 0:
+		return null
+	var tca: int = int(_faction_town_center_site_id.get(faction_id, -1))
+	if tca >= 0 and build_sites.has(tca):
+		var sa: Dictionary = build_sites[tca]
+		if bool(sa.get("complete", false)):
+			return sa.get("position", Vector3.ZERO) as Vector3
+	if _faction_origin_position.has(faction_id):
+		return _faction_origin_position[faction_id] as Vector3
+	return null
+
+
+func _faction_archetype_distance(fa: int, fb: int) -> float:
+	if fa < 0 or fb < 0 or fa == fb:
+		return 0.0
+	if not _faction_archetype.has(fa) or not _faction_archetype.has(fb):
+		return 0.0
+	var a: Dictionary = _faction_archetype[fa] as Dictionary
+	var b: Dictionary = _faction_archetype[fb] as Dictionary
+	var keys: PackedStringArray = PackedStringArray(["aggression", "industriousness", "sociability", "caution"])
+	var sumd: float = 0.0
+	for k in keys:
+		sumd += absf(float(a.get(k, 0.5)) - float(b.get(k, 0.5)))
+	return sumd
+
+
+## TC distance >40 (both completed) or hybrid anchor distance >35 (otherwise); cultural if archetype L1 > 1.2.
+func _merge_resistance_details(da: AgentData, db: AgentData) -> Dictionary:
+	var fa: int = da.faction_id
+	var fb: int = db.faction_id
+	if fa < 0 or fb < 0 or fa == fb:
+		return {"high": false, "reason": ""}
+	var geo: bool = false
+	var cultural: bool = false
+	var tca: int = int(_faction_town_center_site_id.get(fa, -1))
+	var tcb: int = int(_faction_town_center_site_id.get(fb, -1))
+	var both_tc: bool = false
+	if tca >= 0 and tcb >= 0 and build_sites.has(tca) and build_sites.has(tcb):
+		var sa: Dictionary = build_sites[tca]
+		var sb: Dictionary = build_sites[tcb]
+		if bool(sa.get("complete", false)) and bool(sb.get("complete", false)):
+			both_tc = true
+			var pa_tc: Vector3 = sa.get("position", Vector3.ZERO) as Vector3
+			var pb_tc: Vector3 = sb.get("position", Vector3.ZERO) as Vector3
+			if pa_tc.distance_to(pb_tc) > MERGE_RESIST_TOWN_CENTER_DISTANCE:
+				geo = true
+	if not both_tc:
+		var pa: Variant = _faction_geographic_anchor_position(fa)
+		var pb: Variant = _faction_geographic_anchor_position(fb)
+		if pa != null and pb != null:
+			if (pa as Vector3).distance_to(pb as Vector3) > MERGE_RESIST_ORIGIN_DISTANCE:
+				geo = true
+	var adist: float = _faction_archetype_distance(fa, fb)
+	if adist > MERGE_RESIST_ARCHETYPE_DISTANCE:
+		cultural = true
+	if not geo and not cultural:
+		return {"high": false, "reason": ""}
+	var rsn: String = "both" if (geo and cultural) else ("geographic" if geo else "cultural")
+	return {"high": true, "reason": rsn}
+
+
+func _resolve_new_faction_from_site_contributors(site_id: int) -> int:
+	if site_id < 0 or not build_sites.has(site_id):
+		return -1
+	var scontrib: Variant = build_sites[site_id].get("contributors", [])
+	if scontrib is Array:
+		for c_id in scontrib as Array:
+			if agents.has(c_id):
+				var cd: AgentData = agents[c_id] as AgentData
+				if cd.is_alive and cd.faction_id >= 0:
+					return cd.faction_id
+	return -1
+
+
+## After union-find, faction_id is min(member); town-center keys may still use pre-merge fids — re-key from site contributors.
+func _migrate_town_center_faction_keys_after_recompute() -> void:
+	var stale_fids: Array = []
+	for fk in _faction_town_center_site_id.keys():
+		var fki: int = int(fk)
+		var alive_here: bool = false
+		for ag in agents.values():
+			if ag.is_alive and ag.faction_id == fki:
+				alive_here = true
+				break
+		if not alive_here:
+			stale_fids.append(fki)
+	for old_f in stale_fids:
+		var site_id: int = int(_faction_town_center_site_id.get(old_f, -1))
+		_faction_town_center_site_id.erase(old_f)
+		if site_id < 0 or not build_sites.has(site_id):
+			continue
+		var new_f: int = _resolve_new_faction_from_site_contributors(site_id)
+		if new_f < 0:
+			continue
+		if not _faction_town_center_site_id.has(new_f):
+			_faction_town_center_site_id[new_f] = site_id
+		else:
+			var ex: int = int(_faction_town_center_site_id[new_f])
+			if site_id < ex:
+				_faction_town_center_site_id[new_f] = site_id
+		_transfer_faction_identity_if_missing(old_f, new_f)
+
+
+func _transfer_faction_identity_if_missing(old_f: int, new_f: int) -> void:
+	if old_f < 0 or new_f < 0 or old_f == new_f:
+		return
+	if _faction_origin_position.has(old_f) and not _faction_origin_position.has(new_f):
+		_faction_origin_position[new_f] = _faction_origin_position[old_f]
+	if _faction_archetype.has(old_f) and not _faction_archetype.has(new_f):
+		_faction_archetype[new_f] = _faction_archetype[old_f]
+	if _faction_formed_sim_time.has(old_f):
+		var t_old: float = float(_faction_formed_sim_time[old_f])
+		if not _faction_formed_sim_time.has(new_f):
+			_faction_formed_sim_time[new_f] = t_old
+		else:
+			_faction_formed_sim_time[new_f] = minf(float(_faction_formed_sim_time[new_f]), t_old)
+	_faction_origin_position.erase(old_f)
+	_faction_archetype.erase(old_f)
+	_faction_formed_sim_time.erase(old_f)
+
+
+func _prune_faction_identity_stale_keys() -> void:
+	var alive_f: Dictionary = {}
+	for ag in agents.values():
+		var ad: AgentData = ag as AgentData
+		if ad.is_alive and ad.faction_id >= 0 and not _bandit_agent_ids.has(ad.id):
+			alive_f[ad.faction_id] = true
+	for fk in _faction_origin_position.keys().duplicate():
+		if not alive_f.has(int(fk)):
+			_faction_origin_position.erase(fk)
+	for fk2 in _faction_archetype.keys().duplicate():
+		if not alive_f.has(int(fk2)):
+			_faction_archetype.erase(fk2)
+	for fk3 in _faction_formed_sim_time.keys().duplicate():
+		if not alive_f.has(int(fk3)):
+			_faction_formed_sim_time.erase(fk3)
+
+
 func _recompute_factions() -> void:
+	var merge_resist_logged: Dictionary = {}
 	var prev_faction: Dictionary = {}
 	var prev_color: Dictionary = {}
 	for id in agents.keys():
@@ -1300,7 +1529,32 @@ func _recompute_factions() -> void:
 				else:
 					add_edge = true
 			else:
-				if ab > MUTUAL_FACTION_THRESHOLD and ba > MUTUAL_FACTION_THRESHOLD:
+				var form_thresh: float = MUTUAL_FACTION_THRESHOLD
+				var mr: Dictionary = _merge_resistance_details(da, db)
+				if bool(mr.get("high", false)):
+					form_thresh = MERGE_RESIST_AFFECTION_THRESHOLD
+					if ab > MUTUAL_FACTION_THRESHOLD and ba > MUTUAL_FACTION_THRESHOLD:
+						if ab <= form_thresh or ba <= form_thresh:
+							var fkey: String = _faction_merge_pair_faction_key(da.faction_id, db.faction_id)
+							if not merge_resist_logged.has(fkey):
+								merge_resist_logged[fkey] = true
+								var rsn: String = str(mr.get("reason", "unknown"))
+								match rsn:
+									"both":
+										sprint_merge_resisted_both += 1
+									"geographic":
+										sprint_merge_resisted_geographic += 1
+									"cultural":
+										sprint_merge_resisted_cultural += 1
+									_:
+										pass
+								var mr_msg: String = (
+									"merge_resisted pair=%s reason=%s need_affection>%.0f ab=%.1f ba=%.1f"
+									% [fkey, rsn, form_thresh, ab, ba]
+								)
+								print("[sprint1] %s" % mr_msg)
+								log_debug_event("sprint1", mr_msg)
+				if ab > form_thresh and ba > form_thresh:
 					_faction_mutual_bonds[pkey] = true
 					add_edge = true
 			if add_edge:
@@ -1359,6 +1613,127 @@ func _recompute_factions() -> void:
 		for mid in member_ids:
 			_faction_colors[mid] = c
 			agents[mid].faction_id = fid
+		var src_counts: Dictionary = {}
+		for mid2 in member_ids:
+			var pfp: int = int(prev_faction.get(mid2, -1))
+			if pfp >= 0:
+				src_counts[pfp] = int(src_counts.get(pfp, 0)) + 1
+		var is_merge_cluster: bool = false
+		if not src_counts.is_empty():
+			if src_counts.size() > 1:
+				is_merge_cluster = true
+			else:
+				var only_k: int = -1
+				for sk in src_counts:
+					only_k = int(sk)
+					break
+				is_merge_cluster = only_k != fid
+		var is_birth_cluster: bool = src_counts.is_empty()
+		if is_birth_cluster:
+			sprint_faction_born += 1
+			var sum_p: Vector3 = Vector3.ZERO
+			for mid_b in member_ids:
+				sum_p += (agents[mid_b] as AgentData).position
+			var nb: float = float(member_ids.size())
+			_faction_origin_position[fid] = sum_p / nb
+			var ta: float = 0.0
+			var ti: float = 0.0
+			var ts: float = 0.0
+			var tcv: float = 0.0
+			for mid_b2 in member_ids:
+				var gb: AgentData = agents[mid_b2] as AgentData
+				ta += gb.aggression
+				ti += gb.industriousness
+				ts += gb.sociability
+				tcv += gb.caution
+			_faction_archetype[fid] = {
+				"aggression": ta / nb,
+				"industriousness": ti / nb,
+				"sociability": ts / nb,
+				"caution": tcv / nb,
+			}
+			_faction_formed_sim_time[fid] = _sim_time_total
+			var ar_b: Dictionary = _faction_archetype[fid] as Dictionary
+			var born_msg: String = (
+				"faction_born fid=%d archetype=[%.3f,%.3f,%.3f,%.3f] members=%d"
+				% [fid, float(ar_b["aggression"]), float(ar_b["industriousness"]), float(ar_b["sociability"]), float(ar_b["caution"]), member_ids.size()]
+			)
+			print("[sprint1] %s" % born_msg)
+			log_debug_event("sprint1", born_msg)
+		elif is_merge_cluster:
+			var tw: float = 0.0
+			var wa: float = 0.0
+			var wi: float = 0.0
+			var ws: float = 0.0
+			var wc_m: float = 0.0
+			for src_fid in src_counts.keys():
+				var cnt: float = float(src_counts[src_fid])
+				tw += cnt
+				if _faction_archetype.has(src_fid):
+					var od: Dictionary = _faction_archetype[src_fid] as Dictionary
+					wa += float(od.get("aggression", 0.5)) * cnt
+					wi += float(od.get("industriousness", 0.5)) * cnt
+					ws += float(od.get("sociability", 0.5)) * cnt
+					wc_m += float(od.get("caution", 0.5)) * cnt
+				else:
+					var sa_loc: float = 0.0
+					var si_loc: float = 0.0
+					var ss_loc: float = 0.0
+					var sc_loc: float = 0.0
+					var nloc: int = 0
+					for mid_m in member_ids:
+						if int(prev_faction.get(mid_m, -1)) != int(src_fid):
+							continue
+						var gm: AgentData = agents[mid_m] as AgentData
+						sa_loc += gm.aggression
+						si_loc += gm.industriousness
+						ss_loc += gm.sociability
+						sc_loc += gm.caution
+						nloc += 1
+					var denom: float = maxf(1.0, float(nloc))
+					wa += (sa_loc / denom) * cnt
+					wi += (si_loc / denom) * cnt
+					ws += (ss_loc / denom) * cnt
+					wc_m += (sc_loc / denom) * cnt
+			if tw > 0.0:
+				_faction_archetype[fid] = {
+					"aggression": wa / tw,
+					"industriousness": wi / tw,
+					"sociability": ws / tw,
+					"caution": wc_m / tw,
+				}
+			var wo: Vector3 = Vector3.ZERO
+			var wsum: float = 0.0
+			for src_fid2 in src_counts.keys():
+				var cnt2: float = float(src_counts[src_fid2])
+				var op: Vector3
+				if _faction_origin_position.has(src_fid2):
+					op = _faction_origin_position[src_fid2] as Vector3
+				else:
+					var sm: Vector3 = Vector3.ZERO
+					var nc2: int = 0
+					for mid_o in member_ids:
+						if int(prev_faction.get(mid_o, -1)) != int(src_fid2):
+							continue
+						sm += (agents[mid_o] as AgentData).position
+						nc2 += 1
+					op = sm / maxf(1.0, float(nc2))
+				wo += op * cnt2
+				wsum += cnt2
+			if wsum > 0.0:
+				_faction_origin_position[fid] = wo / wsum
+			var formed_min: float = _sim_time_total
+			for src_fid3 in src_counts.keys():
+				if _faction_formed_sim_time.has(src_fid3):
+					formed_min = minf(formed_min, float(_faction_formed_sim_time[src_fid3]))
+			_faction_formed_sim_time[fid] = formed_min
+			for src_fid4 in src_counts.keys():
+				var sfi: int = int(src_fid4)
+				if sfi == fid:
+					continue
+				_faction_origin_position.erase(sfi)
+				_faction_archetype.erase(sfi)
+				_faction_formed_sim_time.erase(sfi)
 	for k in _faction_color_by_member_signature.keys().duplicate():
 		if not active_signatures.has(str(k)):
 			_faction_color_by_member_signature.erase(k)
@@ -1379,6 +1754,8 @@ func _recompute_factions() -> void:
 		if bd.is_alive:
 			bd.faction_id = BANDIT_FACTION_ID
 			_faction_colors[bid] = Color(0.38, 0.18, 0.14)
+	_migrate_town_center_faction_keys_after_recompute()
+	_prune_faction_identity_stale_keys()
 	_faction_goals_validate_churn_after_recompute()
 
 
@@ -1583,6 +1960,8 @@ func _print_profession_distribution(label: String) -> void:
 
 
 func spawn_bandits() -> void:
+	if bandit_count <= 0:
+		return
 	for i in range(bandit_count):
 		var id: int = next_id
 		next_id += 1
@@ -1625,6 +2004,7 @@ func _spawn_deer_at_zone(zone_idx: int) -> void:
 	next_animal_id += 1
 	var base: Vector3 = _wild_zone_positions[zone_idx]
 	var pos: Vector3 = base + Vector3(randf_range(-5.0, 5.0), 0.5, randf_range(-5.0, 5.0))
+	pos = clamp_position_xz_to_play_area(pos)
 	var node: Node = animal_deer_scene.instantiate()
 	add_child(node)
 	if node is Node3D:
@@ -1639,6 +2019,7 @@ func _spawn_deer_at_zone(zone_idx: int) -> void:
 		"food_yield": ANIMAL_DEER_FOOD_YIELD,
 		"node": node,
 		"position": pos,
+		"reserved_by_agent_id": -1,
 	}
 
 
@@ -1706,7 +2087,19 @@ func _finish_animal_kill(animal_id: int, killer_id: int) -> void:
 	tw.timeout.connect(func () -> void: _spawn_deer_at_zone(zi))
 
 
-func find_nearest_huntable_animal(from_pos: Vector3, max_range: float) -> int:
+func _animal_hunt_reservation_available(e: Dictionary, hunter_agent_id: int) -> bool:
+	var rid: int = int(e.get("reserved_by_agent_id", -1))
+	if rid < 0:
+		return true
+	if rid == hunter_agent_id:
+		return true
+	var holder: AgentData = agents.get(rid) as AgentData
+	if holder == null or not holder.is_alive:
+		return true
+	return false
+
+
+func find_nearest_huntable_animal(from_pos: Vector3, max_range: float, hunter_agent_id: int = -1) -> int:
 	var best_d: float = INF
 	var best_id: int = -1
 	var max_sq: float = max_range * max_range
@@ -1714,12 +2107,64 @@ func find_nearest_huntable_animal(from_pos: Vector3, max_range: float) -> int:
 		var e: Dictionary = _animals[aid]
 		if float(e.health) <= 0.0:
 			continue
+		if hunter_agent_id >= 0 and not _animal_hunt_reservation_available(e, hunter_agent_id):
+			continue
 		var p: Vector3 = e.position as Vector3
 		var d: float = from_pos.distance_squared_to(p)
 		if d <= max_sq and d < best_d:
 			best_d = d
 			best_id = int(aid)
 	return best_id
+
+
+func clear_hunt_reservation_for_agent(agent_id: int) -> void:
+	for aid in _animals.keys():
+		var e: Dictionary = _animals[aid]
+		if int(e.get("reserved_by_agent_id", -1)) == agent_id:
+			e["reserved_by_agent_id"] = -1
+
+
+func reserve_hunt_target(animal_id: int, agent_id: int) -> void:
+	clear_hunt_reservation_for_agent(agent_id)
+	if not _animals.has(animal_id):
+		return
+	var e: Dictionary = _animals[animal_id]
+	e["reserved_by_agent_id"] = agent_id
+
+
+func log_commitment_override(agent_name: String, agent_id: int, reason: String) -> void:
+	sprint_commitment_overrides += 1
+	var msg: String = "commitment_override agent=%s id=%d reason=%s" % [agent_name, agent_id, reason]
+	log_debug_event("sprint1", msg)
+
+
+func is_agent_commitment_target_valid(agent: AgentData) -> bool:
+	if agent == null:
+		return false
+	var act: String = agent.current_action
+	var tid: int = agent.current_target_id
+	match act:
+		"hunt":
+			return is_animal_alive(tid)
+		"build":
+			if not build_sites.has(tid):
+				return false
+			var sb = build_sites[tid]
+			return not sb.complete
+		"craft":
+			if not build_sites.has(tid):
+				return false
+			var sc = build_sites[tid]
+			return str(sc.site_kind) == "workshop" and sc.complete
+		"deposit":
+			return build_sites.has(tid)
+		"withdraw":
+			if not build_sites.has(tid):
+				return false
+			var sw = build_sites[tid]
+			return str(sw.site_kind) == "storehouse" and sw.complete
+		_:
+			return true
 
 
 func get_animal_position(animal_id: int) -> Variant:
@@ -3176,6 +3621,7 @@ func apply_melee_attack(attacker_id: int, victim_id: int) -> void:
 	if att.profession == "warrior" and get_faction_weapon_stock(att.faction_id) > 0:
 		dmg *= 1.5
 	vic.health -= dmg
+	vic.commitment_interrupt_attack = true
 	if SimAuditLog.level >= SimAuditLog.Level.FULL:
 		SimAuditLog.log_combat_melee(attacker_id, victim_id, dmg, vic.health)
 	combat_attacks_total += 1
@@ -3212,6 +3658,7 @@ func start_agent_death(agent_id: int, natural_death: bool, natural_cause: String
 	var d: AgentData = agents.get(agent_id)
 	if d == null or not d.is_alive:
 		return
+	clear_hunt_reservation_for_agent(agent_id)
 	if natural_death:
 		log_debug_event("death", "%s died (%s)" % [d.agent_name, natural_cause])
 	else:
@@ -3262,6 +3709,19 @@ func _exit_tree() -> void:
 		for v in a.relationships.values():
 			max_aff = maxf(max_aff, v)
 		rep_total += a.reputation.size()
+	var factions_with_town_centers_alive: int = 0
+	for wk in _faction_town_center_site_id.keys():
+		var wfid: int = int(wk)
+		var tsid: int = int(_faction_town_center_site_id[wk])
+		if not build_sites.has(tsid) or not bool(build_sites[tsid].get("complete", false)):
+			continue
+		var has_alive_m: bool = false
+		for ax in agents.values():
+			if ax.is_alive and ax.faction_id == wfid:
+				has_alive_m = true
+				break
+		if has_alive_m:
+			factions_with_town_centers_alive += 1
 	var witness_n: int = _witness_memory_keys.size()
 	var valid_ids: Dictionary = {}
 	for aid in agents.keys():
@@ -3277,7 +3737,10 @@ func _exit_tree() -> void:
 				orphan_rep += 1
 	print("[cleanup_verify] witness_keys=%d (cap=%d) orphan_relationship_refs=%d orphan_reputation_refs=%d" % [witness_n, WITNESS_MEMORY_KEYS_MAX, orphan_rel, orphan_rep])
 	print("========== FINAL METRICS (sim_time=%.2fs frames=%d) ==========" % [_sim_time_total, Engine.get_process_frames()])
-	print("alive_agents=%d data_entries=%d distinct_factions_active=%d" % [alive_n, agents.size(), distinct_factions.size()])
+	print(
+		"alive_agents=%d data_entries=%d distinct_factions_active=%d factions_with_town_centers_alive=%d"
+		% [alive_n, agents.size(), distinct_factions.size(), factions_with_town_centers_alive]
+	)
 	print("total_births=%d deaths_combat=%d deaths_natural=%d" % [births_total, deaths_combat_total, deaths_natural_total])
 	print("walls_built_total=%d walls_destroyed_total=%d walls_remaining=%d" % [walls_built_total, walls_destroyed_total, walls.size()])
 	print("shelters_completed=%d territories_established=%d leader_changes_total=%d" % [shelters_completed, territories_peak, leader_changes_total])
@@ -3299,6 +3762,47 @@ func _exit_tree() -> void:
 			sprint_goals_transferred,
 			", ".join(gk_parts) if gk_parts.size() > 0 else "",
 			", ".join(gtk_parts) if gtk_parts.size() > 0 else ""
+		]
+	)
+	var workshops_completed_n: int = 0
+	var storehouses_completed_n: int = 0
+	for s_fin in build_sites.values():
+		if not s_fin.complete:
+			continue
+		var sk2: String = str(s_fin.site_kind)
+		if sk2 == "workshop":
+			workshops_completed_n += 1
+		elif sk2 == "storehouse":
+			storehouses_completed_n += 1
+	print(
+		"commitment_overrides_total=%d shelters_completed=%d workshops_completed=%d storehouses_completed=%d goals_completed=%d"
+		% [
+			sprint_commitment_overrides, shelters_completed, workshops_completed_n, storehouses_completed_n,
+			sprint_goals_completed
+		]
+	)
+	var by_formed: Array = []
+	for ffk in distinct_factions.keys():
+		var ffi: int = int(ffk)
+		var ft: float = float(_faction_formed_sim_time.get(ffi, _sim_time_total))
+		by_formed.append({"fid": ffi, "formed": ft})
+	by_formed.sort_custom(func(x: Dictionary, y: Dictionary) -> bool: return float(x["formed"]) < float(y["formed"]))
+	var ntop: int = mini(5, by_formed.size())
+	var arch_parts: PackedStringArray = PackedStringArray()
+	for ii in range(ntop):
+		for jj in range(ii + 1, ntop):
+			var fia: int = int(by_formed[ii]["fid"])
+			var fjb: int = int(by_formed[jj]["fid"])
+			var darc: float = _faction_archetype_distance(fia, fjb)
+			arch_parts.append("%d-%d:%.2f" % [fia, fjb, darc])
+	print(
+		"sprint_faction_born_events=%d merge_resisted geo=%d cultural=%d both=%d archetype_dist_oldest_factions[%s]"
+		% [
+			sprint_faction_born,
+			sprint_merge_resisted_geographic,
+			sprint_merge_resisted_cultural,
+			sprint_merge_resisted_both,
+			", ".join(arch_parts) if arch_parts.size() > 0 else ""
 		]
 	)
 	print("========== END FINAL METRICS ==========")

@@ -62,6 +62,8 @@ const WITNESS_MEMORY_KEYS_MAX: int = 500
 var _faction_colors: Dictionary = {} # agent_id -> Color (rebuilt each recompute)
 ## Sorted member-id signature string -> Color; continuity via Jaccard >= 0.5 with previous keys.
 var _faction_color_by_member_signature: Dictionary = {}
+## Canonical pair key "lo:hi" -> true; hysteresis for mutual faction edges (see _recompute_factions).
+var _faction_mutual_bonds: Dictionary = {}
 var _faction_tick: float = 0.0
 const FACTION_RECOMPUTE_INTERVAL: float = 3.0
 
@@ -72,6 +74,8 @@ var _diag_tick: float = 0.0
 const DIAG_INTERVAL: float = 5.0
 var _sim_time_total: float = 0.0
 const MUTUAL_FACTION_THRESHOLD: float = 30.0
+## Hysteresis: mutual edges stay until both directions fall below this (prevents flicker near 30).
+const MUTUAL_FACTION_BREAK_THRESHOLD: float = 20.0
 
 ## Tuned for short runs (user spec)
 const REPRO_MIN_AGE: float = 15.0
@@ -127,6 +131,18 @@ var sprint_bandits_killed: int = 0
 var sprint_civilians_killed_by_bandits: int = 0
 var _sprint_profession_mid_printed: bool = false
 
+## Sprint 1 faction goals: faction_id -> Array of goal Dictionary (see _faction_goals_tick).
+var _faction_goals: Dictionary = {}
+var _next_faction_goal_id: int = 1
+## Cumulative lifecycle counters for verification logs / final metrics.
+var sprint_goals_proposed: int = 0
+var sprint_goals_assigned: int = 0
+var sprint_goals_completed: int = 0
+var sprint_goals_abandoned: int = 0
+var sprint_goals_transferred: int = 0
+var sprint_goals_proposed_by_kind: Dictionary = {}
+var sprint_goals_transferred_by_kind: Dictionary = {}
+
 ## faction_id -> { "centroid": Vector3, "radius": float }
 var _territory_centroids: Dictionary = {}
 ## faction_id -> leader agent id
@@ -152,7 +168,7 @@ const NAME_POOL: Array = [
 const BANDIT_FACTION_ID: int = -2
 const HOSTILE_FACTION_MIN_ID: int = -99
 const WORKSHOP_WOOD_REQUIRED: int = 12
-const STOREHOUSE_WOOD_REQUIRED: int = 10
+const STOREHOUSE_WOOD_REQUIRED: int = 4
 const FACTION_MIN_MEMBERS_FOR_STOREHOUSE: int = 3
 const STOREHOUSE_DEPOSIT_RANGE: float = 15.0
 const STOREHOUSE_WITHDRAW_RANGE: float = 12.0
@@ -163,6 +179,11 @@ const ANIMAL_DEER_FLEE_RADIUS: float = 10.0
 const ANIMAL_DEER_FOOD_YIELD: float = 40.0
 const ANIMALS_PER_ZONE: int = 2
 const WILD_ZONE_COUNT: int = 4
+
+const GOAL_TTL_BUILD: float = 120.0
+const GOAL_TTL_PRODUCE: float = 90.0
+const GOAL_BONUS_GENERAL: float = 100.0
+const GOAL_BONUS_PRODUCE_CRAFT: float = 150.0
 
 
 func _ready() -> void:
@@ -207,6 +228,7 @@ func _process(delta: float) -> void:
 		_compute_territory_centroids()
 		_update_faction_leaders()
 		_count_leader_changes_since_last()
+		_faction_goals_tick_proposal_and_ttl()
 		_apply_gossip_bleed()
 		_apply_cross_faction_affection_decay()
 		_try_build_walls_all_factions()
@@ -238,6 +260,16 @@ func count_alive_agents() -> int:
 
 func get_sim_time() -> float:
 	return _sim_time_total
+
+
+## Half-width of the playable XZ square (matches civilian spawn clamp).
+func get_play_area_xz_half_extent() -> float:
+	return spawn_radius * 0.95
+
+
+func clamp_position_xz_to_play_area(pos: Vector3) -> Vector3:
+	var lim: float = get_play_area_xz_half_extent()
+	return Vector3(clampf(pos.x, -lim, lim), pos.y, clampf(pos.z, -lim, lim))
 
 
 func log_debug_event(category: String, msg: String) -> void:
@@ -1076,6 +1108,32 @@ func _print_sim_diagnostic() -> void:
 		)
 	if store_agg.is_empty():
 		print("[storehouse_agg] none")
+	var goal_status_hist: Dictionary = {}
+	var goal_fid_parts: PackedStringArray = PackedStringArray()
+	for gfid in _faction_goals.keys():
+		var arrg: Array = _faction_goals_array(int(gfid))
+		if arrg.is_empty():
+			continue
+		var active_n: int = 0
+		for gg in arrg:
+			var ggd: Dictionary = gg as Dictionary
+			var stg: String = str(ggd.get("status", "?"))
+			goal_status_hist[stg] = int(goal_status_hist.get(stg, 0)) + 1
+			if stg == "active":
+				active_n += 1
+		if active_n > 0:
+			var kinds: PackedStringArray = PackedStringArray()
+			for gg2 in arrg:
+				var g2: Dictionary = gg2 as Dictionary
+				if str(g2.get("status", "")) == "active":
+					kinds.append(str(g2.get("kind", "?")))
+			goal_fid_parts.append("fid=%d[%s]" % [int(gfid), ",".join(kinds)])
+	var ghist_str: String = ""
+	var gsk: Array = goal_status_hist.keys()
+	gsk.sort()
+	for gk in gsk:
+		ghist_str += "%s=%d " % [str(gk), int(goal_status_hist[gk])]
+	print("[goals] %s| active_by_faction: %s" % [ghist_str.strip_edges(), ", ".join(goal_fid_parts) if goal_fid_parts.size() > 0 else "none"])
 	var crit_parts: PackedStringArray = PackedStringArray()
 	const EPS: float = 0.0001
 	for a in agents.values():
@@ -1182,6 +1240,12 @@ func _generate_new_cluster_color() -> Color:
 	return Color.from_hsv(h, FACTION_HSV_S, FACTION_HSV_V, 1.0)
 
 
+func _faction_pair_key(id_a: int, id_b: int) -> String:
+	var lo: int = id_a if id_a < id_b else id_b
+	var hi: int = id_b if id_a < id_b else id_a
+	return "%d:%d" % [lo, hi]
+
+
 func _recompute_factions() -> void:
 	var prev_faction: Dictionary = {}
 	var prev_color: Dictionary = {}
@@ -1200,8 +1264,21 @@ func _recompute_factions() -> void:
 			continue
 		ids.append(id)
 	if ids.is_empty():
+		_faction_mutual_bonds.clear()
 		_faction_color_by_member_signature.clear()
 		return
+	var id_set: Dictionary = {}
+	for id in ids:
+		id_set[id] = true
+	for pk in _faction_mutual_bonds.keys().duplicate():
+		var parts: PackedStringArray = String(pk).split(":")
+		if parts.size() != 2:
+			_faction_mutual_bonds.erase(pk)
+			continue
+		var id_lo: int = int(parts[0])
+		var id_hi: int = int(parts[1])
+		if not id_set.has(id_lo) or not id_set.has(id_hi):
+			_faction_mutual_bonds.erase(pk)
 	var parent: Dictionary = {}
 	for id in ids:
 		parent[id] = id
@@ -1212,7 +1289,21 @@ func _recompute_factions() -> void:
 			var id_b: int = ids[j]
 			var da: AgentData = agents[id_a]
 			var db: AgentData = agents[id_b]
-			if da.get_affection(id_b) > MUTUAL_FACTION_THRESHOLD and db.get_affection(id_a) > MUTUAL_FACTION_THRESHOLD:
+			var ab: float = da.get_affection(id_b)
+			var ba: float = db.get_affection(id_a)
+			var pkey: String = _faction_pair_key(id_a, id_b)
+			var was_bonded: bool = _faction_mutual_bonds.has(pkey)
+			var add_edge: bool = false
+			if was_bonded:
+				if ab < MUTUAL_FACTION_BREAK_THRESHOLD and ba < MUTUAL_FACTION_BREAK_THRESHOLD:
+					_faction_mutual_bonds.erase(pkey)
+				else:
+					add_edge = true
+			else:
+				if ab > MUTUAL_FACTION_THRESHOLD and ba > MUTUAL_FACTION_THRESHOLD:
+					_faction_mutual_bonds[pkey] = true
+					add_edge = true
+			if add_edge:
 				_faction_union(parent, id_a, id_b)
 	var groups: Dictionary = {}
 	for id in ids:
@@ -1288,6 +1379,7 @@ func _recompute_factions() -> void:
 		if bd.is_alive:
 			bd.faction_id = BANDIT_FACTION_ID
 			_faction_colors[bid] = Color(0.38, 0.18, 0.14)
+	_faction_goals_validate_churn_after_recompute()
 
 
 func get_faction_color(agent_id: int) -> Color:
@@ -1505,6 +1597,7 @@ func spawn_bandits() -> void:
 		data.health = data.max_health
 		data.position = bandit_spawn_position + Vector3(randf_range(-2.5, 2.5), 0.0, randf_range(-2.5, 2.5))
 		data.position.y = 0.5
+		data.position = clamp_position_xz_to_play_area(data.position)
 		data.faction_id = BANDIT_FACTION_ID
 		_used_agent_names[bn] = true
 		agents[id] = data
@@ -1688,6 +1781,39 @@ func _empty_store_inv() -> Dictionary:
 	return {"food": 0, "wood": 0, "tools": 0, "weapons": 0, "clothing": 0}
 
 
+func _empty_store_reserved() -> Dictionary:
+	return {"food": 0, "wood": 0, "tools": 0, "weapons": 0, "clothing": 0}
+
+
+func _ensure_site_store_reserved(s: Dictionary) -> void:
+	if not s.has("store_reserved") or not (s.get("store_reserved") is Dictionary):
+		s["store_reserved"] = _empty_store_reserved()
+
+
+func _storehouse_unreserved_amount(s: Dictionary, key: String) -> int:
+	if not s.complete or str(s.get("site_kind", "shelter")) != "storehouse":
+		return 0
+	var inv: Dictionary = s.get("store_inv", {}) as Dictionary
+	var have: int = int(inv.get(key, 0))
+	_ensure_site_store_reserved(s)
+	var res: Dictionary = s.get("store_reserved", {}) as Dictionary
+	var rsv: int = int(res.get(key, 0))
+	return maxi(0, have - rsv)
+
+
+func get_faction_store_unreserved_total(fid: int, key: String) -> int:
+	if fid < 0:
+		return 0
+	var sum: int = 0
+	for s in build_sites.values():
+		if not s.complete or str(s.get("site_kind", "shelter")) != "storehouse":
+			continue
+		if not _build_site_matches_faction(s, fid):
+			continue
+		sum += _storehouse_unreserved_amount(s, key)
+	return sum
+
+
 func count_living_faction_members(fid: int) -> int:
 	var n: int = 0
 	for a in agents.values():
@@ -1826,8 +1952,7 @@ func find_nearest_storehouse_with_stock(agent: AgentData, from_pos: Vector3, key
 			continue
 		if not _build_site_matches_faction(s, agent.faction_id):
 			continue
-		var inv: Dictionary = s.get("store_inv", {}) as Dictionary
-		if int(inv.get(key, 0)) <= 0:
+		if _storehouse_unreserved_amount(s, key) <= 0:
 			continue
 		var d: float = from_pos.distance_squared_to(s.position)
 		if d <= max_sq and d < best_d:
@@ -1886,6 +2011,8 @@ func try_withdraw_from_storehouse(agent_id: int, site_id: int, kind: String) -> 
 	if ag.position.distance_to(s.position) > STOREHOUSE_WITHDRAW_RANGE:
 		return false
 	if kind != "food" and kind != "wood":
+		return false
+	if _storehouse_unreserved_amount(s, kind) <= 0:
 		return false
 	var inv: Dictionary = (s.get("store_inv", _empty_store_inv()) as Dictionary).duplicate()
 	if int(inv.get(kind, 0)) <= 0:
@@ -2011,6 +2138,31 @@ func find_nearest_completed_workshop_for_faction(agent: AgentData, from_pos: Vec
 	return best_id
 
 
+## Nearest completed faction workshop within `max_dist` where _pick_craft_recipe_for_site != "".
+func find_nearest_craft_ready_workshop_within(
+	agent: AgentData, from_pos: Vector3, max_dist: float
+) -> int:
+	if agent.faction_id < 0:
+		return -1
+	var best_d: float = INF
+	var best_id: int = -1
+	var max_sq: float = max_dist * max_dist
+	for s in build_sites.values():
+		if str(s.get("site_kind", "shelter")) != "workshop" or not s.complete:
+			continue
+		if int(s.get("owner_faction_id", -1)) != agent.faction_id:
+			continue
+		var d: float = from_pos.distance_squared_to(s.position)
+		if d > max_sq:
+			continue
+		if not workshop_has_craftable_recipe(int(s.id)):
+			continue
+		if d < best_d:
+			best_d = d
+			best_id = int(s.id)
+	return best_id
+
+
 func try_deposit_stash_at_workshop(agent_id: int, site_id: int) -> bool:
 	var ag: AgentData = agents.get(agent_id)
 	if ag == null or not ag.is_alive or is_bandit_agent(ag):
@@ -2037,6 +2189,26 @@ func try_deposit_stash_at_workshop(agent_id: int, site_id: int) -> bool:
 	return false
 
 
+func _consume_workshop_stash_wood(s: Dictionary, amount: int) -> int:
+	if amount <= 0:
+		return 0
+	var have: int = int(s.get("stash_wood", 0))
+	var take: int = mini(have, amount)
+	if take > 0:
+		s["stash_wood"] = have - take
+	return take
+
+
+func _consume_workshop_stash_food(s: Dictionary, amount: int) -> int:
+	if amount <= 0:
+		return 0
+	var have: int = int(s.get("stash_food", 0))
+	var take: int = mini(have, amount)
+	if take > 0:
+		s["stash_food"] = have - take
+	return take
+
+
 func _pick_craft_recipe_for_site(site_id: int) -> String:
 	if not build_sites.has(site_id):
 		return ""
@@ -2046,8 +2218,10 @@ func _pick_craft_recipe_for_site(site_id: int) -> String:
 	var fid: int = int(s.get("owner_faction_id", -1))
 	if fid < 0:
 		return ""
-	var w: int = get_faction_store_total(fid, "wood")
-	var f: int = get_faction_store_total(fid, "food")
+	var stash_w: int = int(s.get("stash_wood", 0))
+	var stash_f: int = int(s.get("stash_food", 0))
+	var w: int = stash_w + get_faction_store_total(fid, "wood")
+	var f: int = stash_f + get_faction_store_total(fid, "food")
 	var tools: int = get_faction_store_total(fid, "tools")
 	if f >= 1 and tools >= 1:
 		return "clothing"
@@ -2067,16 +2241,588 @@ func _consume_craft_and_grant(site_id: int, kind: String) -> void:
 		return
 	var near: Vector3 = s.position as Vector3
 	if kind == "tool":
-		_consume_faction_store_resource(fid, "wood", 2, near)
+		var tw: int = 2 - _consume_workshop_stash_wood(s, 2)
+		if tw > 0:
+			_consume_faction_store_resource(fid, "wood", tw, near)
 		_add_faction_store_resource(fid, "tools", 1)
 	elif kind == "weapon":
-		_consume_faction_store_resource(fid, "wood", 2, near)
+		var ww: int = 2 - _consume_workshop_stash_wood(s, 2)
+		if ww > 0:
+			_consume_faction_store_resource(fid, "wood", ww, near)
 		_consume_faction_store_resource(fid, "tools", 1, near)
 		_add_faction_store_resource(fid, "weapons", 1)
 	elif kind == "clothing":
-		_consume_faction_store_resource(fid, "food", 1, near)
+		var cf: int = 1 - _consume_workshop_stash_food(s, 1)
+		if cf > 0:
+			_consume_faction_store_resource(fid, "food", cf, near)
 		_consume_faction_store_resource(fid, "tools", 1, near)
 		_add_faction_store_resource(fid, "clothing", 1)
+
+
+func _release_reservation_entries(entries: Array) -> void:
+	for e in entries:
+		var ed: Dictionary = e as Dictionary
+		var sid: int = int(ed.get("site_id", -1))
+		if sid < 0 or not build_sites.has(sid):
+			continue
+		var s: Dictionary = build_sites[sid]
+		_ensure_site_store_reserved(s)
+		var res: Dictionary = (s.get("store_reserved", _empty_store_reserved()) as Dictionary).duplicate()
+		for rk in ed.keys():
+			if str(rk) == "site_id":
+				continue
+			var k: String = str(rk)
+			var amt: int = int(ed.get(k, 0))
+			if amt <= 0:
+				continue
+			res[k] = maxi(0, int(res.get(k, 0)) - amt)
+		s["store_reserved"] = res
+
+
+func _try_reserve_faction_materials(fid: int, requirements: Dictionary) -> Array:
+	var rem: Dictionary = {}
+	for rk in requirements.keys():
+		var kk: String = str(rk)
+		rem[kk] = int(requirements[kk])
+	var sites: Array = []
+	for s in build_sites.values():
+		if not s.complete or str(s.get("site_kind", "shelter")) != "storehouse":
+			continue
+		if not _build_site_matches_faction(s, fid):
+			continue
+		sites.append(s)
+	if sites.is_empty():
+		return []
+	var tc_id: int = int(_faction_town_center_site_id.get(fid, -1))
+	sites.sort_custom(
+		func(a, b) -> bool:
+			var aid: int = int((a as Dictionary).id)
+			var bid: int = int((b as Dictionary).id)
+			var apref: int = 0 if aid == tc_id else 1
+			var bpref: int = 0 if bid == tc_id else 1
+			if apref != bpref:
+				return apref < bpref
+			return aid < bid
+	)
+	var entries: Array = []
+	for rk2 in rem.keys():
+		var key: String = str(rk2)
+		var need_left: int = int(rem.get(key, 0))
+		if need_left <= 0:
+			continue
+		for svar in sites:
+			if need_left <= 0:
+				break
+			var s2: Dictionary = svar as Dictionary
+			var avail: int = _storehouse_unreserved_amount(s2, key)
+			if avail <= 0:
+				continue
+			var take: int = mini(need_left, avail)
+			_ensure_site_store_reserved(s2)
+			var res2: Dictionary = (s2.get("store_reserved", _empty_store_reserved()) as Dictionary).duplicate()
+			res2[key] = int(res2.get(key, 0)) + take
+			s2["store_reserved"] = res2
+			var found_chunk: bool = false
+			for ex in entries:
+				var xd: Dictionary = ex as Dictionary
+				if int(xd.get("site_id", -1)) == int(s2.id):
+					xd[key] = int(xd.get(key, 0)) + take
+					found_chunk = true
+					break
+			if not found_chunk:
+				var nd: Dictionary = {"site_id": int(s2.id), key: take}
+				entries.append(nd)
+			need_left -= take
+		if need_left > 0:
+			_release_reservation_entries(entries)
+			return []
+	return entries
+
+
+func _faction_goals_array(fid: int) -> Array:
+	if not _faction_goals.has(fid):
+		_faction_goals[fid] = []
+	return _faction_goals[fid] as Array
+
+
+func _faction_has_active_goal_kind(fid: int, kind: String) -> bool:
+	for g in _faction_goals_array(fid):
+		var gd: Dictionary = g as Dictionary
+		if str(gd.get("kind", "")) != kind:
+			continue
+		var st: String = str(gd.get("status", ""))
+		if st == "active" or st == "blocked":
+			return true
+	return false
+
+
+func _remove_goal_by_id(fid: int, goal_id: int) -> void:
+	var arr: Array = _faction_goals_array(fid)
+	for i in range(arr.size() - 1, -1, -1):
+		var gd: Dictionary = arr[i] as Dictionary
+		if int(gd.get("id", -1)) == goal_id:
+			arr.remove_at(i)
+			break
+
+
+func _transfer_goal_to_faction(from_fid: int, goal: Dictionary, to_fid: int) -> void:
+	if from_fid == to_fid:
+		return
+	var gid: int = int(goal.get("id", -1))
+	_remove_goal_by_id(from_fid, gid)
+	goal["faction_id"] = to_fid
+	_append_goal(to_fid, goal)
+	sprint_goals_transferred += 1
+	var k: String = str(goal.get("kind", "?"))
+	sprint_goals_transferred_by_kind[k] = int(sprint_goals_transferred_by_kind.get(k, 0)) + 1
+	print("[sprint1] goal_transferred_faction_merge goal_id=%d from_fid=%d to_fid=%d kind=%s" % [gid, from_fid, to_fid, k])
+	log_debug_event(
+		"sprint1",
+		"goal_transferred_faction_merge goal_id=%d from_fid=%d to_fid=%d kind=%s" % [gid, from_fid, to_fid, k]
+	)
+
+
+func _abandon_goal(fid: int, goal: Dictionary, log_key: String) -> void:
+	var gid: int = int(goal.get("id", -1))
+	_release_reservation_entries(goal.get("reserved_entries", []) as Array)
+	goal["status"] = "abandoned"
+	sprint_goals_abandoned += 1
+	var k: String = str(goal.get("kind", "?"))
+	print("[sprint1] %s goal_id=%d fid=%d kind=%s" % [log_key, gid, fid, k])
+	log_debug_event("sprint1", "%s goal_id=%d fid=%d kind=%s" % [log_key, gid, fid, k])
+	_remove_goal_by_id(fid, gid)
+
+
+func _complete_goal(fid: int, goal: Dictionary) -> void:
+	var gid: int = int(goal.get("id", -1))
+	_release_reservation_entries(goal.get("reserved_entries", []) as Array)
+	goal["status"] = "completed"
+	sprint_goals_completed += 1
+	var k: String = str(goal.get("kind", "?"))
+	print("[sprint1] goal_completed goal_id=%d fid=%d kind=%s" % [gid, fid, k])
+	log_debug_event("sprint1", "goal_completed goal_id=%d fid=%d kind=%s" % [gid, fid, k])
+	_remove_goal_by_id(fid, gid)
+
+
+func _log_goal_proposed(fid: int, goal: Dictionary) -> void:
+	var k: String = str(goal.get("kind", "?"))
+	sprint_goals_proposed += 1
+	sprint_goals_proposed_by_kind[k] = int(sprint_goals_proposed_by_kind.get(k, 0)) + 1
+	var gid: int = int(goal.get("id", -1))
+	print("[sprint1] goal_proposed goal_id=%d fid=%d kind=%s" % [gid, fid, k])
+	log_debug_event("sprint1", "goal_proposed goal_id=%d fid=%d kind=%s" % [gid, fid, k])
+
+
+func _log_goal_assigned(fid: int, goal: Dictionary, agent_id: int) -> void:
+	sprint_goals_assigned += 1
+	var ag: AgentData = agents.get(agent_id) as AgentData
+	var an: String = ag.agent_name if ag != null else str(agent_id)
+	var gid: int = int(goal.get("id", -1))
+	var k: String = str(goal.get("kind", "?"))
+	print("[sprint1] goal_assigned goal_id=%d fid=%d kind=%s agent=%s" % [gid, fid, k, an])
+	log_debug_event("sprint1", "goal_assigned goal_id=%d fid=%d kind=%s agent=%s" % [gid, fid, k, an])
+
+
+func count_living_profession_in_faction(fid: int, profession: String) -> int:
+	var n: int = 0
+	for a in agents.values():
+		if a.is_alive and a.faction_id == fid and a.profession == profession:
+			n += 1
+	return n
+
+
+func _pick_assignee_for_build_goal(fid: int) -> int:
+	var order: Array = ["builder", "woodcutter", "leader", "crafter", "forager", "hunter", "warrior"]
+	for prof in order:
+		for a in agents.values():
+			if not a.is_alive or a.faction_id != fid or is_bandit_agent(a):
+				continue
+			if a.profession == prof:
+				return a.id
+	for a2 in agents.values():
+		if a2.is_alive and a2.faction_id == fid and not is_bandit_agent(a2):
+			return a2.id
+	return -1
+
+
+func _pick_crafter_for_faction(fid: int) -> int:
+	var best: int = -1
+	for a in agents.values():
+		if not a.is_alive or a.faction_id != fid or a.profession != "crafter":
+			continue
+		if best < 0 or a.id < best:
+			best = a.id
+	return best
+
+
+func _first_completed_workshop_site_id(fid: int) -> int:
+	var best_id: int = -1
+	for s in build_sites.values():
+		if str(s.get("site_kind", "shelter")) != "workshop" or not s.complete:
+			continue
+		if int(s.get("owner_faction_id", -1)) != fid:
+			continue
+		var sid: int = int(s.id)
+		if best_id < 0 or sid < best_id:
+			best_id = sid
+	return best_id
+
+
+func _append_goal(fid: int, goal: Dictionary) -> void:
+	_faction_goals_array(fid).append(goal)
+
+
+func _faction_goals_validate_churn_after_recompute() -> void:
+	var fids: Array = _faction_goals.keys()
+	for fid in fids:
+		var fid_i: int = int(fid)
+		if not _faction_goals.has(fid_i):
+			continue
+		var pass1: Array = _faction_goals_array(fid_i).duplicate()
+		for g2 in pass1:
+			var gd: Dictionary = g2 as Dictionary
+			var st: String = str(gd.get("status", ""))
+			if st != "active" and st != "blocked":
+				continue
+			var aid: int = int(gd.get("assigned_agent_id", -1))
+			if aid < 0:
+				continue
+			var ag: AgentData = agents.get(aid) as AgentData
+			if ag == null or not ag.is_alive:
+				_abandon_goal(fid_i, gd, "goal_abandoned_faction_churn")
+				continue
+			var nf: int = ag.faction_id
+			if nf < 0:
+				_abandon_goal(fid_i, gd, "goal_abandoned_faction_churn")
+				continue
+			if nf != fid_i:
+				_transfer_goal_to_faction(fid_i, gd, nf)
+		if count_living_faction_members(fid_i) <= 0:
+			for g_rem in _faction_goals_array(fid_i).duplicate():
+				var gd2: Dictionary = g_rem as Dictionary
+				var st2: String = str(gd2.get("status", ""))
+				if st2 != "active" and st2 != "blocked":
+					continue
+				var aid2: int = int(gd2.get("assigned_agent_id", -1))
+				var ag2: AgentData = agents.get(aid2) as AgentData
+				if ag2 != null and ag2.is_alive and ag2.faction_id >= 0:
+					_transfer_goal_to_faction(fid_i, gd2, ag2.faction_id)
+				else:
+					_abandon_goal(fid_i, gd2, "goal_abandoned_empty_faction")
+			_faction_goals.erase(fid_i)
+
+
+func _faction_goals_tick_ttl() -> void:
+	for fid in _faction_goals.keys():
+		var fid_i: int = int(fid)
+		var arr: Array = _faction_goals_array(fid_i).duplicate()
+		for g in arr:
+			var gd: Dictionary = g as Dictionary
+			var st: String = str(gd.get("status", ""))
+			if st != "active" and st != "blocked":
+				continue
+			var t0: float = float(gd.get("created_sim_time", 0.0))
+			var ttl: float = float(gd.get("ttl_seconds", 60.0))
+			if _sim_time_total - t0 > ttl:
+				_abandon_goal(fid_i, gd, "goal_abandoned_ttl")
+
+
+func _maybe_propose_faction_goals(fid: int, leader_id: int) -> void:
+	if not is_civilizational_faction(fid) or leader_id < 0:
+		return
+	var leader: AgentData = agents.get(leader_id) as AgentData
+	if leader == null or not leader.is_alive or leader.faction_id != fid:
+		return
+	if not faction_has_completed_storehouse(fid) and not faction_has_incomplete_storehouse(fid):
+		if not _faction_has_active_goal_kind(fid, "build_storehouse"):
+			var site_sh: int = create_build_site(leader, "storehouse")
+			var gsh: Dictionary = {
+				"id": _next_faction_goal_id,
+				"kind": "build_storehouse",
+				"target_count": 1,
+				"current_count": 0,
+				"assigned_agent_id": -1,
+				"reserved_resources": {},
+				"status": "blocked",
+				"created_sim_time": _sim_time_total,
+				"ttl_seconds": GOAL_TTL_BUILD,
+				"target_site_id": site_sh,
+				"target_workshop_id": -1,
+				"reserved_entries": [],
+			}
+			_next_faction_goal_id += 1
+			var assign_sh: int = _pick_assignee_for_build_goal(fid)
+			gsh["assigned_agent_id"] = assign_sh
+			gsh["status"] = "active" if assign_sh >= 0 else "blocked"
+			_append_goal(fid, gsh)
+			_log_goal_proposed(fid, gsh)
+			if assign_sh >= 0:
+				_log_goal_assigned(fid, gsh, assign_sh)
+	var has_complete_ws: bool = false
+	for sx in build_sites.values():
+		if (
+			str(sx.get("site_kind", "shelter")) == "workshop"
+			and sx.complete
+			and int(sx.get("owner_faction_id", -1)) == fid
+		):
+			has_complete_ws = true
+			break
+	if (
+		count_living_profession_in_faction(fid, "crafter") > 0
+		and not has_complete_ws
+		and not has_incomplete_workshop_for_faction(fid)
+		and not _faction_has_active_goal_kind(fid, "build_workshop")
+	):
+		var site_ws: int = create_build_site(leader, "workshop")
+		var gws: Dictionary = {
+			"id": _next_faction_goal_id,
+			"kind": "build_workshop",
+			"target_count": 1,
+			"current_count": 0,
+			"assigned_agent_id": -1,
+			"reserved_resources": {},
+			"status": "blocked",
+			"created_sim_time": _sim_time_total,
+			"ttl_seconds": GOAL_TTL_BUILD,
+			"target_site_id": site_ws,
+			"target_workshop_id": -1,
+			"reserved_entries": [],
+		}
+		_next_faction_goal_id += 1
+		var assign_ws: int = _pick_assignee_for_build_goal(fid)
+		gws["assigned_agent_id"] = assign_ws
+		gws["status"] = "active" if assign_ws >= 0 else "blocked"
+		_append_goal(fid, gws)
+		_log_goal_proposed(fid, gws)
+		if assign_ws >= 0:
+			_log_goal_assigned(fid, gws, assign_ws)
+	var ws_id: int = _first_completed_workshop_site_id(fid)
+	if ws_id >= 0 and count_living_profession_in_faction(fid, "crafter") > 0:
+		if get_faction_store_total(fid, "tools") < 2 and not _faction_has_active_goal_kind(fid, "produce_tools"):
+			var crafter_t: int = _pick_crafter_for_faction(fid)
+			if crafter_t >= 0:
+				var req_t: Dictionary = {"wood": 2}
+				var ent_t: Array = _try_reserve_faction_materials(fid, req_t)
+				if not ent_t.is_empty():
+					var gt: Dictionary = {
+						"id": _next_faction_goal_id,
+						"kind": "produce_tools",
+						"target_count": 1,
+						"current_count": 0,
+						"assigned_agent_id": crafter_t,
+						"reserved_resources": req_t.duplicate(),
+						"status": "active",
+						"created_sim_time": _sim_time_total,
+						"ttl_seconds": GOAL_TTL_PRODUCE,
+						"target_site_id": -1,
+						"target_workshop_id": ws_id,
+						"reserved_entries": ent_t,
+					}
+					_next_faction_goal_id += 1
+					_append_goal(fid, gt)
+					_log_goal_proposed(fid, gt)
+					_log_goal_assigned(fid, gt, crafter_t)
+	var warr_n: int = count_living_profession_in_faction(fid, "warrior")
+	if (
+		ws_id >= 0
+		and warr_n > 0
+		and get_faction_store_total(fid, "weapons") < warr_n
+		and not _faction_has_active_goal_kind(fid, "produce_weapons")
+		and get_faction_store_total(fid, "tools") >= 1
+	):
+		var crafter_w: int = _pick_crafter_for_faction(fid)
+		if crafter_w >= 0:
+			var req_w: Dictionary = {"wood": 2, "tools": 1}
+			var ent_w: Array = _try_reserve_faction_materials(fid, req_w)
+			if not ent_w.is_empty():
+				var gw: Dictionary = {
+					"id": _next_faction_goal_id,
+					"kind": "produce_weapons",
+					"target_count": 1,
+					"current_count": 0,
+					"assigned_agent_id": crafter_w,
+					"reserved_resources": req_w.duplicate(),
+					"status": "active",
+					"created_sim_time": _sim_time_total,
+					"ttl_seconds": GOAL_TTL_PRODUCE,
+					"target_site_id": -1,
+					"target_workshop_id": ws_id,
+					"reserved_entries": ent_w,
+				}
+				_next_faction_goal_id += 1
+				_append_goal(fid, gw)
+				_log_goal_proposed(fid, gw)
+				_log_goal_assigned(fid, gw, crafter_w)
+	var mem_n: int = count_living_faction_members(fid)
+	var clothing_cap: int = maxi(1, mem_n / 3)
+	if (
+		ws_id >= 0
+		and count_living_profession_in_faction(fid, "crafter") > 0
+		and get_faction_store_total(fid, "clothing") < clothing_cap
+		and not _faction_has_active_goal_kind(fid, "produce_clothing")
+		and get_faction_store_total(fid, "tools") >= 1
+		and get_faction_store_total(fid, "food") >= 1
+	):
+		var crafter_c: int = _pick_crafter_for_faction(fid)
+		if crafter_c >= 0:
+			var req_c: Dictionary = {"food": 1, "tools": 1}
+			var ent_c: Array = _try_reserve_faction_materials(fid, req_c)
+			if not ent_c.is_empty():
+				var gc: Dictionary = {
+					"id": _next_faction_goal_id,
+					"kind": "produce_clothing",
+					"target_count": 1,
+					"current_count": 0,
+					"assigned_agent_id": crafter_c,
+					"reserved_resources": req_c.duplicate(),
+					"status": "active",
+					"created_sim_time": _sim_time_total,
+					"ttl_seconds": GOAL_TTL_PRODUCE,
+					"target_site_id": -1,
+					"target_workshop_id": ws_id,
+					"reserved_entries": ent_c,
+				}
+				_next_faction_goal_id += 1
+				_append_goal(fid, gc)
+				_log_goal_proposed(fid, gc)
+				_log_goal_assigned(fid, gc, crafter_c)
+
+
+func _faction_goals_tick_proposal_and_ttl() -> void:
+	_faction_goals_tick_ttl()
+	var seen: Dictionary = {}
+	for a in agents.values():
+		if not a.is_alive or is_bandit_agent(a) or a.faction_id < 0:
+			continue
+		var fid: int = a.faction_id
+		if seen.has(fid):
+			continue
+		seen[fid] = true
+		var lid: int = get_faction_leader_id(fid)
+		_maybe_propose_faction_goals(fid, lid)
+
+
+func get_assigned_goal_for_agent(agent_id: int) -> Dictionary:
+	for fid in _faction_goals.keys():
+		for g in _faction_goals_array(int(fid)):
+			var gd: Dictionary = g as Dictionary
+			if int(gd.get("assigned_agent_id", -2)) != agent_id:
+				continue
+			var st: String = str(gd.get("status", ""))
+			if st == "active":
+				return gd
+	return {}
+
+
+func get_goal_utility_bonus(agent: AgentData, action: String, target_id: int, withdraw_kind: String) -> float:
+	if agent == null or not agent.is_alive:
+		return 0.0
+	var g: Dictionary = get_assigned_goal_for_agent(agent.id)
+	if g.is_empty():
+		return 0.0
+	var kind: String = str(g.get("kind", ""))
+	var bonus: float = GOAL_BONUS_GENERAL
+	if kind == "build_storehouse" or kind == "build_workshop":
+		if action == "build" and target_id == int(g.get("target_site_id", -2)):
+			return bonus
+		if action == "gather" and agent.carrying == "none":
+			return bonus
+		if action == "withdraw" and withdraw_kind == "wood":
+			return bonus
+		return 0.0
+	var tws: int = int(g.get("target_workshop_id", -1))
+	if kind == "produce_tools":
+		if action == "craft" and target_id == tws:
+			return GOAL_BONUS_PRODUCE_CRAFT
+		if action == "withdraw" and withdraw_kind == "wood":
+			return bonus
+		if action == "gather" and agent.carrying == "none":
+			return bonus
+		if action == "deposit" and target_id == tws and (agent.carrying == "wood" or agent.carrying == "food"):
+			return bonus
+		return 0.0
+	if kind == "produce_weapons":
+		if action == "craft" and target_id == tws:
+			return GOAL_BONUS_PRODUCE_CRAFT
+		if action == "withdraw" and (withdraw_kind == "wood" or withdraw_kind == "food"):
+			return bonus
+		if action == "gather" and agent.carrying == "none":
+			return bonus
+		if action == "deposit" and target_id == tws:
+			return bonus
+		return 0.0
+	if kind == "produce_clothing":
+		if action == "craft" and target_id == tws:
+			return GOAL_BONUS_PRODUCE_CRAFT
+		if action == "withdraw":
+			return bonus
+		if action == "gather" and agent.carrying == "none":
+			return bonus
+		if action == "deposit" and target_id == tws:
+			return bonus
+		return 0.0
+	return 0.0
+
+
+func _on_craft_completed_for_goals(agent_id: int, site_id: int, recipe_kind: String) -> void:
+	var ag: AgentData = agents.get(agent_id) as AgentData
+	if ag == null:
+		return
+	var fid: int = ag.faction_id
+	if fid < 0:
+		return
+	var want: String = ""
+	match recipe_kind:
+		"tool":
+			want = "produce_tools"
+		"weapon":
+			want = "produce_weapons"
+		"clothing":
+			want = "produce_clothing"
+		_:
+			return
+	for g in _faction_goals_array(fid):
+		var gd: Dictionary = g as Dictionary
+		if str(gd.get("status", "")) != "active":
+			continue
+		if int(gd.get("assigned_agent_id", -1)) != agent_id:
+			continue
+		if str(gd.get("kind", "")) != want:
+			continue
+		if int(gd.get("target_workshop_id", -2)) != site_id:
+			continue
+		_release_reservation_entries(gd.get("reserved_entries", []) as Array)
+		gd["reserved_entries"] = []
+		gd["current_count"] = int(gd.get("current_count", 0)) + 1
+		if int(gd["current_count"]) >= int(gd.get("target_count", 1)):
+			_complete_goal(fid, gd)
+		return
+
+
+func _on_build_site_completed_for_goals(site_id: int, site_kind: String) -> void:
+	var s: Dictionary = build_sites.get(site_id, {}) as Dictionary
+	var owner_f: int = int(s.get("owner_faction_id", -1))
+	if owner_f < 0:
+		return
+	var want: String = ""
+	if site_kind == "storehouse":
+		want = "build_storehouse"
+	elif site_kind == "workshop":
+		want = "build_workshop"
+	else:
+		return
+	for g in _faction_goals_array(owner_f):
+		var gd: Dictionary = g as Dictionary
+		if str(gd.get("status", "")) != "active":
+			continue
+		if str(gd.get("kind", "")) != want:
+			continue
+		if int(gd.get("target_site_id", -2)) != site_id:
+			continue
+		gd["current_count"] = int(gd.get("current_count", 0)) + 1
+		if int(gd["current_count"]) >= int(gd.get("target_count", 1)):
+			_complete_goal(owner_f, gd)
+		return
 
 
 func advance_craft(agent_id: int, site_id: int, delta: float) -> void:
@@ -2108,6 +2854,7 @@ func advance_craft(agent_id: int, site_id: int, delta: float) -> void:
 		return
 	var k: String = str(pr.kind)
 	_consume_craft_and_grant(site_id, k)
+	_on_craft_completed_for_goals(agent_id, site_id, k)
 	if k == "tool":
 		sprint_tools_crafted += 1
 	elif k == "weapon":
@@ -2355,8 +3102,11 @@ func contribute_wood_to_build_site(site_id: int, agent_id: int) -> void:
 			log_debug_event("build", "Workshop complete site=%d: %s" % [site_id, ", ".join(names)])
 			if node_bs != null and node_bs.has_method("mark_complete"):
 				node_bs.mark_complete()
+			_on_build_site_completed_for_goals(site_id, sk)
 		elif sk == "storehouse":
-			s["store_inv"] = _empty_store_inv()
+			s["store_inv"] = {"food": 4, "wood": 4, "tools": 0, "weapons": 0, "clothing": 0}
+			s["store_reserved"] = _empty_store_reserved()
+			print("[sprint1] storehouse_bootstrap site=%d fid=%d food=4 wood=4" % [site_id, owner_f])
 			if owner_f >= 0:
 				if not _faction_town_center_site_id.has(owner_f):
 					_faction_town_center_site_id[owner_f] = site_id
@@ -2366,6 +3116,7 @@ func contribute_wood_to_build_site(site_id: int, agent_id: int) -> void:
 			log_debug_event("build", "Storehouse complete site=%d fid=%d: %s" % [site_id, owner_f, ", ".join(names)])
 			if node_bs != null and node_bs.has_method("mark_complete"):
 				node_bs.mark_complete()
+			_on_build_site_completed_for_goals(site_id, sk)
 		else:
 			shelters_completed += 1
 			print("Shelter ", s.id, " completed by ", ", ".join(names))
@@ -2531,4 +3282,23 @@ func _exit_tree() -> void:
 	print("walls_built_total=%d walls_destroyed_total=%d walls_remaining=%d" % [walls_built_total, walls_destroyed_total, walls.size()])
 	print("shelters_completed=%d territories_established=%d leader_changes_total=%d" % [shelters_completed, territories_peak, leader_changes_total])
 	print("combat_melee_hits=%d max_affection=%.2f reputation_entries_total=%d" % [combat_attacks_total, max_aff, rep_total])
+	var gk_parts: PackedStringArray = PackedStringArray()
+	var gk_keys: Array = sprint_goals_proposed_by_kind.keys()
+	gk_keys.sort()
+	for gkk in gk_keys:
+		gk_parts.append("%s=%d" % [str(gkk), int(sprint_goals_proposed_by_kind[gkk])])
+	var gtk_parts: PackedStringArray = PackedStringArray()
+	var gtk_keys: Array = sprint_goals_transferred_by_kind.keys()
+	gtk_keys.sort()
+	for gtkk in gtk_keys:
+		gtk_parts.append("%s=%d" % [str(gtkk), int(sprint_goals_transferred_by_kind[gtkk])])
+	print(
+		"goals_lifecycle proposed=%d assigned=%d completed=%d abandoned=%d transferred=%d by_kind[%s] transferred_by_kind[%s]"
+		% [
+			sprint_goals_proposed, sprint_goals_assigned, sprint_goals_completed, sprint_goals_abandoned,
+			sprint_goals_transferred,
+			", ".join(gk_parts) if gk_parts.size() > 0 else "",
+			", ".join(gtk_parts) if gtk_parts.size() > 0 else ""
+		]
+	)
 	print("========== END FINAL METRICS ==========")

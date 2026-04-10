@@ -1,21 +1,25 @@
 class_name UtilityAI
 extends RefCounted
 
-## Utility AI scorer. Personality + profession (1.5× primary category) + Sprint 1 hunt/craft/deposit.
+## Utility AI: professions, hunt/craft, storehouse deposit/withdraw economy.
 
 
 static func _profession_category_multiplier(agent: AgentData, category: String) -> float:
 	match agent.profession:
 		"forager":
-			return 1.5 if category == "gather_food" else 1.0
+			if category == "gather_food" or category == "deposit":
+				return 1.5
+			return 1.0
 		"woodcutter":
-			return 1.5 if category == "gather_wood" else 1.0
+			if category == "gather_wood" or category == "deposit":
+				return 1.5
+			return 1.0
 		"builder":
-			return 1.5 if category == "build" else 1.0
+			return 1.5 if category == "build" or category == "withdraw" else 1.0
 		"hunter":
 			return 1.5 if category == "hunt" else 1.0
 		"crafter":
-			return 1.5 if category == "craft" else 1.0
+			return 1.5 if category == "craft" or category == "withdraw" else 1.0
 		"warrior":
 			return 1.5 if category == "attack" else 1.0
 		"leader":
@@ -24,8 +28,14 @@ static func _profession_category_multiplier(agent: AgentData, category: String) 
 			return 1.0
 
 
+static func _finalize_choice(d: Dictionary) -> Dictionary:
+	if not d.has("withdraw_kind"):
+		d["withdraw_kind"] = ""
+	return d
+
+
 static func _choose_bandit(agent: AgentData, world) -> Dictionary:
-	var best: Dictionary = {"action": "wander", "score": 0.0, "target_id": -1}
+	var best: Dictionary = {"action": "wander", "score": 0.0, "target_id": -1, "withdraw_kind": ""}
 	var mimic: Dictionary = world.get_leader_action_mimic_bonus(agent)
 	var mimic_bonus: float = float(mimic.get("bonus", 0.0))
 	var mimic_act: String = str(mimic.get("action", ""))
@@ -33,13 +43,13 @@ static func _choose_bandit(agent: AgentData, world) -> Dictionary:
 		var eat_score: float = (100.0 - agent.hunger) * 1.2
 		if mimic_act == "eat":
 			eat_score += mimic_bonus
-		best = {"action": "eat", "score": eat_score, "target_id": -1}
+		best = {"action": "eat", "score": eat_score, "target_id": -1, "withdraw_kind": ""}
 	var rest_score: float = (100.0 - agent.rest) * 0.85
 	rest_score *= world.get_home_rest_bonus_factor(agent)
 	if mimic_act == "rest":
 		rest_score += mimic_bonus
 	if rest_score > best.score:
-		best = {"action": "rest", "score": rest_score, "target_id": -1}
+		best = {"action": "rest", "score": rest_score, "target_id": -1, "withdraw_kind": ""}
 	var atk_tid: int = world.find_nearest_attack_target(agent.id, agent.position)
 	if atk_tid >= 0:
 		var other: AgentData = world.get_agent_data(atk_tid)
@@ -49,21 +59,21 @@ static func _choose_bandit(agent: AgentData, world) -> Dictionary:
 			if mimic_act == "attack":
 				atk_score += mimic_bonus
 			if atk_score > best.score:
-				best = {"action": "attack", "score": atk_score, "target_id": atk_tid}
+				best = {"action": "attack", "score": atk_score, "target_id": atk_tid, "withdraw_kind": ""}
 	var wall_tid: int = world.find_nearest_enemy_wall(agent.id, agent.position)
 	if wall_tid >= 0 and atk_tid < 0:
 		var wscore: float = 40.0 + agent.aggression * 24.0
 		if mimic_act == "attack_wall":
 			wscore += mimic_bonus
 		if wscore > best.score:
-			best = {"action": "attack_wall", "score": wscore, "target_id": wall_tid}
+			best = {"action": "attack_wall", "score": wscore, "target_id": wall_tid, "withdraw_kind": ""}
 	if best.score < 5.0:
-		best = {"action": "wander", "score": 5.0, "target_id": -1}
+		best = {"action": "wander", "score": 5.0, "target_id": -1, "withdraw_kind": ""}
 	return best
 
 
 static func choose_action(agent: AgentData, world) -> Dictionary:
-	var best: Dictionary = {"action": "wander", "score": 0.0, "target_id": -1}
+	var best: Dictionary = {"action": "wander", "score": 0.0, "target_id": -1, "withdraw_kind": ""}
 	if not agent.is_alive:
 		return best
 	if world.is_bandit_agent(agent):
@@ -78,7 +88,48 @@ static func choose_action(agent: AgentData, world) -> Dictionary:
 		if mimic_act == "eat":
 			eat_score += mimic_bonus
 		if eat_score > best.score:
-			best = {"action": "eat", "score": eat_score, "target_id": -1}
+			best = {"action": "eat", "score": eat_score, "target_id": -1, "withdraw_kind": ""}
+
+	if agent.carrying == "none" and agent.faction_id >= 0:
+		if agent.hunger < 62.0 and world.get_faction_store_total(agent.faction_id, "food") > 0:
+			var st_food: int = world.find_nearest_storehouse_with_stock(
+				agent, agent.position, "food", 50.0
+			)
+			if st_food >= 0:
+				var wdraw_f: float = 94.0 + (62.0 - agent.hunger) * 1.1
+				wdraw_f *= _profession_category_multiplier(agent, "withdraw")
+				if mimic_act == "withdraw":
+					wdraw_f += mimic_bonus
+				if wdraw_f > best.score:
+					best = {
+						"action": "withdraw",
+						"score": wdraw_f,
+						"target_id": st_food,
+						"withdraw_kind": "food"
+					}
+
+	if agent.carrying == "none" and agent.faction_id >= 0:
+		var want_wood: bool = (
+			agent.profession in ["woodcutter", "builder", "crafter", "leader"]
+			or world.wood_needed_at_build_site(agent.id)
+			or world.has_incomplete_workshop_for_faction(agent.faction_id)
+		)
+		if want_wood and world.get_faction_store_total(agent.faction_id, "wood") > 0:
+			var st_wood: int = world.find_nearest_storehouse_with_stock(
+				agent, agent.position, "wood", 50.0
+			)
+			if st_wood >= 0:
+				var wdraw_w: float = 90.0 + agent.industriousness * 12.0
+				wdraw_w *= _profession_category_multiplier(agent, "withdraw")
+				if mimic_act == "withdraw":
+					wdraw_w += mimic_bonus
+				if wdraw_w > best.score:
+					best = {
+						"action": "withdraw",
+						"score": wdraw_w,
+						"target_id": st_wood,
+						"withdraw_kind": "wood"
+					}
 
 	if agent.profession == "crafter" and agent.carrying == "none" and agent.faction_id >= 0:
 		var craft_ws: int = world.find_nearest_completed_workshop_for_faction(agent, agent.position)
@@ -88,18 +139,30 @@ static func choose_action(agent: AgentData, world) -> Dictionary:
 			if mimic_act == "craft":
 				craft_score += mimic_bonus
 			if craft_score > best.score:
-				best = {"action": "craft", "score": craft_score, "target_id": craft_ws}
+				best = {"action": "craft", "score": craft_score, "target_id": craft_ws, "withdraw_kind": ""}
+
+	if agent.faction_id >= 0 and agent.carrying != "none":
+		var sh_dep: int = world.find_nearest_completed_storehouse_for_deposit(
+			agent, agent.position, world.STOREHOUSE_DEPOSIT_RANGE
+		)
+		if sh_dep >= 0:
+			var sh_score: float = 88.0 + agent.industriousness * 10.0
+			sh_score *= _profession_category_multiplier(agent, "deposit")
+			if mimic_act == "deposit":
+				sh_score += mimic_bonus
+			if sh_score > best.score:
+				best = {"action": "deposit", "score": sh_score, "target_id": sh_dep, "withdraw_kind": ""}
 
 	if agent.faction_id >= 0 and (agent.carrying == "wood" or agent.carrying == "food"):
 		var dep_ws: int = world.find_nearest_completed_workshop_for_faction(agent, agent.position)
 		if dep_ws >= 0:
-			var dep_score: float = 54.0 + agent.industriousness * 20.0
+			var dep_score: float = 38.0 + agent.industriousness * 12.0
 			if agent.profession == "crafter":
-				dep_score *= 1.35
+				dep_score *= 1.15
 			if mimic_act == "deposit":
 				dep_score += mimic_bonus
 			if dep_score > best.score:
-				best = {"action": "deposit", "score": dep_score, "target_id": dep_ws}
+				best = {"action": "deposit", "score": dep_score, "target_id": dep_ws, "withdraw_kind": ""}
 
 	if agent.carrying == "none":
 		var hunt_tid: int = world.find_nearest_huntable_animal(agent.position, 52.0)
@@ -112,7 +175,7 @@ static func choose_action(agent: AgentData, world) -> Dictionary:
 			if mimic_act == "hunt":
 				hunt_score += mimic_bonus
 			if hunt_score > best.score:
-				best = {"action": "hunt", "score": hunt_score, "target_id": hunt_tid}
+				best = {"action": "hunt", "score": hunt_score, "target_id": hunt_tid, "withdraw_kind": ""}
 
 	if agent.carrying == "none":
 		var gather_food_score: float = (100.0 - agent.hunger) * (0.6 + agent.industriousness * 0.4)
@@ -121,7 +184,7 @@ static func choose_action(agent: AgentData, world) -> Dictionary:
 			gather_food_score += mimic_bonus
 		var nearest_food: int = world.find_nearest_food_source(agent.position)
 		if nearest_food >= 0 and gather_food_score > best.score:
-			best = {"action": "gather", "score": gather_food_score, "target_id": nearest_food}
+			best = {"action": "gather", "score": gather_food_score, "target_id": nearest_food, "withdraw_kind": ""}
 
 	if agent.carrying == "none":
 		var wood_score: float
@@ -136,19 +199,21 @@ static func choose_action(agent: AgentData, world) -> Dictionary:
 				break
 		if has_friend_for_build and world.has_nearby_incomplete_build_site(agent.position, 30.0):
 			wood_score *= 2.0
+		if agent.profession == "woodcutter" and world.faction_needs_workshop_wood_supply(agent.faction_id):
+			wood_score += 25.0
 		wood_score *= _profession_category_multiplier(agent, "gather_wood")
 		if mimic_act == "gather":
 			wood_score += mimic_bonus
 		var nearest_wood: int = world.find_nearest_wood_source(agent.position)
 		if nearest_wood >= 0 and wood_score > best.score:
-			best = {"action": "gather", "score": wood_score, "target_id": nearest_wood}
+			best = {"action": "gather", "score": wood_score, "target_id": nearest_wood, "withdraw_kind": ""}
 
 	var rest_score: float = (100.0 - agent.rest) * (0.8 + agent.caution * 0.4)
 	rest_score *= world.get_home_rest_bonus_factor(agent)
 	if mimic_act == "rest":
 		rest_score += mimic_bonus
 	if rest_score > best.score:
-		best = {"action": "rest", "score": rest_score, "target_id": -1}
+		best = {"action": "rest", "score": rest_score, "target_id": -1, "withdraw_kind": ""}
 
 	var social_score: float = (100.0 - agent.social) * (0.5 + agent.sociability * 1.0)
 	social_score *= _profession_category_multiplier(agent, "socialize")
@@ -158,7 +223,7 @@ static func choose_action(agent: AgentData, world) -> Dictionary:
 	if nearest_agent >= 0:
 		social_score += world.get_inter_faction_social_cooperation_bonus(agent, nearest_agent)
 	if nearest_agent >= 0 and social_score > best.score:
-		best = {"action": "socialize", "score": social_score, "target_id": nearest_agent}
+		best = {"action": "socialize", "score": social_score, "target_id": nearest_agent, "withdraw_kind": ""}
 
 	if agent.carrying == "none":
 		var atk_tid2: int = world.find_nearest_attack_target(agent.id, agent.position)
@@ -173,7 +238,7 @@ static func choose_action(agent: AgentData, world) -> Dictionary:
 				if mimic_act == "attack":
 					atk_score2 += mimic_bonus
 				if atk_score2 > best.score:
-					best = {"action": "attack", "score": atk_score2, "target_id": atk_tid2}
+					best = {"action": "attack", "score": atk_score2, "target_id": atk_tid2, "withdraw_kind": ""}
 
 		var wall_tid2: int = world.find_nearest_enemy_wall(agent.id, agent.position)
 		if wall_tid2 >= 0 and atk_tid2 < 0:
@@ -181,20 +246,33 @@ static func choose_action(agent: AgentData, world) -> Dictionary:
 			if mimic_act == "attack_wall":
 				wscore2 += mimic_bonus
 			if wscore2 > best.score:
-				best = {"action": "attack_wall", "score": wscore2, "target_id": wall_tid2}
+				best = {"action": "attack_wall", "score": wscore2, "target_id": wall_tid2, "withdraw_kind": ""}
 
-	if agent.carrying == "wood":
-		var build_site: int = world.find_build_site_for_agent(agent.id)
+	var has_faction_wood: bool = (
+		agent.faction_id >= 0 and world.get_faction_store_total(agent.faction_id, "wood") > 0
+	)
+	var can_supply_build: bool = agent.carrying == "wood" or has_faction_wood
+	if can_supply_build:
+		var ws_in_range: int = -1
+		if agent.carrying == "wood" or has_faction_wood:
+			ws_in_range = world.find_incomplete_workshop_for_wood_within(agent, 30.0)
+		var build_site: int = ws_in_range if ws_in_range >= 0 else world.find_build_site_for_agent(agent.id)
+		if agent.carrying == "wood" and ws_in_range >= 0:
+			world.maybe_log_workshop_prioritized(agent, ws_in_range)
 		if build_site >= 0:
 			var build_score: float = 60.0 * (0.7 + agent.industriousness * 0.6)
+			if ws_in_range >= 0:
+				build_score += 92.0
+			elif has_faction_wood and agent.carrying != "wood":
+				build_score += 48.0
 			build_score *= _profession_category_multiplier(agent, "build")
 			build_score += world.get_inter_faction_build_cooperation_bonus(agent, build_site)
 			if mimic_act == "build":
 				build_score += mimic_bonus
 			if build_score > best.score:
-				best = {"action": "build", "score": build_score, "target_id": build_site}
+				best = {"action": "build", "score": build_score, "target_id": build_site, "withdraw_kind": ""}
 
 	if best.score < 5.0:
-		best = {"action": "wander", "score": 5.0, "target_id": -1}
+		best = {"action": "wander", "score": 5.0, "target_id": -1, "withdraw_kind": ""}
 
-	return best
+	return _finalize_choice(best)

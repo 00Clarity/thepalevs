@@ -101,5 +101,7 @@ func category_color(cat: String) -> Color:
 			return Color(1.0, 0.78, 0.4, 1.0)
 		"bandit":
 			return Color(0.55, 0.2, 0.2, 1.0)
+		"sprint1":
+			return Color(0.95, 0.85, 0.4, 1.0)
 		_:
 			return Color(0.9, 0.9, 0.95, 1.0)

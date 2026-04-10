@@ -51,8 +51,10 @@ var home_site_id: int = -1
 var current_action: String = "wander"
 var current_target_id: int = -1
 
-# Carrying - simple single-slot inventory for v1. "none" / "food" / "wood"
+# Carrying - simple single-slot inventory for v1. "none" / "food" / "wood" / "food_rich"
 var carrying: String = "none"
+## Set by UtilityAI when action == "withdraw" (food | wood).
+var withdraw_kind: String = ""
 
 # Relationships - keyed by other agent's id, value is affection (-100..100)
 var relationships: Dictionary = {}

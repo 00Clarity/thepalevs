@@ -6,10 +6,10 @@ const _BanditPersonality = preload("res://scripts/bandit.gd")
 ## Central authority for the world. Manages agents, resources, build sites.
 ## Implements the interface UtilityAI queries.
 
-@export var agent_count: int = 10
-@export var food_source_count: int = 12
-@export var wood_source_count: int = 6
-@export var spawn_radius: float = 30.0
+@export var agent_count: int = 16
+@export var food_source_count: int = 20
+@export var wood_source_count: int = 10
+@export var spawn_radius: float = 45.0
 @export var resource_respawn_time: float = 30.0
 @export var wood_per_shelter: int = 8
 @export var debug_log_interactions: bool = true
@@ -40,10 +40,15 @@ var _bandit_agent_ids: Dictionary = {}
 var _animals: Dictionary = {}
 var next_animal_id: int = 500000
 ## faction_id (civilizational) -> { "tools": int, "weapons": int, "clothing": int }
-var _faction_crafted: Dictionary = {}
 ## Per-agent craft progress when action == craft
 var _craft_progress: Dictionary = {}
 var _wild_zone_positions: Array[Vector3] = []
+## Wall-clock throttle for should_start_workshop_for_crafter (per agent id).
+var _workshop_start_cooldown_wall_sec: Dictionary = {}
+## Sim-time throttle for [sprint1] workshop_prioritized log (per faction).
+var _workshop_prioritized_log_sim_by_faction: Dictionary = {}
+## First completed storehouse per civilizational faction (town center).
+var _faction_town_center_site_id: Dictionary = {}
 
 var _nav_region: NavigationRegion3D = null
 var _nav_rebake_pending: bool = false
@@ -147,6 +152,11 @@ const NAME_POOL: Array = [
 const BANDIT_FACTION_ID: int = -2
 const HOSTILE_FACTION_MIN_ID: int = -99
 const WORKSHOP_WOOD_REQUIRED: int = 12
+const STOREHOUSE_WOOD_REQUIRED: int = 10
+const FACTION_MIN_MEMBERS_FOR_STOREHOUSE: int = 3
+const STOREHOUSE_DEPOSIT_RANGE: float = 15.0
+const STOREHOUSE_WITHDRAW_RANGE: float = 12.0
+const WALL_RING_WOOD_FROM_STORE: int = 6
 const CRAFT_ACTION_DURATION: float = 5.0
 const ANIMAL_DEER_HEALTH: float = 30.0
 const ANIMAL_DEER_FLEE_RADIUS: float = 10.0
@@ -649,6 +659,13 @@ func _try_build_walls_all_factions() -> void:
 			continue
 		if not _territory_centroids.has(fid):
 			continue
+		var tcent: Variant = _territory_centroids.get(fid, null)
+		var cpos: Vector3 = Vector3.ZERO
+		if tcent != null:
+			cpos = (tcent as Dictionary)["centroid"] as Vector3
+		if get_faction_store_total(fid, "wood") >= WALL_RING_WOOD_FROM_STORE:
+			_consume_faction_store_resource(fid, "wood", WALL_RING_WOOD_FROM_STORE, cpos)
+			log_debug_event("sprint1", "walls_from_store fid=%d wood=%d" % [fid, WALL_RING_WOOD_FROM_STORE])
 		_build_wall_ring_for_faction(fid)
 		_faction_wall_last_build[fid] = _sim_time_total
 
@@ -922,7 +939,7 @@ func _print_sim_diagnostic() -> void:
 	print("[agents] data_entries=%d alive=%d" % [agents.size(), alive_n])
 	var action_counts: Dictionary = {
 		"wander": 0, "gather": 0, "eat": 0, "rest": 0, "socialize": 0, "build": 0, "attack": 0,
-		"attack_wall": 0, "hunt": 0, "deposit": 0, "craft": 0, "_other": 0
+		"attack_wall": 0, "hunt": 0, "deposit": 0, "withdraw": 0, "craft": 0, "_other": 0
 	}
 	for a in agents.values():
 		if not a.is_alive:
@@ -933,12 +950,13 @@ func _print_sim_diagnostic() -> void:
 		else:
 			action_counts["_other"] = action_counts["_other"] + 1
 	print(
-		"[actions] wander=%d gather=%d eat=%d rest=%d socialize=%d build=%d attack=%d attack_wall=%d hunt=%d deposit=%d craft=%d other=%d"
+		"[actions] wander=%d gather=%d eat=%d rest=%d socialize=%d build=%d attack=%d attack_wall=%d hunt=%d deposit=%d withdraw=%d craft=%d other=%d"
 		% [
 			action_counts["wander"], action_counts["gather"], action_counts["eat"],
 			action_counts["rest"], action_counts["socialize"], action_counts["build"],
 			action_counts["attack"], action_counts["attack_wall"], action_counts["hunt"],
-			action_counts["deposit"], action_counts["craft"], action_counts["_other"]
+			action_counts["deposit"], action_counts["withdraw"], action_counts["craft"],
+			action_counts["_other"]
 		]
 	)
 	print(
@@ -1027,12 +1045,37 @@ func _print_sim_diagnostic() -> void:
 			else:
 				contrib_names.append("#" + str(cid))
 		print(
-			"  site id=%d wood=%d/%d complete=%s contributors=%s"
+			"  site id=%d kind=%s wood=%d/%d complete=%s contributors=%s"
 			% [
-				site_id, s.wood_contributed, s.wood_needed, str(s.complete),
-				", ".join(contrib_names)
+				site_id, str(s.get("site_kind", "shelter")), s.wood_contributed, s.wood_needed,
+				str(s.complete), 				", ".join(contrib_names)
 			]
 		)
+	var store_agg: Dictionary = {}
+	for s2 in build_sites.values():
+		if not s2.complete or str(s2.get("site_kind", "shelter")) != "storehouse":
+			continue
+		var of2: int = int(s2.get("owner_faction_id", -1))
+		if of2 < 0:
+			continue
+		if not store_agg.has(of2):
+			store_agg[of2] = {"food": 0, "wood": 0, "tools": 0, "weapons": 0, "clothing": 0}
+		var inv2: Dictionary = s2.get("store_inv", {}) as Dictionary
+		var bucket: Dictionary = store_agg[of2] as Dictionary
+		for ik in ["food", "wood", "tools", "weapons", "clothing"]:
+			bucket[ik] = int(bucket.get(ik, 0)) + int(inv2.get(ik, 0))
+	for fk in store_agg.keys():
+		var b: Dictionary = store_agg[fk] as Dictionary
+		var tc: int = int(_faction_town_center_site_id.get(int(fk), -1))
+		print(
+			"[storehouse_agg] fid=%d town_center_site=%d food=%d wood=%d tools=%d weapons=%d clothing=%d"
+			% [
+				int(fk), tc, int(b.get("food", 0)), int(b.get("wood", 0)), int(b.get("tools", 0)),
+				int(b.get("weapons", 0)), int(b.get("clothing", 0))
+			]
+		)
+	if store_agg.is_empty():
+		print("[storehouse_agg] none")
 	var crit_parts: PackedStringArray = PackedStringArray()
 	const EPS: float = 0.0001
 	for a in agents.values():
@@ -1287,6 +1330,12 @@ func get_territory_overlay_rings() -> Array:
 
 func spawn_agents() -> void:
 	var used_names: Array = []
+	var cluster_spread: float = spawn_radius * 0.2
+	var cluster_centers: Array[Vector3] = [
+		Vector3(spawn_radius * 0.48, 0.5, spawn_radius * 0.38),
+		Vector3(-spawn_radius * 0.46, 0.5, spawn_radius * 0.36),
+		Vector3(0.0, 0.5, -spawn_radius * 0.52),
+	]
 	for i in range(agent_count):
 		var id: int = next_id
 		next_id += 1
@@ -1306,7 +1355,17 @@ func spawn_agents() -> void:
 		data.max_age = randf_range(180.0, 240.0)
 		data.max_health = 100.0
 		data.health = 100.0
-		data.position = random_position()
+		var ci: int = i % 3
+		var center: Vector3 = cluster_centers[ci]
+		data.position = center + Vector3(
+			randf_range(-cluster_spread, cluster_spread),
+			0.0,
+			randf_range(-cluster_spread, cluster_spread)
+		)
+		data.position.y = 0.5
+		var lim: float = spawn_radius * 0.95
+		data.position.x = clampf(data.position.x, -lim, lim)
+		data.position.z = clampf(data.position.z, -lim, lim)
 		_used_agent_names[agent_name] = true
 		agents[id] = data
 
@@ -1363,14 +1422,20 @@ func _init_wild_zones() -> void:
 
 
 func _profession_scores_from_personality(data: AgentData) -> Dictionary:
+	## Tuned so hunter wins high-aggression / low-caution niches (vs warrior = high aggression + caution)
+	## and crafter competes with woodcutter via sociability + industriousness blend.
+	var ind: float = data.industriousness
+	var soc: float = data.sociability
+	var agg: float = data.aggression
+	var cau: float = data.caution
 	return {
-		"forager": data.caution * 1.35 + (1.0 - data.aggression) * 0.12,
-		"woodcutter": data.industriousness * 1.28,
-		"builder": data.industriousness * 0.72 + data.caution * 0.48,
-		"hunter": data.aggression * 1.12 + (1.0 - data.caution) * 0.38,
-		"crafter": data.industriousness * 1.08 + data.sociability * 0.22,
-		"warrior": data.aggression * 1.32,
-		"leader": data.sociability * 1.28,
+		"forager": cau * 1.1 + (1.0 - agg) * 0.24,
+		"woodcutter": ind * 1.22,
+		"builder": ind * 0.66 + cau * 0.54,
+		"hunter": agg * 1.05 + (1.0 - cau) * 0.58,
+		"crafter": ind * 1.0 + soc * 0.54,
+		"warrior": agg * 1.18 + cau * 0.2,
+		"leader": soc * 1.12,
 	}
 
 
@@ -1584,25 +1649,16 @@ func get_faction_mean_hunger(fid: int) -> float:
 	return sum / float(n)
 
 
-func _ensure_faction_goods(fid: int) -> void:
-	if fid < 0:
-		return
-	if not _faction_crafted.has(fid):
-		_faction_crafted[fid] = {"tools": 0, "weapons": 0, "clothing": 0}
-
-
 func get_faction_weapon_stock(fid: int) -> int:
 	if fid < 0:
 		return 0
-	_ensure_faction_goods(fid)
-	return int(_faction_crafted[fid].weapons)
+	return get_faction_store_total(fid, "weapons")
 
 
 func get_gather_speed_multiplier(agent: AgentData) -> float:
 	if agent.faction_id < 0:
 		return 1.0
-	_ensure_faction_goods(agent.faction_id)
-	if int(_faction_crafted[agent.faction_id].tools) > 0:
+	if get_faction_store_total(agent.faction_id, "tools") > 0:
 		return 1.3
 	return 1.0
 
@@ -1610,10 +1666,235 @@ func get_gather_speed_multiplier(agent: AgentData) -> float:
 func get_need_decay_multiplier_for_agent(agent: AgentData) -> float:
 	if agent.faction_id < 0:
 		return 1.0
-	_ensure_faction_goods(agent.faction_id)
-	if int(_faction_crafted[agent.faction_id].clothing) > 0:
+	if get_faction_store_total(agent.faction_id, "clothing") > 0:
 		return 0.8
 	return 1.0
+
+
+func _build_site_matches_faction(s: Dictionary, fid: int) -> bool:
+	if fid < 0:
+		return false
+	if int(s.get("owner_faction_id", -1)) == fid:
+		return true
+	if int(s.get("starter_faction_id", -1)) == fid:
+		return true
+	for c_id in s.contributors:
+		if agents.has(c_id) and (agents[c_id] as AgentData).faction_id == fid:
+			return true
+	return false
+
+
+func _empty_store_inv() -> Dictionary:
+	return {"food": 0, "wood": 0, "tools": 0, "weapons": 0, "clothing": 0}
+
+
+func count_living_faction_members(fid: int) -> int:
+	var n: int = 0
+	for a in agents.values():
+		if a.is_alive and a.faction_id == fid:
+			n += 1
+	return n
+
+
+func faction_has_completed_storehouse(fid: int) -> bool:
+	if fid < 0:
+		return false
+	for s in build_sites.values():
+		if not s.complete or str(s.get("site_kind", "shelter")) != "storehouse":
+			continue
+		if _build_site_matches_faction(s, fid):
+			return true
+	return false
+
+
+func faction_has_incomplete_storehouse(fid: int) -> bool:
+	if fid < 0:
+		return false
+	for s in build_sites.values():
+		if s.complete or str(s.get("site_kind", "shelter")) != "storehouse":
+			continue
+		if _build_site_matches_faction(s, fid):
+			return true
+	return false
+
+
+func should_start_storehouse(agent: AgentData) -> bool:
+	if is_bandit_agent(agent) or agent.faction_id < 0:
+		return false
+	if count_living_faction_members(agent.faction_id) < FACTION_MIN_MEMBERS_FOR_STOREHOUSE:
+		return false
+	if faction_has_completed_storehouse(agent.faction_id) or faction_has_incomplete_storehouse(agent.faction_id):
+		return false
+	return true
+
+
+func get_faction_store_total(fid: int, key: String) -> int:
+	if fid < 0:
+		return 0
+	var sum: int = 0
+	for s in build_sites.values():
+		if not s.complete or str(s.get("site_kind", "shelter")) != "storehouse":
+			continue
+		if not _build_site_matches_faction(s, fid):
+			continue
+		var inv: Dictionary = s.get("store_inv", {}) as Dictionary
+		sum += int(inv.get(key, 0))
+	return sum
+
+
+func _add_faction_store_resource(fid: int, key: String, amount: int) -> void:
+	if fid < 0 or amount <= 0:
+		return
+	var tc_id: int = int(_faction_town_center_site_id.get(fid, -1))
+	var target: Dictionary = {}
+	if tc_id >= 0 and build_sites.has(tc_id):
+		target = build_sites[tc_id]
+	else:
+		for s in build_sites.values():
+			if not s.complete or str(s.get("site_kind", "shelter")) != "storehouse":
+				continue
+			if not _build_site_matches_faction(s, fid):
+				continue
+			target = s
+			break
+	if target.is_empty():
+		return
+	var inv: Dictionary = (target.get("store_inv", _empty_store_inv()) as Dictionary).duplicate()
+	inv[key] = int(inv.get(key, 0)) + amount
+	target["store_inv"] = inv
+
+
+func _consume_faction_store_resource(fid: int, key: String, amount: int, near_pos: Vector3) -> bool:
+	if fid < 0 or amount <= 0:
+		return false
+	if get_faction_store_total(fid, key) < amount:
+		return false
+	var remaining: int = amount
+	var entries: Array = []
+	for s in build_sites.values():
+		if not s.complete or str(s.get("site_kind", "shelter")) != "storehouse":
+			continue
+		if not _build_site_matches_faction(s, fid):
+			continue
+		var inv: Dictionary = s.get("store_inv", {}) as Dictionary
+		var have: int = int(inv.get(key, 0))
+		if have <= 0:
+			continue
+		entries.append({"s": s, "d": near_pos.distance_squared_to(s.position as Vector3)})
+		entries.sort_custom(
+			func(a, b) -> bool: return float((a as Dictionary).d) < float((b as Dictionary).d)
+		)
+	for e in entries:
+		var s: Dictionary = e.s as Dictionary
+		var inv: Dictionary = (s.get("store_inv", _empty_store_inv()) as Dictionary).duplicate()
+		var have: int = int(inv.get(key, 0))
+		var take: int = mini(have, remaining)
+		inv[key] = have - take
+		s["store_inv"] = inv
+		remaining -= take
+		if remaining <= 0:
+			return true
+	return false
+
+
+func find_nearest_completed_storehouse_for_deposit(agent: AgentData, from_pos: Vector3, max_dist: float) -> int:
+	if agent.faction_id < 0:
+		return -1
+	var best_d: float = INF
+	var best_id: int = -1
+	var max_sq: float = max_dist * max_dist
+	for s in build_sites.values():
+		if not s.complete or str(s.get("site_kind", "shelter")) != "storehouse":
+			continue
+		if not _build_site_matches_faction(s, agent.faction_id):
+			continue
+		var d: float = from_pos.distance_squared_to(s.position)
+		if d <= max_sq and d < best_d:
+			best_d = d
+			best_id = int(s.id)
+	return best_id
+
+
+func find_nearest_storehouse_with_stock(agent: AgentData, from_pos: Vector3, key: String, max_dist: float) -> int:
+	if agent.faction_id < 0:
+		return -1
+	var best_d: float = INF
+	var best_id: int = -1
+	var max_sq: float = max_dist * max_dist
+	for s in build_sites.values():
+		if not s.complete or str(s.get("site_kind", "shelter")) != "storehouse":
+			continue
+		if not _build_site_matches_faction(s, agent.faction_id):
+			continue
+		var inv: Dictionary = s.get("store_inv", {}) as Dictionary
+		if int(inv.get(key, 0)) <= 0:
+			continue
+		var d: float = from_pos.distance_squared_to(s.position)
+		if d <= max_sq and d < best_d:
+			best_d = d
+			best_id = int(s.id)
+	return best_id
+
+
+func is_completed_storehouse_site(site_id: int) -> bool:
+	if not build_sites.has(site_id):
+		return false
+	var s: Dictionary = build_sites[site_id]
+	return s.complete and str(s.get("site_kind", "shelter")) == "storehouse"
+
+
+func try_deposit_to_storehouse(agent_id: int, site_id: int) -> bool:
+	var ag: AgentData = agents.get(agent_id)
+	if ag == null or not ag.is_alive or is_bandit_agent(ag) or ag.faction_id < 0:
+		return false
+	if not is_completed_storehouse_site(site_id):
+		return false
+	var s: Dictionary = build_sites[site_id]
+	if not _build_site_matches_faction(s, ag.faction_id):
+		return false
+	if ag.position.distance_to(s.position) > STOREHOUSE_DEPOSIT_RANGE:
+		return false
+	if ag.carrying == "none":
+		return false
+	var inv: Dictionary = (s.get("store_inv", _empty_store_inv()) as Dictionary).duplicate()
+	var k: String = "food"
+	var add: int = 1
+	if ag.carrying == "wood":
+		k = "wood"
+	elif ag.carrying == "food" or ag.carrying == "food_rich":
+		k = "food"
+	else:
+		return false
+	inv[k] = int(inv.get(k, 0)) + add
+	s["store_inv"] = inv
+	ag.carrying = "none"
+	log_debug_event("sprint1", "deposit %s -> storehouse %d %s+%d" % [ag.agent_name, site_id, k, add])
+	return true
+
+
+func try_withdraw_from_storehouse(agent_id: int, site_id: int, kind: String) -> bool:
+	var ag: AgentData = agents.get(agent_id)
+	if ag == null or not ag.is_alive or is_bandit_agent(ag) or ag.faction_id < 0:
+		return false
+	if ag.carrying != "none":
+		return false
+	if not is_completed_storehouse_site(site_id):
+		return false
+	var s: Dictionary = build_sites[site_id]
+	if not _build_site_matches_faction(s, ag.faction_id):
+		return false
+	if ag.position.distance_to(s.position) > STOREHOUSE_WITHDRAW_RANGE:
+		return false
+	if kind != "food" and kind != "wood":
+		return false
+	var inv: Dictionary = (s.get("store_inv", _empty_store_inv()) as Dictionary).duplicate()
+	if int(inv.get(kind, 0)) <= 0:
+		return false
+	inv[kind] = int(inv.get(kind, 0)) - 1
+	s["store_inv"] = inv
+	ag.carrying = "food" if kind == "food" else "wood"
+	log_debug_event("sprint1", "withdraw %s <- storehouse %d %s" % [ag.agent_name, site_id, kind])
+	return true
 
 
 func has_incomplete_workshop_for_faction(fid: int) -> bool:
@@ -1624,14 +1905,64 @@ func has_incomplete_workshop_for_faction(fid: int) -> bool:
 			continue
 		if s.complete:
 			continue
-		var owns: bool = false
-		for c_id in s.contributors:
-			if agents.has(c_id) and (agents[c_id] as AgentData).faction_id == fid:
-				owns = true
-				break
-		if owns or int(s.get("owner_faction_id", -1)) == fid:
+		if _build_site_matches_faction(s, fid):
 			return true
 	return false
+
+
+func crafter_is_near_faction_workshop(agent: AgentData, radius: float = 8.0) -> bool:
+	if agent.faction_id < 0:
+		return false
+	var rsq: float = radius * radius
+	for s in build_sites.values():
+		if str(s.get("site_kind", "shelter")) != "workshop":
+			continue
+		if not _build_site_matches_faction(s, agent.faction_id):
+			continue
+		if agent.position.distance_squared_to(s.position) <= rsq:
+			return true
+	return false
+
+
+func find_incomplete_workshop_for_wood_within(agent: AgentData, max_dist: float = 30.0) -> int:
+	if agent.faction_id < 0:
+		return -1
+	var best_d: float = INF
+	var best_id: int = -1
+	var max_sq: float = max_dist * max_dist
+	for s in build_sites.values():
+		if s.complete:
+			continue
+		if str(s.get("site_kind", "shelter")) != "workshop":
+			continue
+		if not _agent_can_contribute_to_build_site(agent, s):
+			continue
+		var d: float = agent.position.distance_squared_to(s.position)
+		if d <= max_sq and d < best_d:
+			best_d = d
+			best_id = int(s.id)
+	return best_id
+
+
+func faction_needs_workshop_wood_supply(fid: int) -> bool:
+	if fid < 0 or not has_incomplete_workshop_for_faction(fid):
+		return false
+	for a in agents.values():
+		if a.is_alive and a.faction_id == fid and a.profession == "crafter":
+			return true
+	return false
+
+
+func maybe_log_workshop_prioritized(agent: AgentData, site_id: int) -> void:
+	var fid: int = agent.faction_id
+	if fid < 0:
+		return
+	var last: float = float(_workshop_prioritized_log_sim_by_faction.get(fid, -1e9))
+	if _sim_time_total - last < 10.0:
+		return
+	_workshop_prioritized_log_sim_by_faction[fid] = _sim_time_total
+	print("[sprint1] workshop_prioritized agent=%s site=%d" % [agent.agent_name, site_id])
+	log_debug_event("sprint1", "workshop_prioritized %s site=%d" % [agent.agent_name, site_id])
 
 
 func should_start_workshop_for_crafter(agent: AgentData) -> bool:
@@ -1639,14 +1970,23 @@ func should_start_workshop_for_crafter(agent: AgentData) -> bool:
 		return false
 	if has_incomplete_workshop_for_faction(agent.faction_id):
 		return false
-	var t_sec: float = Time.get_ticks_msec() / 1000.0
-	if agent.last_build_site_attempt > 0.0 and t_sec - agent.last_build_site_attempt < 10.0:
+	if crafter_is_near_faction_workshop(agent, 8.0):
 		return false
+	var has_light_bond: bool = false
 	for v in agent.relationships.values():
-		if v > 20.0:
-			agent.last_build_site_attempt = t_sec
-			return true
-	return false
+		if float(v) > 15.0:
+			has_light_bond = true
+			break
+	if not has_light_bond:
+		return false
+	var t_sec: float = Time.get_ticks_msec() / 1000.0
+	var last_w: float = float(_workshop_start_cooldown_wall_sec.get(agent.id, -1e9))
+	if t_sec - last_w < 20.0:
+		return false
+	_workshop_start_cooldown_wall_sec[agent.id] = t_sec
+	print("[sprint1] workshop_triggered agent=%s faction=%d" % [agent.agent_name, agent.faction_id])
+	log_debug_event("sprint1", "workshop_triggered %s faction=%d" % [agent.agent_name, agent.faction_id])
+	return true
 
 
 func workshop_has_craftable_recipe(site_id: int) -> bool:
@@ -1706,15 +2046,14 @@ func _pick_craft_recipe_for_site(site_id: int) -> String:
 	var fid: int = int(s.get("owner_faction_id", -1))
 	if fid < 0:
 		return ""
-	var sw: int = int(s.get("stash_wood", 0))
-	var sf: int = int(s.get("stash_food", 0))
-	_ensure_faction_goods(fid)
-	var tools: int = int(_faction_crafted[fid].tools)
-	if sf >= 1 and tools >= 1:
+	var w: int = get_faction_store_total(fid, "wood")
+	var f: int = get_faction_store_total(fid, "food")
+	var tools: int = get_faction_store_total(fid, "tools")
+	if f >= 1 and tools >= 1:
 		return "clothing"
-	if sw >= 2 and tools >= 1:
+	if w >= 2 and tools >= 1:
 		return "weapon"
-	if sw >= 2:
+	if w >= 2:
 		return "tool"
 	return ""
 
@@ -1726,18 +2065,18 @@ func _consume_craft_and_grant(site_id: int, kind: String) -> void:
 	var fid: int = int(s.get("owner_faction_id", -1))
 	if fid < 0:
 		return
-	_ensure_faction_goods(fid)
+	var near: Vector3 = s.position as Vector3
 	if kind == "tool":
-		s.stash_wood = int(s.get("stash_wood", 0)) - 2
-		_faction_crafted[fid].tools = int(_faction_crafted[fid].tools) + 1
+		_consume_faction_store_resource(fid, "wood", 2, near)
+		_add_faction_store_resource(fid, "tools", 1)
 	elif kind == "weapon":
-		s.stash_wood = int(s.get("stash_wood", 0)) - 2
-		_faction_crafted[fid].tools = maxi(0, int(_faction_crafted[fid].tools) - 1)
-		_faction_crafted[fid].weapons = int(_faction_crafted[fid].weapons) + 1
+		_consume_faction_store_resource(fid, "wood", 2, near)
+		_consume_faction_store_resource(fid, "tools", 1, near)
+		_add_faction_store_resource(fid, "weapons", 1)
 	elif kind == "clothing":
-		s.stash_food = int(s.get("stash_food", 0)) - 1
-		_faction_crafted[fid].tools = maxi(0, int(_faction_crafted[fid].tools) - 1)
-		_faction_crafted[fid].clothing = int(_faction_crafted[fid].clothing) + 1
+		_consume_faction_store_resource(fid, "food", 1, near)
+		_consume_faction_store_resource(fid, "tools", 1, near)
+		_add_faction_store_resource(fid, "clothing", 1)
 
 
 func advance_craft(agent_id: int, site_id: int, delta: float) -> void:
@@ -1855,12 +2194,20 @@ func find_nearest_attack_target(from_id: int, from_pos: Vector3, max_range: floa
 	return best_id
 
 
+func _agent_can_contribute_to_build_site(agent: AgentData, s: Dictionary) -> bool:
+	if agent.id in s.contributors:
+		return true
+	if agent.faction_id >= 0 and _build_site_matches_faction(s, agent.faction_id):
+		return true
+	return false
+
+
 func find_build_site_for_agent(agent_id: int) -> int:
 	# Prefer a site this agent contributed to
 	for s in build_sites.values():
 		if not s.complete and agent_id in s.contributors:
 			return s.id
-	# Otherwise nearest incomplete
+	# Otherwise nearest incomplete site this agent may help (same faction / starter, not random enemies')
 	if not agents.has(agent_id):
 		return -1
 	var agent: AgentData = agents[agent_id]
@@ -1869,11 +2216,15 @@ func find_build_site_for_agent(agent_id: int) -> int:
 	for s in build_sites.values():
 		if s.complete:
 			continue
+		if not _agent_can_contribute_to_build_site(agent, s):
+			continue
 		var d: float = agent.position.distance_squared_to(s.position)
 		if d < best_dist:
 			best_dist = d
 			best_id = s.id
 	# If none exist and agent has a friend (rate-limited), create workshop or shelter
+	if best_id < 0 and should_start_storehouse(agent):
+		best_id = create_build_site(agent, "storehouse")
 	if best_id < 0 and should_start_workshop_for_crafter(agent):
 		best_id = create_build_site(agent, "workshop")
 	if best_id < 0 and should_start_build_site(agent):
@@ -1914,16 +2265,22 @@ func create_build_site(agent: AgentData, site_kind: String = "shelter") -> int:
 	add_child(node)
 	node.global_position = pos
 	node.name = "BuildSite_" + str(id)
-	var wneed: int = WORKSHOP_WOOD_REQUIRED if site_kind == "workshop" else wood_per_shelter
+	var wneed: int = wood_per_shelter
+	if site_kind == "workshop":
+		wneed = WORKSHOP_WOOD_REQUIRED
+	elif site_kind == "storehouse":
+		wneed = STOREHOUSE_WOOD_REQUIRED
+	var starter_f: int = agent.faction_id if agent.faction_id >= 0 else -1
 	build_sites[id] = {
 		"id": id, "position": pos, "node": node,
 		"wood_needed": wneed, "wood_contributed": 0,
 		"complete": false, "contributors": [], "owner_faction_id": -1,
+		"starter_faction_id": starter_f,
 		"site_kind": site_kind, "stash_wood": 0, "stash_food": 0
 	}
 	if node.has_method("set_opacity"):
 		node.set_opacity(0.25)
-	var label: String = "workshop" if site_kind == "workshop" else "shelter"
+	var label: String = site_kind if site_kind == "workshop" or site_kind == "storehouse" else "shelter"
 	agent.record_memory("Started building " + label)
 	return id
 
@@ -1963,12 +2320,21 @@ func contribute_wood_to_build_site(site_id: int, agent_id: int) -> void:
 	var s = build_sites[site_id]
 	if s.complete:
 		return
+	var contrib_agent: AgentData = agents.get(agent_id)
+	if contrib_agent == null:
+		return
+	if contrib_agent.carrying == "wood":
+		contrib_agent.carrying = "none"
+	elif contrib_agent.position.distance_to(s.position) <= 8.0 and _consume_faction_store_resource(
+		contrib_agent.faction_id, "wood", 1, contrib_agent.position
+	):
+		pass
+	else:
+		return
 	s.wood_contributed += 1
 	if not agent_id in s.contributors:
 		s.contributors.append(agent_id)
-	var contrib_agent: AgentData = agents.get(agent_id)
-	if contrib_agent != null:
-		log_debug_event("build", "%s contributed wood (%d/%d) site=%d" % [contrib_agent.agent_name, s.wood_contributed, s.wood_needed, site_id])
+	log_debug_event("build", "%s contributed wood (%d/%d) site=%d" % [contrib_agent.agent_name, s.wood_contributed, s.wood_needed, site_id])
 	var node_bs: Node = s.node
 	if node_bs != null and node_bs.has_method("set_opacity"):
 		var frac: float = clampf(float(s.wood_contributed) / float(s.wood_needed), 0.0, 1.0)
@@ -1987,6 +2353,17 @@ func contribute_wood_to_build_site(site_id: int, agent_id: int) -> void:
 		var sk: String = str(s.get("site_kind", "shelter"))
 		if sk == "workshop":
 			log_debug_event("build", "Workshop complete site=%d: %s" % [site_id, ", ".join(names)])
+			if node_bs != null and node_bs.has_method("mark_complete"):
+				node_bs.mark_complete()
+		elif sk == "storehouse":
+			s["store_inv"] = _empty_store_inv()
+			if owner_f >= 0:
+				if not _faction_town_center_site_id.has(owner_f):
+					_faction_town_center_site_id[owner_f] = site_id
+					s["is_town_center"] = true
+				else:
+					s["is_town_center"] = false
+			log_debug_event("build", "Storehouse complete site=%d fid=%d: %s" % [site_id, owner_f, ", ".join(names)])
 			if node_bs != null and node_bs.has_method("mark_complete"):
 				node_bs.mark_complete()
 		else:

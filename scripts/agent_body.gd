@@ -107,7 +107,8 @@ func _physics_process(delta: float) -> void:
 				data.hunger_critical_time,
 				data.current_action,
 				data.current_target_id,
-				data.position
+				data.position,
+				world.get_gather_speed_multiplier(data)
 			)
 
 	# Periodically re-evaluate what to do
@@ -129,6 +130,7 @@ func reevaluate_action() -> void:
 	var choice: Dictionary = UtilityAI.choose_action(data, world)
 	var na: String = choice.action
 	var nt: int = int(choice.target_id)
+	data.withdraw_kind = str(choice.get("withdraw_kind", "")) if na == "withdraw" else ""
 	if na != data.current_action:
 		_gather_progress = 0.0
 	if SimAuditLog.level >= SimAuditLog.Level.FULL:
@@ -175,6 +177,10 @@ func reevaluate_action() -> void:
 			var bsp = world.get_build_site_position(nt)
 			if bsp != null:
 				nav_agent.target_position = bsp
+		"withdraw":
+			var wsp = world.get_build_site_position(nt)
+			if wsp != null:
+				nav_agent.target_position = wsp
 
 
 func play_death_visual() -> void:
@@ -242,8 +248,15 @@ func execute_current_action(delta: float) -> void:
 					world.apply_melee_to_animal(data.id, data.current_target_id)
 		"deposit":
 			if nav_agent.is_navigation_finished():
-				if world.try_deposit_stash_at_workshop(data.id, data.current_target_id):
+				if world.is_completed_storehouse_site(data.current_target_id):
+					if world.try_deposit_to_storehouse(data.id, data.current_target_id):
+						data.record_memory("Deposited at storehouse")
+				elif world.try_deposit_stash_at_workshop(data.id, data.current_target_id):
 					data.record_memory("Deposited at workshop")
+		"withdraw":
+			if nav_agent.is_navigation_finished() and data.withdraw_kind != "":
+				if world.try_withdraw_from_storehouse(data.id, data.current_target_id, data.withdraw_kind):
+					data.record_memory("Withdrew " + data.withdraw_kind)
 		"craft":
 			if nav_agent.is_navigation_finished():
 				world.advance_craft(data.id, data.current_target_id, delta)
@@ -261,10 +274,9 @@ func execute_current_action(delta: float) -> void:
 					data.modify_affection(other.id, bump)
 					other.modify_affection(data.id, bump)
 		"build":
-			if nav_agent.is_navigation_finished() and data.carrying == "wood":
+			if nav_agent.is_navigation_finished():
 				world.contribute_wood_to_build_site(data.current_target_id, data.id)
-				data.carrying = "none"
-				data.record_memory("Helped build shelter")
+				data.record_memory("Helped build site")
 				var contributors: Array = world.get_build_site_contributors(data.current_target_id)
 				for c_id in contributors:
 					if c_id == data.id:

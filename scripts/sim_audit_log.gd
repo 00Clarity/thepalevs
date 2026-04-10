@@ -165,7 +165,8 @@ func log_state_tick(
 	hunger_critical_time: float,
 	action: String,
 	target_id: int,
-	pos: Vector3
+	pos: Vector3,
+	gather_speed_mult: float = 1.0
 ) -> void:
 	if level < Level.FULL or _file == null:
 		return
@@ -184,6 +185,7 @@ func log_state_tick(
 			"action": action,
 			"target_id": target_id,
 			"pos": {"x": pos.x, "y": pos.y, "z": pos.z},
+			"gather_speed_mult": gather_speed_mult,
 		}
 	)
 

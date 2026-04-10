@@ -1,6 +1,8 @@
 class_name WorldManager
 extends Node3D
 
+const _BanditPersonality = preload("res://scripts/bandit.gd")
+
 ## Central authority for the world. Manages agents, resources, build sites.
 ## Implements the interface UtilityAI queries.
 
@@ -21,6 +23,9 @@ extends Node3D
 @export var build_site_scene: PackedScene
 @export var wall_segment_scene: PackedScene
 @export var wall_gate_scene: PackedScene
+@export var animal_deer_scene: PackedScene
+@export var bandit_spawn_position: Vector3 = Vector3(28.0, 0.5, 28.0)
+@export var bandit_count: int = 3
 
 var agents: Dictionary = {}          # id -> AgentData
 var bodies: Dictionary = {}        # id -> AgentBody node
@@ -29,6 +34,16 @@ var build_sites: Dictionary = {}    # id -> build_site dict
 ## wall_id -> { "id", "faction_id", "node": Node, "is_gate": bool }
 var walls: Dictionary = {}
 var next_id: int = 1
+## Sprint 1: bandits use faction_id == BANDIT_FACTION_ID; excluded from union-find cliques.
+var _bandit_agent_ids: Dictionary = {}
+## animal_id -> { "id", "zone_idx", "health", "max_health", "food_yield", "node", "position" }
+var _animals: Dictionary = {}
+var next_animal_id: int = 500000
+## faction_id (civilizational) -> { "tools": int, "weapons": int, "clothing": int }
+var _faction_crafted: Dictionary = {}
+## Per-agent craft progress when action == craft
+var _craft_progress: Dictionary = {}
+var _wild_zone_positions: Array[Vector3] = []
 
 var _nav_region: NavigationRegion3D = null
 var _nav_rebake_pending: bool = false
@@ -98,6 +113,15 @@ var natural_deaths_interval: int = 0
 var walls_destroyed_interval: int = 0
 var leader_changes_interval: int = 0
 
+## Sprint 1 diagnostics (printed in SIM DIAGNOSTIC)
+var sprint_animals_killed: int = 0
+var sprint_tools_crafted: int = 0
+var sprint_weapons_crafted: int = 0
+var sprint_clothing_crafted: int = 0
+var sprint_bandits_killed: int = 0
+var sprint_civilians_killed_by_bandits: int = 0
+var _sprint_profession_mid_printed: bool = false
+
 ## faction_id -> { "centroid": Vector3, "radius": float }
 var _territory_centroids: Dictionary = {}
 ## faction_id -> leader agent id
@@ -119,6 +143,17 @@ const NAME_POOL: Array = [
 	"Rook", "Pell", "Sora", "Kell", "Nim", "Aro", "Wen", "Dex"
 ]
 
+## Design doc §2: hostile external groups (bandits = -2).
+const BANDIT_FACTION_ID: int = -2
+const HOSTILE_FACTION_MIN_ID: int = -99
+const WORKSHOP_WOOD_REQUIRED: int = 12
+const CRAFT_ACTION_DURATION: float = 5.0
+const ANIMAL_DEER_HEALTH: float = 30.0
+const ANIMAL_DEER_FLEE_RADIUS: float = 10.0
+const ANIMAL_DEER_FOOD_YIELD: float = 40.0
+const ANIMALS_PER_ZONE: int = 2
+const WILD_ZONE_COUNT: int = 4
+
 
 func _ready() -> void:
 	_nav_region = get_parent().get_node_or_null("NavigationRegion3D") as NavigationRegion3D
@@ -127,8 +162,13 @@ func _ready() -> void:
 		await get_tree().physics_frame
 	else:
 		await get_tree().physics_frame
+	_init_wild_zones()
 	spawn_resources()
 	spawn_agents()
+	_assign_all_spawn_professions()
+	_print_profession_distribution("start")
+	spawn_bandits()
+	spawn_animals_initial()
 	_recompute_factions()
 	_compute_territory_centroids()
 	_update_faction_leaders()
@@ -247,16 +287,60 @@ func get_inter_faction_relationship_avg(faction_a: int, faction_b: int) -> float
 	return sum_pairs / float(n_pairs)
 
 
+func is_hostile_external_faction(fid: int) -> bool:
+	return fid <= BANDIT_FACTION_ID and fid >= HOSTILE_FACTION_MIN_ID
+
+
+func is_civilizational_faction(fid: int) -> bool:
+	return fid > 0
+
+
+func is_bandit_agent_id(agent_id: int) -> bool:
+	return _bandit_agent_ids.has(agent_id)
+
+
+func is_bandit_agent(agent: AgentData) -> bool:
+	return agent != null and agent.faction_id == BANDIT_FACTION_ID
+
+
 func can_factions_fight_each_other(faction_a: int, faction_b: int) -> bool:
-	if faction_a < 0 or faction_b < 0 or faction_a == faction_b:
+	if faction_a == faction_b:
+		return false
+	if is_hostile_external_faction(faction_a) and is_civilizational_faction(faction_b):
+		return true
+	if is_hostile_external_faction(faction_b) and is_civilizational_faction(faction_a):
+		return true
+	if faction_a < 0 or faction_b < 0:
 		return false
 	return get_inter_faction_relationship_avg(faction_a, faction_b) <= INTER_FACTION_HOSTILE_MAX
 
 
 func should_factions_seek_kill_each_other(faction_a: int, faction_b: int) -> bool:
-	if faction_a < 0 or faction_b < 0 or faction_a == faction_b:
+	if faction_a == faction_b:
+		return false
+	if is_hostile_external_faction(faction_a) or is_hostile_external_faction(faction_b):
+		return false
+	if faction_a < 0 or faction_b < 0:
 		return false
 	return get_inter_faction_relationship_avg(faction_a, faction_b) <= INTER_FACTION_BLOOD_FEUD_MAX
+
+
+func attack_pair_allowed(attacker: AgentData, victim: AgentData) -> bool:
+	if attacker == null or victim == null or not attacker.is_alive or not victim.is_alive:
+		return false
+	if attacker.id == victim.id:
+		return false
+	if attacker.faction_id == victim.faction_id:
+		return false
+	var af: int = attacker.faction_id
+	var vf: int = victim.faction_id
+	if is_hostile_external_faction(af) and is_civilizational_faction(vf):
+		return true
+	if is_hostile_external_faction(vf) and is_civilizational_faction(af):
+		return true
+	if is_civilizational_faction(af) and is_civilizational_faction(vf):
+		return can_factions_fight_each_other(af, vf)
+	return false
 
 
 func get_inter_faction_blood_feud_attack_bonus(faction_a: int, faction_b: int) -> float:
@@ -332,7 +416,11 @@ func get_leader_action_mimic_bonus(agent: AgentData) -> Dictionary:
 
 func find_nearest_enemy_wall(from_id: int, from_pos: Vector3, max_range: float = 15.0) -> int:
 	var self_d: AgentData = agents.get(from_id)
-	if self_d == null or not self_d.is_alive or self_d.faction_id < 0:
+	if self_d == null or not self_d.is_alive:
+		return -1
+	if self_d.faction_id == -1:
+		return -1
+	if self_d.faction_id < 0 and not is_hostile_external_faction(self_d.faction_id):
 		return -1
 	var max_sq: float = max_range * max_range
 	var best_d: float = INF
@@ -488,7 +576,7 @@ func _count_leader_changes_since_last() -> void:
 
 func _apply_gossip_bleed() -> void:
 	for a in agents.values():
-		if not a.is_alive:
+		if not a.is_alive or is_bandit_agent(a):
 			continue
 		for tid in a.reputation.keys():
 			var oid: int = int(tid)
@@ -513,6 +601,8 @@ func _apply_cross_faction_affection_decay() -> void:
 			if not b.is_alive:
 				continue
 			if a.faction_id >= 0 and b.faction_id >= 0 and a.faction_id == b.faction_id:
+				continue
+			if is_hostile_external_faction(a.faction_id) or is_hostile_external_faction(b.faction_id):
 				continue
 			var v: float = float(a.relationships[tid])
 			if absf(v) < 0.0001:
@@ -696,7 +786,9 @@ func _spawn_child_from_parents(p1: AgentData, p2: AgentData) -> void:
 	data.reputation = {}
 	data.last_reproduction_time = -10000.0
 	data.home_site_id = -1
+	assign_profession_for_child(data, p1, p2)
 	agents[id] = data
+	log_debug_event("profession", "child %s -> %s" % [child_name, data.profession])
 	var body: AgentBody = agent_scene.instantiate() as AgentBody
 	add_child(body)
 	body.initialize(data, self)
@@ -830,7 +922,7 @@ func _print_sim_diagnostic() -> void:
 	print("[agents] data_entries=%d alive=%d" % [agents.size(), alive_n])
 	var action_counts: Dictionary = {
 		"wander": 0, "gather": 0, "eat": 0, "rest": 0, "socialize": 0, "build": 0, "attack": 0,
-		"attack_wall": 0, "_other": 0
+		"attack_wall": 0, "hunt": 0, "deposit": 0, "craft": 0, "_other": 0
 	}
 	for a in agents.values():
 		if not a.is_alive:
@@ -841,11 +933,12 @@ func _print_sim_diagnostic() -> void:
 		else:
 			action_counts["_other"] = action_counts["_other"] + 1
 	print(
-		"[actions] wander=%d gather=%d eat=%d rest=%d socialize=%d build=%d attack=%d attack_wall=%d other=%d"
+		"[actions] wander=%d gather=%d eat=%d rest=%d socialize=%d build=%d attack=%d attack_wall=%d hunt=%d deposit=%d craft=%d other=%d"
 		% [
 			action_counts["wander"], action_counts["gather"], action_counts["eat"],
 			action_counts["rest"], action_counts["socialize"], action_counts["build"],
-			action_counts["attack"], action_counts["attack_wall"], action_counts["_other"]
+			action_counts["attack"], action_counts["attack_wall"], action_counts["hunt"],
+			action_counts["deposit"], action_counts["craft"], action_counts["_other"]
 		]
 	)
 	print(
@@ -955,6 +1048,17 @@ func _print_sim_diagnostic() -> void:
 		if pegged.size() > 0:
 			crit_parts.append("%s[%s]" % [a.agent_name, ", ".join(pegged)])
 	print("[critical_needs] %s" % (", ".join(crit_parts) if crit_parts.size() > 0 else "none"))
+	if _sim_time_total >= 300.0 and not _sprint_profession_mid_printed:
+		_sprint_profession_mid_printed = true
+		_print_profession_distribution("after_300s")
+	var hunt_per_min: float = float(sprint_animals_killed) / maxf(_sim_time_total / 60.0, 0.01)
+	print(
+		"[sprint1] animals_killed=%d hunt_per_min~%.2f tools=%d weapons=%d clothing=%d bandits_killed=%d civs_by_bandits=%d"
+		% [
+			sprint_animals_killed, hunt_per_min, sprint_tools_crafted, sprint_weapons_crafted,
+			sprint_clothing_crafted, sprint_bandits_killed, sprint_civilians_killed_by_bandits
+		]
+	)
 	print("========== END DIAGNOSTIC ==========")
 	births_interval = 0
 	natural_deaths_interval = 0
@@ -1047,8 +1151,11 @@ func _recompute_factions() -> void:
 	var ids: Array = []
 	for id in agents.keys():
 		var ad: AgentData = agents[id]
-		if ad.is_alive:
-			ids.append(id)
+		if not ad.is_alive:
+			continue
+		if _bandit_agent_ids.has(id):
+			continue
+		ids.append(id)
 	if ids.is_empty():
 		_faction_color_by_member_signature.clear()
 		return
@@ -1131,6 +1238,13 @@ func _recompute_factions() -> void:
 		var nc2: Color = get_faction_color(id2)
 		if pf2 != nf2 or _faction_color_hex(pc2) != _faction_color_hex(nc2):
 			log_debug_event("color", "%s: faction %s→%s %s→%s" % [ad2.agent_name, str(pf2), str(nf2), _faction_color_hex(pc2), _faction_color_hex(nc2)])
+	for bid in _bandit_agent_ids.keys():
+		if not agents.has(bid):
+			continue
+		var bd: AgentData = agents[bid]
+		if bd.is_alive:
+			bd.faction_id = BANDIT_FACTION_ID
+			_faction_colors[bid] = Color(0.38, 0.18, 0.14)
 
 
 func get_faction_color(agent_id: int) -> Color:
@@ -1239,6 +1353,446 @@ func random_position() -> Vector3:
 	)
 
 
+func _init_wild_zones() -> void:
+	_wild_zone_positions.clear()
+	var r: float = spawn_radius * 0.82
+	_wild_zone_positions.append(Vector3(r, 0.5, r))
+	_wild_zone_positions.append(Vector3(-r, 0.5, r * 0.7))
+	_wild_zone_positions.append(Vector3(r * 0.65, 0.5, -r))
+	_wild_zone_positions.append(Vector3(-r * 0.55, 0.5, -r * 0.75))
+
+
+func _profession_scores_from_personality(data: AgentData) -> Dictionary:
+	return {
+		"forager": data.caution * 1.35 + (1.0 - data.aggression) * 0.12,
+		"woodcutter": data.industriousness * 1.28,
+		"builder": data.industriousness * 0.72 + data.caution * 0.48,
+		"hunter": data.aggression * 1.12 + (1.0 - data.caution) * 0.38,
+		"crafter": data.industriousness * 1.08 + data.sociability * 0.22,
+		"warrior": data.aggression * 1.32,
+		"leader": data.sociability * 1.28,
+	}
+
+
+func _pick_best_profession_from_scores(scores: Dictionary) -> String:
+	var best: String = "forager"
+	var best_v: float = -1.0
+	for k in scores.keys():
+		var v: float = float(scores[k])
+		if v > best_v:
+			best_v = v
+			best = str(k)
+	return best
+
+
+func assign_profession_for_new_agent(data: AgentData) -> void:
+	var scores: Dictionary = _profession_scores_from_personality(data)
+	data.profession = _pick_best_profession_from_scores(scores)
+
+
+func assign_profession_for_child(data: AgentData, p1: AgentData, p2: AgentData) -> void:
+	var scores: Dictionary = _profession_scores_from_personality(data)
+	for k in scores.keys():
+		var bonus: float = 0.0
+		if str(k) == p1.profession:
+			bonus += 0.24
+		if str(k) == p2.profession:
+			bonus += 0.24
+		scores[k] = float(scores[k]) + bonus
+	data.profession = _pick_best_profession_from_scores(scores)
+
+
+func _assign_all_spawn_professions() -> void:
+	for a in agents.values():
+		assign_profession_for_new_agent(a)
+		log_debug_event("profession", "%s -> %s" % [a.agent_name, a.profession])
+
+
+func _print_profession_distribution(label: String) -> void:
+	var hist: Dictionary = {}
+	for a in agents.values():
+		if not a.is_alive:
+			continue
+		if is_bandit_agent(a):
+			continue
+		var pk: String = a.profession
+		hist[pk] = int(hist.get(pk, 0)) + 1
+	var keys: Array = hist.keys()
+	keys.sort()
+	var parts: PackedStringArray = PackedStringArray()
+	for k in keys:
+		parts.append("%s=%d" % [str(k), int(hist[k])])
+	print("[sprint1/profession_%s] %s" % [label, ", ".join(parts)])
+
+
+func spawn_bandits() -> void:
+	for i in range(bandit_count):
+		var id: int = next_id
+		next_id += 1
+		var bn: String = "Bandit%d" % i
+		var data: AgentData = AgentData.new()
+		data.id = id
+		data.agent_name = bn
+		_BanditPersonality.apply_personality_template(data)
+		data.profession = "warrior"
+		data.max_age = randf_range(200.0, 280.0)
+		data.max_health = 100.0
+		data.health = data.max_health
+		data.position = bandit_spawn_position + Vector3(randf_range(-2.5, 2.5), 0.0, randf_range(-2.5, 2.5))
+		data.position.y = 0.5
+		data.faction_id = BANDIT_FACTION_ID
+		_used_agent_names[bn] = true
+		agents[id] = data
+		_bandit_agent_ids[id] = true
+		var body: AgentBody = agent_scene.instantiate() as AgentBody
+		add_child(body)
+		body.initialize(data, self)
+		body.name = "Bandit_" + bn
+		bodies[id] = body
+	log_debug_event("bandit", "spawned %d bandits at %s" % [bandit_count, str(bandit_spawn_position)])
+
+
+func spawn_animals_initial() -> void:
+	if animal_deer_scene == null:
+		return
+	for zi in range(mini(WILD_ZONE_COUNT, _wild_zone_positions.size())):
+		for _j in range(ANIMALS_PER_ZONE):
+			_spawn_deer_at_zone(zi)
+
+
+func _spawn_deer_at_zone(zone_idx: int) -> void:
+	if animal_deer_scene == null or zone_idx < 0 or zone_idx >= _wild_zone_positions.size():
+		return
+	var aid: int = next_animal_id
+	next_animal_id += 1
+	var base: Vector3 = _wild_zone_positions[zone_idx]
+	var pos: Vector3 = base + Vector3(randf_range(-5.0, 5.0), 0.5, randf_range(-5.0, 5.0))
+	var node: Node = animal_deer_scene.instantiate()
+	add_child(node)
+	if node is Node3D:
+		(node as Node3D).global_position = pos
+	if node.has_method("setup_wm"):
+		node.call("setup_wm", self, aid)
+	_animals[aid] = {
+		"id": aid,
+		"zone_idx": zone_idx,
+		"health": ANIMAL_DEER_HEALTH,
+		"max_health": ANIMAL_DEER_HEALTH,
+		"food_yield": ANIMAL_DEER_FOOD_YIELD,
+		"node": node,
+		"position": pos,
+	}
+
+
+func get_min_alive_agent_dist_sq_to(pos: Vector3) -> float:
+	var best: float = INF
+	for a in agents.values():
+		if not a.is_alive:
+			continue
+		var d: float = pos.distance_squared_to(a.position)
+		if d < best:
+			best = d
+	return best
+
+
+func get_nearest_alive_agent_position_to(pos: Vector3) -> Vector3:
+	var best_d: float = INF
+	var best_p: Vector3 = pos
+	for a in agents.values():
+		if not a.is_alive:
+			continue
+		var d: float = pos.distance_squared_to(a.position)
+		if d < best_d:
+			best_d = d
+			best_p = a.position
+	return best_p
+
+
+func is_animal_alive(animal_id: int) -> bool:
+	if not _animals.has(animal_id):
+		return false
+	return float(_animals[animal_id].health) > 0.0
+
+
+func update_animal_position(animal_id: int, pos: Vector3) -> void:
+	if _animals.has(animal_id):
+		_animals[animal_id].position = pos
+
+
+func damage_animal(animal_id: int, amount: float, attacker_agent_id: int) -> void:
+	if not _animals.has(animal_id):
+		return
+	var e: Dictionary = _animals[animal_id]
+	e.health = float(e.health) - amount
+	log_debug_event("hunt", "animal %d hit by %d dmg=%.1f hp=%.1f" % [animal_id, attacker_agent_id, amount, e.health])
+	if float(e.health) <= 0.0:
+		_finish_animal_kill(animal_id, attacker_agent_id)
+
+
+func _finish_animal_kill(animal_id: int, killer_id: int) -> void:
+	if not _animals.has(animal_id):
+		return
+	var e: Dictionary = _animals[animal_id]
+	var zi: int = int(e.zone_idx)
+	var node: Node = e.node as Node
+	_animals.erase(animal_id)
+	sprint_animals_killed += 1
+	if agents.has(killer_id):
+		var k: AgentData = agents[killer_id]
+		if k.is_alive and k.carrying == "none":
+			k.carrying = "food_rich"
+	log_debug_event("hunt", "animal %d killed by agent %d -> food_rich" % [animal_id, killer_id])
+	if node != null and is_instance_valid(node):
+		node.queue_free()
+	var tw: SceneTreeTimer = get_tree().create_timer(42.0)
+	tw.timeout.connect(func () -> void: _spawn_deer_at_zone(zi))
+
+
+func find_nearest_huntable_animal(from_pos: Vector3, max_range: float) -> int:
+	var best_d: float = INF
+	var best_id: int = -1
+	var max_sq: float = max_range * max_range
+	for aid in _animals.keys():
+		var e: Dictionary = _animals[aid]
+		if float(e.health) <= 0.0:
+			continue
+		var p: Vector3 = e.position as Vector3
+		var d: float = from_pos.distance_squared_to(p)
+		if d <= max_sq and d < best_d:
+			best_d = d
+			best_id = int(aid)
+	return best_id
+
+
+func get_animal_position(animal_id: int) -> Variant:
+	if not _animals.has(animal_id):
+		return null
+	return _animals[animal_id].position
+
+
+func get_faction_mean_hunger(fid: int) -> float:
+	if fid < 0:
+		return 55.0
+	var sum: float = 0.0
+	var n: int = 0
+	for a in agents.values():
+		if a.is_alive and a.faction_id == fid:
+			sum += a.hunger
+			n += 1
+	if n == 0:
+		return 55.0
+	return sum / float(n)
+
+
+func _ensure_faction_goods(fid: int) -> void:
+	if fid < 0:
+		return
+	if not _faction_crafted.has(fid):
+		_faction_crafted[fid] = {"tools": 0, "weapons": 0, "clothing": 0}
+
+
+func get_faction_weapon_stock(fid: int) -> int:
+	if fid < 0:
+		return 0
+	_ensure_faction_goods(fid)
+	return int(_faction_crafted[fid].weapons)
+
+
+func get_gather_speed_multiplier(agent: AgentData) -> float:
+	if agent.faction_id < 0:
+		return 1.0
+	_ensure_faction_goods(agent.faction_id)
+	if int(_faction_crafted[agent.faction_id].tools) > 0:
+		return 1.3
+	return 1.0
+
+
+func get_need_decay_multiplier_for_agent(agent: AgentData) -> float:
+	if agent.faction_id < 0:
+		return 1.0
+	_ensure_faction_goods(agent.faction_id)
+	if int(_faction_crafted[agent.faction_id].clothing) > 0:
+		return 0.8
+	return 1.0
+
+
+func has_incomplete_workshop_for_faction(fid: int) -> bool:
+	if fid < 0:
+		return false
+	for s in build_sites.values():
+		if str(s.get("site_kind", "shelter")) != "workshop":
+			continue
+		if s.complete:
+			continue
+		var owns: bool = false
+		for c_id in s.contributors:
+			if agents.has(c_id) and (agents[c_id] as AgentData).faction_id == fid:
+				owns = true
+				break
+		if owns or int(s.get("owner_faction_id", -1)) == fid:
+			return true
+	return false
+
+
+func should_start_workshop_for_crafter(agent: AgentData) -> bool:
+	if is_bandit_agent(agent) or agent.profession != "crafter" or agent.faction_id < 0:
+		return false
+	if has_incomplete_workshop_for_faction(agent.faction_id):
+		return false
+	var t_sec: float = Time.get_ticks_msec() / 1000.0
+	if agent.last_build_site_attempt > 0.0 and t_sec - agent.last_build_site_attempt < 10.0:
+		return false
+	for v in agent.relationships.values():
+		if v > 20.0:
+			agent.last_build_site_attempt = t_sec
+			return true
+	return false
+
+
+func workshop_has_craftable_recipe(site_id: int) -> bool:
+	return _pick_craft_recipe_for_site(site_id) != ""
+
+
+func find_nearest_completed_workshop_for_faction(agent: AgentData, from_pos: Vector3, max_dist: float = 45.0) -> int:
+	if agent.faction_id < 0:
+		return -1
+	var best_d: float = INF
+	var best_id: int = -1
+	var max_sq: float = max_dist * max_dist
+	for s in build_sites.values():
+		if str(s.get("site_kind", "shelter")) != "workshop" or not s.complete:
+			continue
+		if int(s.get("owner_faction_id", -1)) != agent.faction_id:
+			continue
+		var d: float = from_pos.distance_squared_to(s.position)
+		if d <= max_sq and d < best_d:
+			best_d = d
+			best_id = int(s.id)
+	return best_id
+
+
+func try_deposit_stash_at_workshop(agent_id: int, site_id: int) -> bool:
+	var ag: AgentData = agents.get(agent_id)
+	if ag == null or not ag.is_alive or is_bandit_agent(ag):
+		return false
+	if not build_sites.has(site_id):
+		return false
+	var s: Dictionary = build_sites[site_id]
+	if str(s.get("site_kind", "shelter")) != "workshop" or not s.complete:
+		return false
+	if int(s.get("owner_faction_id", -1)) != ag.faction_id:
+		return false
+	if ag.position.distance_to(s.position) > 5.0:
+		return false
+	if ag.carrying == "wood":
+		ag.carrying = "none"
+		s.stash_wood = int(s.get("stash_wood", 0)) + 1
+		log_debug_event("craft", "%s deposited wood workshop=%d stash_wood=%d" % [ag.agent_name, site_id, s.stash_wood])
+		return true
+	if ag.carrying == "food" or ag.carrying == "food_rich":
+		ag.carrying = "none"
+		s.stash_food = int(s.get("stash_food", 0)) + 1
+		log_debug_event("craft", "%s deposited food workshop=%d" % [ag.agent_name, site_id])
+		return true
+	return false
+
+
+func _pick_craft_recipe_for_site(site_id: int) -> String:
+	if not build_sites.has(site_id):
+		return ""
+	var s: Dictionary = build_sites[site_id]
+	if str(s.get("site_kind", "shelter")) != "workshop" or not s.complete:
+		return ""
+	var fid: int = int(s.get("owner_faction_id", -1))
+	if fid < 0:
+		return ""
+	var sw: int = int(s.get("stash_wood", 0))
+	var sf: int = int(s.get("stash_food", 0))
+	_ensure_faction_goods(fid)
+	var tools: int = int(_faction_crafted[fid].tools)
+	if sf >= 1 and tools >= 1:
+		return "clothing"
+	if sw >= 2 and tools >= 1:
+		return "weapon"
+	if sw >= 2:
+		return "tool"
+	return ""
+
+
+func _consume_craft_and_grant(site_id: int, kind: String) -> void:
+	if not build_sites.has(site_id):
+		return
+	var s: Dictionary = build_sites[site_id]
+	var fid: int = int(s.get("owner_faction_id", -1))
+	if fid < 0:
+		return
+	_ensure_faction_goods(fid)
+	if kind == "tool":
+		s.stash_wood = int(s.get("stash_wood", 0)) - 2
+		_faction_crafted[fid].tools = int(_faction_crafted[fid].tools) + 1
+	elif kind == "weapon":
+		s.stash_wood = int(s.get("stash_wood", 0)) - 2
+		_faction_crafted[fid].tools = maxi(0, int(_faction_crafted[fid].tools) - 1)
+		_faction_crafted[fid].weapons = int(_faction_crafted[fid].weapons) + 1
+	elif kind == "clothing":
+		s.stash_food = int(s.get("stash_food", 0)) - 1
+		_faction_crafted[fid].tools = maxi(0, int(_faction_crafted[fid].tools) - 1)
+		_faction_crafted[fid].clothing = int(_faction_crafted[fid].clothing) + 1
+
+
+func advance_craft(agent_id: int, site_id: int, delta: float) -> void:
+	var agent: AgentData = agents.get(agent_id)
+	if agent == null or not agent.is_alive or is_bandit_agent(agent) or agent.profession != "crafter":
+		_craft_progress.erase(agent_id)
+		return
+	if not build_sites.has(site_id):
+		_craft_progress.erase(agent_id)
+		return
+	var s: Dictionary = build_sites[site_id]
+	if str(s.get("site_kind", "shelter")) != "workshop" or not s.complete:
+		_craft_progress.erase(agent_id)
+		return
+	if agent.position.distance_to(s.position) > 5.0:
+		_craft_progress.erase(agent_id)
+		return
+	if not _craft_progress.has(agent_id):
+		var k0: String = _pick_craft_recipe_for_site(site_id)
+		if k0 == "":
+			return
+		_craft_progress[agent_id] = {"site": site_id, "kind": k0, "t": 0.0}
+	var pr: Dictionary = _craft_progress[agent_id]
+	if int(pr.site) != site_id:
+		_craft_progress.erase(agent_id)
+		return
+	pr.t = float(pr.t) + delta
+	if float(pr.t) < CRAFT_ACTION_DURATION:
+		return
+	var k: String = str(pr.kind)
+	_consume_craft_and_grant(site_id, k)
+	if k == "tool":
+		sprint_tools_crafted += 1
+	elif k == "weapon":
+		sprint_weapons_crafted += 1
+	elif k == "clothing":
+		sprint_clothing_crafted += 1
+	log_debug_event("craft", "%s finished %s at workshop %d" % [agent.agent_name, k, site_id])
+	_craft_progress.erase(agent_id)
+
+
+func apply_melee_to_animal(attacker_id: int, animal_id: int) -> void:
+	var att: AgentData = agents.get(attacker_id)
+	if att == null or not att.is_alive:
+		return
+	if _sim_time_total - att.last_melee_strike_sim_time < MELEE_STRIKE_INTERVAL:
+		return
+	var dmg: float = 28.0
+	if att.profession == "warrior" and get_faction_weapon_stock(att.faction_id) > 0:
+		dmg *= 1.5
+	att.last_melee_strike_sim_time = _sim_time_total
+	combat_attacks_total += 1
+	damage_animal(animal_id, dmg, attacker_id)
+
+
 # ===== Query interface used by UtilityAI =====
 
 func find_nearest_food_source(from: Vector3) -> int:
@@ -1277,19 +1831,21 @@ func find_nearest_agent(exclude_id: int, from: Vector3) -> int:
 
 func find_nearest_attack_target(from_id: int, from_pos: Vector3, max_range: float = ATTACK_TARGET_DETECT_RANGE_NORMAL) -> int:
 	var self_d: AgentData = agents.get(from_id)
-	if self_d == null or not self_d.is_alive or self_d.faction_id < 0:
+	if self_d == null or not self_d.is_alive or self_d.faction_id == -1:
 		return -1
 	var best_dist: float = INF
 	var best_id: int = -1
 	for a in agents.values():
 		if not a.is_alive or a.id == from_id:
 			continue
-		if a.faction_id < 0 or a.faction_id == self_d.faction_id:
-			continue
-		if not can_factions_fight_each_other(self_d.faction_id, a.faction_id):
+		if not attack_pair_allowed(self_d, a):
 			continue
 		var eff_range: float = max_range
-		if should_factions_seek_kill_each_other(self_d.faction_id, a.faction_id):
+		if (
+			is_civilizational_faction(self_d.faction_id)
+			and is_civilizational_faction(a.faction_id)
+			and should_factions_seek_kill_each_other(self_d.faction_id, a.faction_id)
+		):
 			eff_range = maxf(max_range, ATTACK_TARGET_DETECT_RANGE_BLOOD_FEUD)
 		var max_sq: float = eff_range * eff_range
 		var d: float = from_pos.distance_squared_to(a.position)
@@ -1317,13 +1873,17 @@ func find_build_site_for_agent(agent_id: int) -> int:
 		if d < best_dist:
 			best_dist = d
 			best_id = s.id
-	# If none exist and agent has a friend (rate-limited), create one
+	# If none exist and agent has a friend (rate-limited), create workshop or shelter
+	if best_id < 0 and should_start_workshop_for_crafter(agent):
+		best_id = create_build_site(agent, "workshop")
 	if best_id < 0 and should_start_build_site(agent):
-		best_id = create_build_site(agent)
+		best_id = create_build_site(agent, "shelter")
 	return best_id
 
 
 func should_start_build_site(agent: AgentData) -> bool:
+	if is_bandit_agent(agent):
+		return false
 	var t_sec: float = Time.get_ticks_msec() / 1000.0
 	if agent.last_build_site_attempt > 0.0 and t_sec - agent.last_build_site_attempt < 10.0:
 		return false
@@ -1344,7 +1904,7 @@ func has_nearby_incomplete_build_site(from: Vector3, max_dist: float) -> bool:
 	return false
 
 
-func create_build_site(agent: AgentData) -> int:
+func create_build_site(agent: AgentData, site_kind: String = "shelter") -> int:
 	var id: int = next_id
 	next_id += 1
 	var pos: Vector3 = agent.position + Vector3(
@@ -1354,14 +1914,17 @@ func create_build_site(agent: AgentData) -> int:
 	add_child(node)
 	node.global_position = pos
 	node.name = "BuildSite_" + str(id)
+	var wneed: int = WORKSHOP_WOOD_REQUIRED if site_kind == "workshop" else wood_per_shelter
 	build_sites[id] = {
 		"id": id, "position": pos, "node": node,
-		"wood_needed": wood_per_shelter, "wood_contributed": 0,
-		"complete": false, "contributors": [], "owner_faction_id": -1
+		"wood_needed": wneed, "wood_contributed": 0,
+		"complete": false, "contributors": [], "owner_faction_id": -1,
+		"site_kind": site_kind, "stash_wood": 0, "stash_food": 0
 	}
 	if node.has_method("set_opacity"):
 		node.set_opacity(0.25)
-	agent.record_memory("Started building shelter")
+	var label: String = "workshop" if site_kind == "workshop" else "shelter"
+	agent.record_memory("Started building " + label)
 	return id
 
 
@@ -1412,7 +1975,6 @@ func contribute_wood_to_build_site(site_id: int, agent_id: int) -> void:
 		node_bs.set_opacity(lerpf(0.25, 0.95, frac))
 	if s.wood_contributed >= s.wood_needed:
 		s.complete = true
-		shelters_completed += 1
 		var names := PackedStringArray()
 		var owner_f: int = -1
 		for c_id in s.contributors:
@@ -1422,13 +1984,20 @@ func contribute_wood_to_build_site(site_id: int, agent_id: int) -> void:
 				if owner_f < 0 and cd.faction_id >= 0:
 					owner_f = cd.faction_id
 		s["owner_faction_id"] = owner_f
-		print("Shelter ", s.id, " completed by ", ", ".join(names))
-		log_debug_event("build", "Shelter complete site=%d: %s" % [site_id, ", ".join(names)])
-		for c_id in s.contributors:
-			if agents.has(c_id):
-				(agents[c_id] as AgentData).home_site_id = s.id
-		if node_bs != null and node_bs.has_method("mark_complete"):
-			node_bs.mark_complete()
+		var sk: String = str(s.get("site_kind", "shelter"))
+		if sk == "workshop":
+			log_debug_event("build", "Workshop complete site=%d: %s" % [site_id, ", ".join(names)])
+			if node_bs != null and node_bs.has_method("mark_complete"):
+				node_bs.mark_complete()
+		else:
+			shelters_completed += 1
+			print("Shelter ", s.id, " completed by ", ", ".join(names))
+			log_debug_event("build", "Shelter complete site=%d: %s" % [site_id, ", ".join(names)])
+			for c_id in s.contributors:
+				if agents.has(c_id):
+					(agents[c_id] as AgentData).home_site_id = s.id
+			if node_bs != null and node_bs.has_method("mark_complete"):
+				node_bs.mark_complete()
 
 
 func get_build_site_contributors(site_id: int) -> Array:
@@ -1470,20 +2039,17 @@ func apply_melee_attack(attacker_id: int, victim_id: int) -> void:
 	var vic: AgentData = agents.get(victim_id)
 	if att == null or vic == null or not att.is_alive or not vic.is_alive:
 		return
-	if (
-		att.faction_id >= 0
-		and vic.faction_id >= 0
-		and att.faction_id != vic.faction_id
-		and not can_factions_fight_each_other(att.faction_id, vic.faction_id)
-	):
+	if not attack_pair_allowed(att, vic):
 		return
 	if _sim_time_total - att.last_melee_strike_sim_time < MELEE_STRIKE_INTERVAL:
 		return
 	att.last_melee_strike_sim_time = _sim_time_total
-	const DMG: float = 28.0
-	vic.health -= DMG
+	var dmg: float = 28.0
+	if att.profession == "warrior" and get_faction_weapon_stock(att.faction_id) > 0:
+		dmg *= 1.5
+	vic.health -= dmg
 	if SimAuditLog.level >= SimAuditLog.Level.FULL:
-		SimAuditLog.log_combat_melee(attacker_id, victim_id, DMG, vic.health)
+		SimAuditLog.log_combat_melee(attacker_id, victim_id, dmg, vic.health)
 	combat_attacks_total += 1
 	_register_attack_witnesses(attacker_id, victim_id)
 	_territory_violation_on_attack(att, vic)
@@ -1494,6 +2060,10 @@ func apply_melee_attack(attacker_id: int, victim_id: int) -> void:
 	log_debug_event("combat", "%s melee %s (%.0f HP)" % [att.agent_name, vic.agent_name, vic.health])
 	if vic.health <= 0.0:
 		vic.health = 0.0
+		if is_bandit_agent(vic):
+			sprint_bandits_killed += 1
+		elif is_bandit_agent(att) and is_civilizational_faction(vic.faction_id):
+			sprint_civilians_killed_by_bandits += 1
 		start_agent_death(victim_id, false)
 
 

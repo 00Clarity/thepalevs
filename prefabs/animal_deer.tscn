@@ -1,0 +1,24 @@
+[gd_scene load_steps=4 format=3 uid="uid://bqj8deerprefab01"]
+
+[ext_resource type="Script" path="res://scripts/animal_deer.gd" id="1_deer"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_deer"]
+radius = 0.35
+height = 1.2
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_deer"]
+radius = 0.35
+height = 1.2
+
+[node name="Deer" type="CharacterBody3D"]
+collision_layer = 0
+collision_mask = 0
+script = ExtResource("1_deer")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+shape = SubResource("CapsuleShape3D_deer")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+mesh = SubResource("CapsuleMesh_deer")

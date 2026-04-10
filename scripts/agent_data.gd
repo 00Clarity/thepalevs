@@ -8,6 +8,8 @@ extends Resource
 # Identity
 var id: int = 0
 var agent_name: String = ""
+## Sprint 1: forager, woodcutter, builder, hunter, crafter, warrior, leader, none
+var profession: String = "none"
 
 # Personality - randomized at spawn, never changes. 0..1 range.
 # These bias action scoring so each agent feels different.

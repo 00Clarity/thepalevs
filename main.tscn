@@ -10,6 +10,7 @@
 [ext_resource type="Script" uid="uid://bd0qfitsw8bfi" path="res://scripts/debug_overlay.gd" id="6_db"]
 [ext_resource type="Script" uid="uid://cq7c384kwm3q2" path="res://scripts/fly_camera.gd" id="7_fc"]
 [ext_resource type="Script" uid="uid://biu6hl1fnwyoe" path="res://scripts/nav_region_bake.gd" id="8_nav"]
+[ext_resource type="PackedScene" path="res://prefabs/animal_deer.tscn" id="9_deer"]
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_7dm0k"]
 size = Vector2(100, 100)
@@ -48,6 +49,7 @@ wood_source_scene = ExtResource("3_wd")
 build_site_scene = ExtResource("4_bs")
 wall_segment_scene = ExtResource("4_ws")
 wall_gate_scene = ExtResource("4_wg")
+animal_deer_scene = ExtResource("9_deer")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1423204657]
 layer = 128

@@ -20,6 +20,7 @@ const TINT_INTERVAL: float = 1.0
 var _base_move_speed: float = 3.5
 var _social_debug_cooldown: float = 0.0
 var _audit_state_accum: float = 0.0
+var _gather_progress: float = 0.0
 
 
 func initialize(agent_data: AgentData, world_ref: WorldManager) -> void:
@@ -77,10 +78,10 @@ func _physics_process(delta: float) -> void:
 	data.position = global_position
 
 	# Decay needs (tuned for compressed time: ~1 game minute per real second)
-	# Hunger 5× slower than before — longer span from “getting hungry” to needing to eat.
-	data.hunger = max(0.0, data.hunger - delta * 0.4)
-	data.rest = max(0.0, data.rest - delta * 1.5)
-	data.social = max(0.0, data.social - delta * 1.8)
+	var need_decay: float = world.get_need_decay_multiplier_for_agent(data)
+	data.hunger = max(0.0, data.hunger - delta * 0.4 * need_decay)
+	data.rest = max(0.0, data.rest - delta * 1.5 * need_decay)
+	data.social = max(0.0, data.social - delta * 1.8 * need_decay)
 
 	if data.hunger <= WorldManager.STARVATION_HUNGER_THRESHOLD:
 		data.hunger_critical_time += delta
@@ -128,6 +129,8 @@ func reevaluate_action() -> void:
 	var choice: Dictionary = UtilityAI.choose_action(data, world)
 	var na: String = choice.action
 	var nt: int = int(choice.target_id)
+	if na != data.current_action:
+		_gather_progress = 0.0
 	if SimAuditLog.level >= SimAuditLog.Level.FULL:
 		if na != data.current_action or nt != data.current_target_id:
 			SimAuditLog.log_action_change(
@@ -164,6 +167,14 @@ func reevaluate_action() -> void:
 			var wp = world.get_wall_position(nt)
 			if wp != null:
 				nav_agent.target_position = wp as Vector3
+		"hunt":
+			var ap = world.get_animal_position(nt)
+			if ap != null:
+				nav_agent.target_position = ap as Vector3
+		"deposit", "craft":
+			var bsp = world.get_build_site_position(nt)
+			if bsp != null:
+				nav_agent.target_position = bsp
 
 
 func play_death_visual() -> void:
@@ -206,15 +217,36 @@ func execute_current_action(delta: float) -> void:
 				data.carrying = "none"
 				data.record_memory("Ate food")
 				world.log_debug_event("eat", "%s ate food" % data.agent_name)
+			elif data.carrying == "food_rich":
+				data.hunger = min(100.0, data.hunger + 88.0)
+				data.carrying = "none"
+				data.record_memory("Ate rich game")
+				world.log_debug_event("eat", "%s ate game (rich)" % data.agent_name)
 		"rest":
 			data.rest = min(100.0, data.rest + delta * 8.0)
 		"gather":
 			if nav_agent.is_navigation_finished():
-				var item: String = world.harvest_resource(data.current_target_id)
-				if item != "none":
-					data.carrying = item
-					data.record_memory("Gathered " + item)
-					world.log_debug_event("gather", "%s gathered %s" % [data.agent_name, item])
+				var spd: float = world.get_gather_speed_multiplier(data)
+				_gather_progress += delta * spd
+				if _gather_progress >= 1.0:
+					_gather_progress = 0.0
+					var item: String = world.harvest_resource(data.current_target_id)
+					if item != "none":
+						data.carrying = item
+						data.record_memory("Gathered " + item)
+						world.log_debug_event("gather", "%s gathered %s" % [data.agent_name, item])
+		"hunt":
+			if nav_agent.is_navigation_finished():
+				var apos = world.get_animal_position(data.current_target_id)
+				if apos != null and global_position.distance_to(apos as Vector3) <= 14.0:
+					world.apply_melee_to_animal(data.id, data.current_target_id)
+		"deposit":
+			if nav_agent.is_navigation_finished():
+				if world.try_deposit_stash_at_workshop(data.id, data.current_target_id):
+					data.record_memory("Deposited at workshop")
+		"craft":
+			if nav_agent.is_navigation_finished():
+				world.advance_craft(data.id, data.current_target_id, delta)
 		"socialize":
 			_social_debug_cooldown -= delta
 			if nav_agent.is_navigation_finished():

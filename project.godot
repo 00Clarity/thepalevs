@@ -15,6 +15,11 @@ run/main_scene="uid://d3nv1f471glow"
 config/features=PackedStringArray("4.6", "Forward Plus")
 config/icon="res://icon.svg"
 
+[autoload]
+
+SimDebugLog="*res://scripts/sim_debug_log.gd"
+SimAuditLog="*res://scripts/sim_audit_log.gd"
+
 [physics]
 
 3d/physics_engine="Jolt Physics"

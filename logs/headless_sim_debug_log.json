@@ -1,0 +1,4827 @@
+[
+	{
+		"cat": "gather",
+		"msg": "Dex gathered wood",
+		"t": 2.0
+	},
+	{
+		"cat": "gather",
+		"msg": "Nim gathered wood",
+		"t": 2.98333333333333
+	},
+	{
+		"cat": "social",
+		"msg": "Dex ↔ Toma socialize",
+		"t": 3.41666666666666
+	},
+	{
+		"cat": "social",
+		"msg": "Rook ↔ Lyse socialize",
+		"t": 3.68333333333333
+	},
+	{
+		"cat": "social",
+		"msg": "Nim ↔ Lyse socialize",
+		"t": 4.11666666666666
+	},
+	{
+		"cat": "social",
+		"msg": "Bram ↔ Aro socialize",
+		"t": 4.88333333333332
+	},
+	{
+		"cat": "social",
+		"msg": "Esra ↔ Kell socialize",
+		"t": 5.43333333333332
+	},
+	{
+		"cat": "gather",
+		"msg": "Kell gathered food",
+		"t": 5.49999999999999
+	},
+	{
+		"cat": "eat",
+		"msg": "Kell ate food",
+		"t": 5.68333333333332
+	},
+	{
+		"cat": "gather",
+		"msg": "Lyse gathered food",
+		"t": 6.46666666666665
+	},
+	{
+		"cat": "eat",
+		"msg": "Lyse ate food",
+		"t": 6.71666666666665
+	},
+	{
+		"cat": "gather",
+		"msg": "Kell gathered wood",
+		"t": 7.19999999999998
+	},
+	{
+		"cat": "social",
+		"msg": "Kell ↔ Esra socialize",
+		"t": 7.66666666666664
+	},
+	{
+		"cat": "gather",
+		"msg": "Mira gathered food",
+		"t": 8.06666666666665
+	},
+	{
+		"cat": "eat",
+		"msg": "Mira ate food",
+		"t": 8.26666666666666
+	},
+	{
+		"cat": "gather",
+		"msg": "Rook gathered food",
+		"t": 9.25000000000004
+	},
+	{
+		"cat": "eat",
+		"msg": "Rook ate food",
+		"t": 9.30000000000004
+	},
+	{
+		"cat": "gather",
+		"msg": "Esra gathered food",
+		"t": 9.76666666666673
+	},
+	{
+		"cat": "eat",
+		"msg": "Esra ate food",
+		"t": 9.81666666666673
+	},
+	{
+		"cat": "social",
+		"msg": "Kell ↔ Esra socialize",
+		"t": 10.8500000000001
+	},
+	{
+		"cat": "gather",
+		"msg": "Toma gathered food",
+		"t": 11.2333333333335
+	},
+	{
+		"cat": "eat",
+		"msg": "Toma ate food",
+		"t": 11.3666666666668
+	},
+	{
+		"cat": "gather",
+		"msg": "Aro gathered food",
+		"t": 11.8833333333335
+	},
+	{
+		"cat": "social",
+		"msg": "Dex ↔ Toma socialize",
+		"t": 11.8833333333335
+	},
+	{
+		"cat": "social",
+		"msg": "Toma ↔ Dex socialize",
+		"t": 11.8833333333335
+	},
+	{
+		"cat": "eat",
+		"msg": "Aro ate food",
+		"t": 12.4000000000002
+	},
+	{
+		"cat": "build",
+		"msg": "Kell contributed wood (1/8) site=29",
+		"t": 12.8000000000002
+	},
+	{
+		"cat": "social",
+		"msg": "Rook ↔ Lyse socialize",
+		"t": 13.1333333333336
+	},
+	{
+		"cat": "gather",
+		"msg": "Lyse gathered food",
+		"t": 15.0000000000003
+	},
+	{
+		"cat": "eat",
+		"msg": "Lyse ate food",
+		"t": 15.5000000000003
+	},
+	{
+		"cat": "gather",
+		"msg": "Kell gathered wood",
+		"t": 16.3333333333337
+	},
+	{
+		"cat": "build",
+		"msg": "Nim contributed wood (2/8) site=29",
+		"t": 17.016666666667
+	},
+	{
+		"cat": "gather",
+		"msg": "Toma gathered wood",
+		"t": 17.216666666667
+	},
+	{
+		"cat": "social",
+		"msg": "Mira ↔ Toma socialize",
+		"t": 17.9333333333336
+	},
+	{
+		"cat": "social",
+		"msg": "Aro ↔ Rook socialize",
+		"t": 18.0500000000003
+	},
+	{
+		"cat": "social",
+		"msg": "Lyse ↔ Esra socialize",
+		"t": 18.1333333333336
+	},
+	{
+		"cat": "social",
+		"msg": "Esra ↔ Lyse socialize",
+		"t": 18.3000000000002
+	},
+	{
+		"cat": "build",
+		"msg": "Kell contributed wood (3/8) site=29",
+		"t": 19.4000000000002
+	},
+	{
+		"cat": "social",
+		"msg": "Aro ↔ Esra socialize",
+		"t": 21.95
+	},
+	{
+		"cat": "gather",
+		"msg": "Bram gathered food",
+		"t": 22.2333333333334
+	},
+	{
+		"cat": "build",
+		"msg": "Dex contributed wood (4/8) site=29",
+		"t": 22.4333333333333
+	},
+	{
+		"cat": "eat",
+		"msg": "Bram ate food",
+		"t": 22.7333333333333
+	},
+	{
+		"cat": "social",
+		"msg": "Bram ↔ Rook socialize",
+		"t": 24.1666666666666
+	},
+	{
+		"cat": "build",
+		"msg": "Toma contributed wood (5/8) site=29",
+		"t": 25.0833333333332
+	},
+	{
+		"cat": "social",
+		"msg": "Bram ↔ Esra socialize",
+		"t": 30.2499999999996
+	},
+	{
+		"cat": "gather",
+		"msg": "Lyse gathered food",
+		"t": 30.5333333333329
+	},
+	{
+		"cat": "gather",
+		"msg": "Rook gathered food",
+		"t": 30.7166666666662
+	},
+	{
+		"cat": "eat",
+		"msg": "Rook ate food",
+		"t": 30.9999999999995
+	},
+	{
+		"cat": "eat",
+		"msg": "Lyse ate food",
+		"t": 30.9999999999995
+	},
+	{
+		"cat": "social",
+		"msg": "Mira ↔ Toma socialize",
+		"t": 31.5166666666662
+	},
+	{
+		"cat": "social",
+		"msg": "Rook ↔ Bram socialize",
+		"t": 32.1999999999995
+	},
+	{
+		"cat": "gather",
+		"msg": "Kell gathered wood",
+		"t": 32.6333333333328
+	},
+	{
+		"cat": "gather",
+		"msg": "Aro gathered food",
+		"t": 33.4166666666661
+	},
+	{
+		"cat": "eat",
+		"msg": "Aro ate food",
+		"t": 33.5833333333327
+	},
+	{
+		"cat": "social",
+		"msg": "Nim ↔ Esra socialize",
+		"t": 33.7833333333327
+	},
+	{
+		"cat": "gather",
+		"msg": "Toma gathered wood",
+		"t": 34.366666666666
+	},
+	{
+		"cat": "social",
+		"msg": "Lyse ↔ Aro socialize",
+		"t": 35.1333333333326
+	},
+	{
+		"cat": "social",
+		"msg": "Bram ↔ Rook socialize",
+		"t": 35.3666666666659
+	},
+	{
+		"cat": "social",
+		"msg": "Mira ↔ Dex socialize",
+		"t": 35.5999999999993
+	},
+	{
+		"cat": "faction",
+		"msg": "clique fid=19 members=[19, 21] color=d92e00 inherit=new",
+		"t": 36.1999999999992
+	},
+	{
+		"cat": "color",
+		"msg": "Rook: faction -1→19 d1d1db→d92e00",
+		"t": 36.1999999999992
+	},
+	{
+		"cat": "color",
+		"msg": "Bram: faction -1→19 d1d1db→d92e00",
+		"t": 36.1999999999992
+	},
+	{
+		"cat": "social",
+		"msg": "Aro ↔ Lyse socialize",
+		"t": 37.9166666666658
+	},
+	{
+		"cat": "gather",
+		"msg": "Rook gathered food",
+		"t": 38.9333333333324
+	},
+	{
+		"cat": "faction",
+		"msg": "clique fid=22 members=[22, 26] color=00d959 inherit=new",
+		"t": 39.2166666666657
+	},
+	{
+		"cat": "color",
+		"msg": "Aro: faction -1→22 d1d1db→00d959",
+		"t": 39.2166666666657
+	},
+	{
+		"cat": "color",
+		"msg": "Lyse: faction -1→22 d1d1db→00d959",
+		"t": 39.2166666666657
+	},
+	{
+		"cat": "eat",
+		"msg": "Rook ate food",
+		"t": 39.2666666666657
+	},
+	{
+		"cat": "social",
+		"msg": "Lyse ↔ Aro socialize",
+		"t": 40.299999999999
+	},
+	{
+		"cat": "gather",
+		"msg": "Dex gathered wood",
+		"t": 41.0333333333323
+	},
+	{
+		"cat": "build",
+		"msg": "Toma contributed wood (6/8) site=29",
+		"t": 41.049999999999
+	},
+	{
+		"cat": "social",
+		"msg": "Rook ↔ Bram socialize",
+		"t": 42.0333333333322
+	},
+	{
+		"cat": "gather",
+		"msg": "Mira gathered food",
+		"t": 42.7666666666655
+	},
+	{
+		"cat": "eat",
+		"msg": "Mira ate food",
+		"t": 42.8833333333322
+	},
+	{
+		"cat": "social",
+		"msg": "Dex ↔ Mira socialize",
+		"t": 44.0333333333321
+	},
+	{
+		"cat": "gather",
+		"msg": "Toma gathered wood",
+		"t": 44.5333333333321
+	},
+	{
+		"cat": "gather",
+		"msg": "Nim gathered food",
+		"t": 46.1499999999987
+	},
+	{
+		"cat": "eat",
+		"msg": "Nim ate food",
+		"t": 46.4999999999986
+	},
+	{
+		"cat": "build",
+		"msg": "Kell contributed wood (7/8) site=29",
+		"t": 46.6499999999986
+	},
+	{
+		"cat": "social",
+		"msg": "Rook ↔ Bram socialize",
+		"t": 47.1833333333319
+	},
+	{
+		"cat": "build",
+		"msg": "Toma contributed wood (8/8) site=29",
+		"t": 47.7333333333319
+	},
+	{
+		"cat": "build",
+		"msg": "Shelter complete site=29: Kell, Nim, Dex, Toma",
+		"t": 47.7333333333319
+	},
+	{
+		"cat": "faction",
+		"msg": "clique fid=24 members=[24, 28] color=0023d9 inherit=new",
+		"t": 48.2666666666652
+	},
+	{
+		"cat": "color",
+		"msg": "Dex: faction -1→24 d1d1db→0023d9",
+		"t": 48.2666666666652
+	},
+	{
+		"cat": "color",
+		"msg": "Toma: faction -1→24 d1d1db→0023d9",
+		"t": 48.2666666666652
+	},
+	{
+		"cat": "social",
+		"msg": "Nim ↔ Rook socialize",
+		"t": 48.7166666666652
+	},
+	{
+		"cat": "social",
+		"msg": "Mira ↔ Dex socialize",
+		"t": 49.0833333333318
+	},
+	{
+		"cat": "color",
+		"msg": "Mira: faction -1→24 d1d1db→0023d9",
+		"t": 51.2833333333317
+	},
+	{
+		"cat": "gather",
+		"msg": "Kell gathered food",
+		"t": 51.8499999999983
+	},
+	{
+		"cat": "eat",
+		"msg": "Kell ate food",
+		"t": 52.1833333333317
+	},
+	{
+		"cat": "build",
+		"msg": "Dex contributed wood (1/8) site=30",
+		"t": 53.6666666666649
+	},
+	{
+		"cat": "social",
+		"msg": "Mira ↔ Dex socialize",
+		"t": 53.6833333333316
+	},
+	{
+		"cat": "gather",
+		"msg": "Toma gathered food",
+		"t": 53.7666666666649
+	},
+	{
+		"cat": "eat",
+		"msg": "Toma ate food",
+		"t": 54.2499999999982
+	},
+	{
+		"cat": "gather",
+		"msg": "Dex gathered wood",
+		"t": 56.5333333333314
+	},
+	{
+		"cat": "gather",
+		"msg": "Mira gathered food",
+		"t": 56.6999999999981
+	},
+	{
+		"cat": "social",
+		"msg": "Kell ↔ Toma socialize",
+		"t": 56.7833333333314
+	},
+	{
+		"cat": "gather",
+		"msg": "Rook gathered food",
+		"t": 56.8166666666647
+	},
+	{
+		"cat": "eat",
+		"msg": "Rook ate food",
+		"t": 56.8333333333314
+	},
+	{
+		"cat": "eat",
+		"msg": "Mira ate food",
+		"t": 56.8333333333314
+	},
+	{
+		"cat": "faction",
+		"msg": "clique fid=20 members=[20, 24, 27, 28] color=0023d9 inherit=24",
+		"t": 57.3166666666647
+	},
+	{
+		"cat": "color",
+		"msg": "Kell: faction -1→20 d1d1db→0023d9",
+		"t": 57.3166666666647
+	},
+	{
+		"cat": "color",
+		"msg": "Dex: faction 24→20 0023d9→0023d9",
+		"t": 57.3166666666647
+	},
+	{
+		"cat": "color",
+		"msg": "Mira: faction 24→20 0023d9→0023d9",
+		"t": 57.3166666666647
+	},
+	{
+		"cat": "color",
+		"msg": "Toma: faction 24→20 0023d9→0023d9",
+		"t": 57.3166666666647
+	},
+	{
+		"cat": "social",
+		"msg": "Nim ↔ Rook socialize",
+		"t": 57.399999999998
+	},
+	{
+		"cat": "social",
+		"msg": "Toma ↔ Kell socialize",
+		"t": 58.3333333333313
+	},
+	{
+		"cat": "color",
+		"msg": "Nim: faction -1→19 d1d1db→d92e00",
+		"t": 60.3333333333312
+	},
+	{
+		"cat": "gather",
+		"msg": "Bram gathered food",
+		"t": 60.3333333333312
+	},
+	{
+		"cat": "eat",
+		"msg": "Bram ate food",
+		"t": 60.4499999999978
+	},
+	{
+		"cat": "build",
+		"msg": "Dex contributed wood (2/8) site=30",
+		"t": 61.1499999999978
+	},
+	{
+		"cat": "social",
+		"msg": "Toma ↔ Kell socialize",
+		"t": 61.9999999999978
+	},
+	{
+		"cat": "social",
+		"msg": "Mira ↔ Aro socialize",
+		"t": 62.3999999999977
+	},
+	{
+		"cat": "birth",
+		"msg": "Child Cael (parents Kell + Toma) faction_id=20",
+		"t": 62.5166666666644
+	},
+	{
+		"cat": "color",
+		"msg": "Cael: faction 20→-1 d1d1db→d1d1db",
+		"t": 63.3499999999977
+	},
+	{
+		"cat": "gather",
+		"msg": "Kell gathered food",
+		"t": 64.8499999999976
+	},
+	{
+		"cat": "eat",
+		"msg": "Kell ate food",
+		"t": 65.0999999999976
+	},
+	{
+		"cat": "social",
+		"msg": "Bram ↔ Mira socialize",
+		"t": 66.4833333333308
+	},
+	{
+		"cat": "gather",
+		"msg": "Nim gathered food",
+		"t": 68.6499999999974
+	},
+	{
+		"cat": "eat",
+		"msg": "Nim ate food",
+		"t": 68.7166666666641
+	},
+	{
+		"cat": "gather",
+		"msg": "Dex gathered wood",
+		"t": 68.816666666664
+	},
+	{
+		"cat": "social",
+		"msg": "Kell ↔ Lyse socialize",
+		"t": 69.166666666664
+	},
+	{
+		"cat": "gather",
+		"msg": "Rook gathered food",
+		"t": 70.2499999999973
+	},
+	{
+		"cat": "eat",
+		"msg": "Rook ate food",
+		"t": 70.266666666664
+	},
+	{
+		"cat": "social",
+		"msg": "Rook ↔ Cael socialize",
+		"t": 72.2999999999972
+	},
+	{
+		"cat": "social",
+		"msg": "Bram ↔ Kell socialize",
+		"t": 72.3333333333305
+	},
+	{
+		"cat": "gather",
+		"msg": "Toma gathered food",
+		"t": 72.9166666666638
+	},
+	{
+		"cat": "eat",
+		"msg": "Toma ate food",
+		"t": 73.3666666666638
+	},
+	{
+		"cat": "social",
+		"msg": "Rook ↔ Cael socialize",
+		"t": 74.3166666666637
+	},
+	{
+		"cat": "social",
+		"msg": "Kell ↔ Bram socialize",
+		"t": 74.799999999997
+	},
+	{
+		"cat": "social",
+		"msg": "Mira ↔ Lyse socialize",
+		"t": 75.2666666666637
+	},
+	{
+		"cat": "social",
+		"msg": "Toma ↔ Rook socialize",
+		"t": 75.3833333333303
+	},
+	{
+		"cat": "color",
+		"msg": "Kell: faction 20→19 0023d9→d92e00",
+		"t": 75.4166666666637
+	},
+	{
+		"cat": "color",
+		"msg": "Dex: faction 20→19 0023d9→d92e00",
+		"t": 75.4166666666637
+	},
+	{
+		"cat": "color",
+		"msg": "Mira: faction 20→19 0023d9→d92e00",
+		"t": 75.4166666666637
+	},
+	{
+		"cat": "color",
+		"msg": "Toma: faction 20→19 0023d9→d92e00",
+		"t": 75.4166666666637
+	},
+	{
+		"cat": "social",
+		"msg": "Dex ↔ Bram socialize",
+		"t": 76.5499999999969
+	},
+	{
+		"cat": "gather",
+		"msg": "Cael gathered food",
+		"t": 79.0333333333301
+	},
+	{
+		"cat": "eat",
+		"msg": "Cael ate food",
+		"t": 79.5499999999968
+	},
+	{
+		"cat": "social",
+		"msg": "Nim ↔ Lyse socialize",
+		"t": 79.9499999999967
+	},
+	{
+		"cat": "social",
+		"msg": "Dex ↔ Bram socialize",
+		"t": 82.9666666666632
+	},
+	{
+		"cat": "death",
+		"msg": "Dex died (starvation)",
+		"t": 84.5166666666632
+	},
+	{
+		"cat": "gather",
+		"msg": "Kell gathered food",
+		"t": 84.7166666666631
+	},
+	{
+		"cat": "eat",
+		"msg": "Kell ate food",
+		"t": 84.7333333333298
+	},
+	{
+		"cat": "gather",
+		"msg": "Bram gathered food",
+		"t": 85.4999999999964
+	},
+	{
+		"cat": "gather",
+		"msg": "Aro gathered food",
+		"t": 85.5166666666631
+	},
+	{
+		"cat": "eat",
+		"msg": "Bram ate food",
+		"t": 85.7666666666631
+	},
+	{
+		"cat": "eat",
+		"msg": "Aro ate food",
+		"t": 85.7666666666631
+	},
+	{
+		"cat": "social",
+		"msg": "Nim ↔ Lyse socialize",
+		"t": 86.0666666666631
+	},
+	{
+		"cat": "color",
+		"msg": "Mira: faction 19→-1 d92e00→d1d1db",
+		"t": 87.4833333333297
+	},
+	{
+		"cat": "social",
+		"msg": "Cael ↔ Nim socialize",
+		"t": 87.5499999999963
+	},
+	{
+		"cat": "social",
+		"msg": "Aro ↔ Nim socialize",
+		"t": 88.5999999999963
+	},
+	{
+		"cat": "social",
+		"msg": "Kell ↔ Bram socialize",
+		"t": 88.6999999999963
+	},
+	{
+		"cat": "gather",
+		"msg": "Mira gathered food",
+		"t": 89.6833333333295
+	},
+	{
+		"cat": "eat",
+		"msg": "Mira ate food",
+		"t": 89.8999999999962
+	},
+	{
+		"cat": "social",
+		"msg": "Esra ↔ Mira socialize",
+		"t": 90.2666666666628
+	},
+	{
+		"cat": "social",
+		"msg": "Mira ↔ Esra socialize",
+		"t": 90.7166666666628
+	},
+	{
+		"cat": "gather",
+		"msg": "Rook gathered food",
+		"t": 91.7166666666627
+	},
+	{
+		"cat": "eat",
+		"msg": "Rook ate food",
+		"t": 91.9666666666627
+	},
+	{
+		"cat": "gather",
+		"msg": "Kell gathered wood",
+		"t": 92.2666666666627
+	},
+	{
+		"cat": "birth",
+		"msg": "Child Joren (parents Kell + Toma) faction_id=19",
+		"t": 92.7666666666627
+	},
+	{
+		"cat": "social",
+		"msg": "Rook ↔ Lyse socialize",
+		"t": 93.3833333333293
+	},
+	{
+		"cat": "faction",
+		"msg": "clique fid=25 members=[25, 27] color=d90043 inherit=new",
+		"t": 93.5166666666626
+	},
+	{
+		"cat": "color",
+		"msg": "Esra: faction -1→25 d1d1db→d90043",
+		"t": 93.5166666666626
+	},
+	{
+		"cat": "color",
+		"msg": "Mira: faction -1→25 d1d1db→d90043",
+		"t": 93.5166666666626
+	},
+	{
+		"cat": "color",
+		"msg": "Joren: faction 19→-1 d1d1db→d1d1db",
+		"t": 93.5166666666626
+	},
+	{
+		"cat": "gather",
+		"msg": "Esra gathered food",
+		"t": 93.6333333333293
+	},
+	{
+		"cat": "eat",
+		"msg": "Esra ate food",
+		"t": 94.0333333333293
+	},
+	{
+		"cat": "social",
+		"msg": "Mira ↔ Esra socialize",
+		"t": 96.3499999999958
+	},
+	{
+		"cat": "build",
+		"msg": "Kell contributed wood (3/8) site=30",
+		"t": 97.3999999999958
+	},
+	{
+		"cat": "gather",
+		"msg": "Bram gathered food",
+		"t": 97.7833333333291
+	},
+	{
+		"cat": "gather",
+		"msg": "Joren gathered wood",
+		"t": 97.8499999999957
+	},
+	{
+		"cat": "eat",
+		"msg": "Bram ate food",
+		"t": 98.1666666666624
+	},
+	{
+		"cat": "gather",
+		"msg": "Kell gathered wood",
+		"t": 100.249999999996
+	},
+	{
+		"cat": "gather",
+		"msg": "Toma gathered food",
+		"t": 101.449999999996
+	},
+	{
+		"cat": "social",
+		"msg": "Rook ↔ Aro socialize",
+		"t": 101.783333333329
+	},
+	{
+		"cat": "social",
+		"msg": "Aro ↔ Rook socialize",
+		"t": 101.783333333329
+	},
+	{
+		"cat": "eat",
+		"msg": "Toma ate food",
+		"t": 101.783333333329
+	},
+	{
+		"cat": "social",
+		"msg": "Toma ↔ Lyse socialize",
+		"t": 102.649999999995
+	},
+	{
+		"cat": "build",
+		"msg": "Kell contributed wood (4/8) site=30",
+		"t": 102.999999999995
+	},
+	{
+		"cat": "social",
+		"msg": "Bram ↔ Joren socialize",
+		"t": 105.299999999995
+	},
+	{
+		"cat": "build",
+		"msg": "Joren contributed wood (5/8) site=30",
+		"t": 105.516666666662
+	},
+	{
+		"cat": "social",
+		"msg": "Esra ↔ Mira socialize",
+		"t": 107.266666666662
+	},
+	{
+		"cat": "birth",
+		"msg": "Child Veda (parents Esra + Mira) faction_id=25",
+		"t": 108.899999999995
+	},
+	{
+		"cat": "gather",
+		"msg": "Kell gathered wood",
+		"t": 109.349999999995
+	},
+	{
+		"cat": "gather",
+		"msg": "Joren gathered wood",
+		"t": 111.049999999995
+	},
+	{
+		"cat": "social",
+		"msg": "Bram ↔ Joren socialize",
+		"t": 111.599999999995
+	},
+	{
+		"cat": "color",
+		"msg": "Veda: faction 25→-1 d1d1db→d1d1db",
+		"t": 111.616666666662
+	},
+	{
+		"cat": "gather",
+		"msg": "Aro gathered food",
+		"t": 112.666666666662
+	},
+	{
+		"cat": "social",
+		"msg": "Toma ↔ Bram socialize",
+		"t": 112.666666666662
+	},
+	{
+		"cat": "eat",
+		"msg": "Aro ate food",
+		"t": 113.149999999995
+	},
+	{
+		"cat": "gather",
+		"msg": "Cael gathered food",
+		"t": 115.149999999995
+	},
+	{
+		"cat": "social",
+		"msg": "Rook ↔ Aro socialize",
+		"t": 115.166666666661
+	},
+	{
+		"cat": "social",
+		"msg": "Toma ↔ Bram socialize",
+		"t": 115.199999999995
+	},
+	{
+		"cat": "eat",
+		"msg": "Cael ate food",
+		"t": 115.199999999995
+	},
+	{
+		"cat": "death",
+		"msg": "Lyse died (starvation)",
+		"t": 115.516666666661
+	},
+	{
+		"cat": "social",
+		"msg": "Nim ↔ Veda socialize",
+		"t": 115.733333333328
+	},
+	{
+		"cat": "build",
+		"msg": "Kell contributed wood (6/8) site=30",
+		"t": 116.966666666661
+	},
+	{
+		"cat": "build",
+		"msg": "Joren contributed wood (7/8) site=30",
+		"t": 117.483333333328
+	},
+	{
+		"cat": "color",
+		"msg": "Aro: faction 22→19 00d959→d92e00",
+		"t": 117.649999999995
+	},
+	{
+		"cat": "gather",
+		"msg": "Rook gathered food",
+		"t": 117.649999999995
+	},
+	{
+		"cat": "eat",
+		"msg": "Rook ate food",
+		"t": 117.799999999995
+	},
+	{
+		"cat": "gather",
+		"msg": "Mira gathered food",
+		"t": 117.816666666661
+	},
+	{
+		"cat": "eat",
+		"msg": "Mira ate food",
+		"t": 118.316666666661
+	},
+	{
+		"cat": "social",
+		"msg": "Nim ↔ Veda socialize",
+		"t": 118.783333333328
+	},
+	{
+		"cat": "social",
+		"msg": "Cael ↔ Esra socialize",
+		"t": 120.049999999994
+	},
+	{
+		"cat": "social",
+		"msg": "Toma ↔ Joren socialize",
+		"t": 121.216666666661
+	},
+	{
+		"cat": "social",
+		"msg": "Mira ↔ Cael socialize",
+		"t": 121.399999999994
+	},
+	{
+		"cat": "social",
+		"msg": "Aro ↔ Rook socialize",
+		"t": 121.416666666661
+	},
+	{
+		"cat": "gather",
+		"msg": "Bram gathered food",
+		"t": 121.699999999994
+	},
+	{
+		"cat": "eat",
+		"msg": "Bram ate food",
+		"t": 121.933333333328
+	},
+	{
+		"cat": "birth",
+		"msg": "Child Pell (parents Kell + Toma) faction_id=19",
+		"t": 123.016666666661
+	},
+	{
+		"cat": "color",
+		"msg": "Pell: faction 19→-1 d1d1db→d1d1db",
+		"t": 123.683333333328
+	},
+	{
+		"cat": "gather",
+		"msg": "Joren gathered food",
+		"t": 123.816666666661
+	},
+	{
+		"cat": "gather",
+		"msg": "Veda gathered food",
+		"t": 124.033333333328
+	},
+	{
+		"cat": "eat",
+		"msg": "Joren ate food",
+		"t": 124.266666666661
+	},
+	{
+		"cat": "eat",
+		"msg": "Veda ate food",
+		"t": 124.383333333328
+	},
+	{
+		"cat": "social",
+		"msg": "Rook ↔ Aro socialize",
+		"t": 125.449999999994
+	},
+	{
+		"cat": "gather",
+		"msg": "Toma gathered food",
+		"t": 128.033333333327
+	},
+	{
+		"cat": "eat",
+		"msg": "Toma ate food",
+		"t": 128.133333333327
+	},
+	{
+		"cat": "gather",
+		"msg": "Bram gathered wood",
+		"t": 130.533333333329
+	},
+	{
+		"cat": "social",
+		"msg": "Toma ↔ Aro socialize",
+		"t": 131.23333333333
+	},
+	{
+		"cat": "social",
+		"msg": "Veda ↔ Esra socialize",
+		"t": 131.849999999997
+	},
+	{
+		"cat": "gather",
+		"msg": "Joren gathered wood",
+		"t": 133.033333333331
+	},
+	{
+		"cat": "gather",
+		"msg": "Cael gathered food",
+		"t": 133.116666666665
+	},
+	{
+		"cat": "eat",
+		"msg": "Cael ate food",
+		"t": 133.283333333332
+	},
+	{
+		"cat": "social",
+		"msg": "Veda ↔ Nim socialize",
+		"t": 134.433333333332
+	},
+	{
+		"cat": "build",
+		"msg": "Bram contributed wood (8/8) site=30",
+		"t": 135.25
+	},
+	{
+		"cat": "build",
+		"msg": "Shelter complete site=30: Kell, Joren, Bram",
+		"t": 135.25
+	},
+	{
+		"cat": "social",
+		"msg": "Toma ↔ Aro socialize",
+		"t": 135.8
+	},
+	{
+		"cat": "gather",
+		"msg": "Rook gathered food",
+		"t": 136.333333333334
+	},
+	{
+		"cat": "eat",
+		"msg": "Rook ate food",
+		"t": 136.400000000001
+	},
+	{
+		"cat": "social",
+		"msg": "Cael ↔ Mira socialize",
+		"t": 137.166666666668
+	},
+	{
+		"cat": "color",
+		"msg": "Cael: faction -1→25 d1d1db→d90043",
+		"t": 138.766666666669
+	},
+	{
+		"cat": "social",
+		"msg": "Toma ↔ Rook socialize",
+		"t": 138.850000000003
+	},
+	{
+		"cat": "social",
+		"msg": "Bram ↔ Esra socialize",
+		"t": 138.866666666669
+	},
+	{
+		"cat": "birth",
+		"msg": "Child Sora (parents Esra + Mira) faction_id=25",
+		"t": 139.150000000003
+	},
+	{
+		"cat": "gather",
+		"msg": "Aro gathered food",
+		"t": 139.200000000003
+	},
+	{
+		"cat": "social",
+		"msg": "Esra ↔ Veda socialize",
+		"t": 139.250000000003
+	},
+	{
+		"cat": "social",
+		"msg": "Rook ↔ Toma socialize",
+		"t": 139.350000000003
+	},
+	{
+		"cat": "eat",
+		"msg": "Aro ate food",
+		"t": 139.500000000003
+	},
+	{
+		"cat": "gather",
+		"msg": "Esra gathered food",
+		"t": 140.000000000004
+	},
+	{
+		"cat": "eat",
+		"msg": "Esra ate food",
+		"t": 140.01666666667
+	},
+	{
+		"cat": "social",
+		"msg": "Joren ↔ Kell socialize",
+		"t": 140.933333333338
+	},
+	{
+		"cat": "social",
+		"msg": "Nim ↔ Bram socialize",
+		"t": 140.966666666671
+	},
+	{
+		"cat": "social",
+		"msg": "Pell ↔ Bram socialize",
+		"t": 141.333333333338
+	},
+	{
+		"cat": "build",
+		"msg": "Joren contributed wood (1/8) site=76",
+		"t": 141.366666666671
+	},
+	{
+		"cat": "social",
+		"msg": "Sora ↔ Veda socialize",
+		"t": 141.633333333338
+	},
+	{
+		"cat": "color",
+		"msg": "Sora: faction 25→-1 d1d1db→d1d1db",
+		"t": 141.783333333338
+	},
+	{
+		"cat": "social",
+		"msg": "Mira ↔ Sora socialize",
+		"t": 142.300000000005
+	},
+	{
+		"cat": "social",
+		"msg": "Cael ↔ Mira socialize",
+		"t": 143.466666666673
+	},
+	{
+		"cat": "gather",
+		"msg": "Joren gathered wood",
+		"t": 143.900000000007
+	},
+	{
+		"cat": "social",
+		"msg": "Aro ↔ Rook socialize",
+		"t": 144.200000000007
+	},
+	{
+		"cat": "death",
+		"msg": "Nim died (starvation)",
+		"t": 144.516666666674
+	},
+	{
+		"cat": "color",
+		"msg": "Veda: faction -1→25 d1d1db→d90043",
+		"t": 144.800000000007
+	},
+	{
+		"cat": "birth",
+		"msg": "Child Wen (parents Rook + Aro) faction_id=19",
+		"t": 145.200000000008
+	},
+	{
+		"cat": "build",
+		"msg": "Joren contributed wood (2/8) site=76",
+		"t": 146.066666666675
+	},
+	{
+		"cat": "color",
+		"msg": "Wen: faction 19→-1 d1d1db→d1d1db",
+		"t": 147.816666666676
+	},
+	{
+		"cat": "gather",
+		"msg": "Wen gathered wood",
+		"t": 148.733333333344
+	},
+	{
+		"cat": "gather",
+		"msg": "Kell gathered food",
+		"t": 149.833333333345
+	},
+	{
+		"cat": "eat",
+		"msg": "Kell ate food",
+		"t": 150.350000000012
+	},
+	{
+		"cat": "gather",
+		"msg": "Joren gathered wood",
+		"t": 150.600000000012
+	},
+	{
+		"cat": "social",
+		"msg": "Esra ↔ Cael socialize",
+		"t": 153.150000000014
+	},
+	{
+		"cat": "birth",
+		"msg": "Child Pell-0 (parents Kell + Bram) faction_id=19",
+		"t": 153.266666666681
+	},
+	{
+		"cat": "gather",
+		"msg": "Veda gathered food",
+		"t": 153.316666666681
+	},
+	{
+		"cat": "eat",
+		"msg": "Veda ate food",
+		"t": 153.833333333348
+	},
+	{
+		"cat": "color",
+		"msg": "Pell-0: faction 19→-1 d1d1db→d1d1db",
+		"t": 153.850000000015
+	},
+	{
+		"cat": "social",
+		"msg": "Joren ↔ Mira socialize",
+		"t": 154.500000000015
+	},
+	{
+		"cat": "gather",
+		"msg": "Pell gathered food",
+		"t": 155.583333333349
+	},
+	{
+		"cat": "eat",
+		"msg": "Pell ate food",
+		"t": 156.066666666683
+	},
+	{
+		"cat": "gather",
+		"msg": "Rook gathered food",
+		"t": 157.08333333335
+	},
+	{
+		"cat": "build",
+		"msg": "Wen contributed wood (3/8) site=76",
+		"t": 157.216666666684
+	},
+	{
+		"cat": "eat",
+		"msg": "Rook ate food",
+		"t": 157.583333333351
+	},
+	{
+		"cat": "social",
+		"msg": "Joren ↔ Veda socialize",
+		"t": 158.066666666685
+	},
+	{
+		"cat": "social",
+		"msg": "Pell-0 ↔ Wen socialize",
+		"t": 159.533333333352
+	},
+	{
+		"cat": "gather",
+		"msg": "Toma gathered food",
+		"t": 160.15000000002
+	},
+	{
+		"cat": "eat",
+		"msg": "Toma ate food",
+		"t": 160.166666666686
+	},
+	{
+		"cat": "gather",
+		"msg": "Kell gathered food",
+		"t": 160.333333333353
+	},
+	{
+		"cat": "eat",
+		"msg": "Kell ate food",
+		"t": 160.683333333353
+	},
+	{
+		"cat": "social",
+		"msg": "Pell ↔ Veda socialize",
+		"t": 160.683333333353
+	},
+	{
+		"cat": "gather",
+		"msg": "Sora gathered food",
+		"t": 161.483333333354
+	},
+	{
+		"cat": "social",
+		"msg": "Rook ↔ Esra socialize",
+		"t": 161.516666666687
+	},
+	{
+		"cat": "social",
+		"msg": "Kell ↔ Pell-0 socialize",
+		"t": 161.633333333354
+	},
+	{
+		"cat": "social",
+		"msg": "Aro ↔ Toma socialize",
+		"t": 161.716666666688
+	},
+	{
+		"cat": "eat",
+		"msg": "Sora ate food",
+		"t": 161.866666666688
+	},
+	{
+		"cat": "social",
+		"msg": "Toma ↔ Aro socialize",
+		"t": 162.050000000021
+	},
+	{
+		"cat": "gather",
+		"msg": "Wen gathered wood",
+		"t": 162.083333333354
+	},
+	{
+		"cat": "social",
+		"msg": "Joren ↔ Pell socialize",
+		"t": 162.500000000021
+	},
+	{
+		"cat": "social",
+		"msg": "Pell ↔ Joren socialize",
+		"t": 164.800000000023
+	},
+	{
+		"cat": "build",
+		"msg": "Wen contributed wood (4/8) site=76",
+		"t": 166.616666666691
+	},
+	{
+		"cat": "social",
+		"msg": "Pell ↔ Joren socialize",
+		"t": 167.933333333359
+	},
+	{
+		"cat": "gather",
+		"msg": "Pell-0 gathered food",
+		"t": 168.083333333359
+	},
+	{
+		"cat": "social",
+		"msg": "Kell ↔ Wen socialize",
+		"t": 168.200000000026
+	},
+	{
+		"cat": "eat",
+		"msg": "Pell-0 ate food",
+		"t": 168.233333333359
+	},
+	{
+		"cat": "gather",
+		"msg": "Aro gathered food",
+		"t": 168.466666666693
+	},
+	{
+		"cat": "eat",
+		"msg": "Aro ate food",
+		"t": 168.950000000027
+	},
+	{
+		"cat": "birth",
+		"msg": "Child Joren-0 (parents Esra + Mira) faction_id=25",
+		"t": 169.400000000027
+	},
+	{
+		"cat": "social",
+		"msg": "Sora ↔ Bram socialize",
+		"t": 169.48333333336
+	},
+	{
+		"cat": "build",
+		"msg": "Joren contributed wood (5/8) site=76",
+		"t": 169.650000000027
+	},
+	{
+		"cat": "social",
+		"msg": "Rook ↔ Aro socialize",
+		"t": 169.733333333361
+	},
+	{
+		"cat": "gather",
+		"msg": "Cael gathered food",
+		"t": 170.133333333361
+	},
+	{
+		"cat": "social",
+		"msg": "Toma ↔ Rook socialize",
+		"t": 170.266666666694
+	},
+	{
+		"cat": "social",
+		"msg": "Aro ↔ Rook socialize",
+		"t": 170.450000000028
+	},
+	{
+		"cat": "eat",
+		"msg": "Cael ate food",
+		"t": 170.483333333361
+	},
+	{
+		"cat": "social",
+		"msg": "Pell-0 ↔ Sora socialize",
+		"t": 171.833333333362
+	},
+	{
+		"cat": "social",
+		"msg": "Kell ↔ Veda socialize",
+		"t": 171.916666666696
+	},
+	{
+		"cat": "color",
+		"msg": "Joren-0: faction 25→-1 d1d1db→d1d1db",
+		"t": 171.950000000029
+	},
+	{
+		"cat": "social",
+		"msg": "Sora ↔ Mira socialize",
+		"t": 172.016666666696
+	},
+	{
+		"cat": "gather",
+		"msg": "Esra gathered food",
+		"t": 173.15000000003
+	},
+	{
+		"cat": "gather",
+		"msg": "Rook gathered food",
+		"t": 173.20000000003
+	},
+	{
+		"cat": "eat",
+		"msg": "Rook ate food",
+		"t": 173.60000000003
+	},
+	{
+		"cat": "eat",
+		"msg": "Esra ate food",
+		"t": 173.60000000003
+	},
+	{
+		"cat": "gather",
+		"msg": "Wen gathered wood",
+		"t": 174.050000000031
+	},
+	{
+		"cat": "social",
+		"msg": "Kell ↔ Bram socialize",
+		"t": 174.450000000031
+	},
+	{
+		"cat": "social",
+		"msg": "Joren-0 ↔ Veda socialize",
+		"t": 174.783333333365
+	},
+	{
+		"cat": "color",
+		"msg": "Joren: faction -1→19 d1d1db→d92e00",
+		"t": 174.966666666698
+	},
+	{
+		"cat": "birth",
+		"msg": "Child Bram-0 (parents Rook + Aro) faction_id=19",
+		"t": 175.450000000032
+	},
+	{
+		"cat": "social",
+		"msg": "Pell ↔ Cael socialize",
+		"t": 175.633333333365
+	},
+	{
+		"cat": "social",
+		"msg": "Sora ↔ Wen socialize",
+		"t": 176.616666666699
+	},
+	{
+		"cat": "social",
+		"msg": "Cael ↔ Pell socialize",
+		"t": 176.683333333366
+	},
+	{
+		"cat": "social",
+		"msg": "Veda ↔ Joren-0 socialize",
+		"t": 176.8666666667
+	},
+	{
+		"cat": "social",
+		"msg": "Aro ↔ Bram-0 socialize",
+		"t": 177.1166666667
+	},
+	{
+		"cat": "color",
+		"msg": "Pell: faction -1→25 d1d1db→d90043",
+		"t": 177.983333333367
+	},
+	{
+		"cat": "color",
+		"msg": "Bram-0: faction 19→-1 d1d1db→d1d1db",
+		"t": 177.983333333367
+	},
+	{
+		"cat": "social",
+		"msg": "Kell ↔ Joren socialize",
+		"t": 178.0166666667
+	},
+	{
+		"cat": "social",
+		"msg": "Cael ↔ Pell socialize",
+		"t": 178.700000000034
+	},
+	{
+		"cat": "social",
+		"msg": "Mira ↔ Joren socialize",
+		"t": 178.933333333368
+	},
+	{
+		"cat": "social",
+		"msg": "Sora ↔ Mira socialize",
+		"t": 179.666666666702
+	},
+	{
+		"cat": "social",
+		"msg": "Esra ↔ Pell socialize",
+		"t": 179.900000000035
+	},
+	{
+		"cat": "gather",
+		"msg": "Rook gathered wood",
+		"t": 179.983333333369
+	},
+	{
+		"cat": "build",
+		"msg": "Wen contributed wood (6/8) site=76",
+		"t": 180.333333333369
+	},
+	{
+		"cat": "death",
+		"msg": "Mira died (old_age)",
+		"t": 180.883333333369
+	},
+	{
+		"cat": "gather",
+		"msg": "Joren-0 gathered food",
+		"t": 181.600000000037
+	},
+	{
+		"cat": "eat",
+		"msg": "Joren-0 ate food",
+		"t": 181.78333333337
+	},
+	{
+		"cat": "social",
+		"msg": "Toma ↔ Bram-0 socialize",
+		"t": 182.416666666704
+	},
+	{
+		"cat": "social",
+		"msg": "Bram ↔ Pell-0 socialize",
+		"t": 183.250000000038
+	},
+	{
+		"cat": "gather",
+		"msg": "Toma gathered wood",
+		"t": 183.250000000038
+	},
+	{
+		"cat": "social",
+		"msg": "Aro ↔ Rook socialize",
+		"t": 183.266666666705
+	},
+	{
+		"cat": "birth",
+		"msg": "Child Aro-1 (parents Kell + Bram) faction_id=19",
+		"t": 183.516666666705
+	},
+	{
+		"cat": "color",
+		"msg": "Aro-1: faction 19→-1 d1d1db→d1d1db",
+		"t": 184.016666666705
+	},
+	{
+		"cat": "death",
+		"msg": "Kell died (old_age)",
+		"t": 184.383333333372
+	},
+	{
+		"cat": "build",
+		"msg": "Toma contributed wood (7/8) site=76",
+		"t": 185.733333333373
+	},
+	{
+		"cat": "color",
+		"msg": "Joren: faction 19→-1 d92e00→d1d1db",
+		"t": 187.033333333374
+	},
+	{
+		"cat": "social",
+		"msg": "Aro-1 ↔ Bram socialize",
+		"t": 188.666666666709
+	},
+	{
+		"cat": "gather",
+		"msg": "Joren gathered wood",
+		"t": 189.51666666671
+	},
+	{
+		"cat": "gather",
+		"msg": "Cael gathered food",
+		"t": 190.26666666671
+	},
+	{
+		"cat": "eat",
+		"msg": "Cael ate food",
+		"t": 190.633333333377
+	},
+	{
+		"cat": "gather",
+		"msg": "Wen gathered food",
+		"t": 190.783333333377
+	},
+	{
+		"cat": "gather",
+		"msg": "Aro gathered food",
+		"t": 191.000000000044
+	},
+	{
+		"cat": "eat",
+		"msg": "Aro ate food",
+		"t": 191.166666666711
+	},
+	{
+		"cat": "eat",
+		"msg": "Wen ate food",
+		"t": 191.166666666711
+	},
+	{
+		"cat": "build",
+		"msg": "Rook contributed wood (8/8) site=76",
+		"t": 191.650000000045
+	},
+	{
+		"cat": "build",
+		"msg": "Shelter complete site=76: Joren, Wen, Toma, Rook",
+		"t": 191.650000000045
+	},
+	{
+		"cat": "death",
+		"msg": "Rook died (old_age)",
+		"t": 192.233333333378
+	},
+	{
+		"cat": "social",
+		"msg": "Wen ↔ Pell socialize",
+		"t": 192.933333333379
+	},
+	{
+		"cat": "faction",
+		"msg": "clique fid=21 members=[21, 22, 28] color=d92e00 inherit=19",
+		"t": 193.066666666712
+	},
+	{
+		"cat": "color",
+		"msg": "Bram: faction 19→21 d92e00→d92e00",
+		"t": 193.066666666712
+	},
+	{
+		"cat": "color",
+		"msg": "Aro: faction 19→21 d92e00→d92e00",
+		"t": 193.066666666712
+	},
+	{
+		"cat": "color",
+		"msg": "Toma: faction 19→21 d92e00→d92e00",
+		"t": 193.066666666712
+	},
+	{
+		"cat": "social",
+		"msg": "Esra ↔ Cael socialize",
+		"t": 193.233333333379
+	},
+	{
+		"cat": "gather",
+		"msg": "Joren-0 gathered food",
+		"t": 193.233333333379
+	},
+	{
+		"cat": "eat",
+		"msg": "Joren-0 ate food",
+		"t": 193.666666666713
+	},
+	{
+		"cat": "social",
+		"msg": "Cael ↔ Esra socialize",
+		"t": 195.800000000048
+	},
+	{
+		"cat": "social",
+		"msg": "Joren-0 ↔ Bram socialize",
+		"t": 198.25000000005
+	},
+	{
+		"cat": "birth",
+		"msg": "Child Dex-2 (parents Esra + Cael) faction_id=25",
+		"t": 199.650000000051
+	},
+	{
+		"cat": "gather",
+		"msg": "Aro-1 gathered food",
+		"t": 199.950000000051
+	},
+	{
+		"cat": "eat",
+		"msg": "Aro-1 ate food",
+		"t": 200.033333333385
+	},
+	{
+		"cat": "death",
+		"msg": "Bram died (old_age)",
+		"t": 200.116666666718
+	},
+	{
+		"cat": "social",
+		"msg": "Wen ↔ Joren socialize",
+		"t": 200.466666666718
+	},
+	{
+		"cat": "social",
+		"msg": "Joren-0 ↔ Aro socialize",
+		"t": 201.416666666719
+	},
+	{
+		"cat": "social",
+		"msg": "Aro ↔ Joren-0 socialize",
+		"t": 201.500000000052
+	},
+	{
+		"cat": "faction",
+		"msg": "clique fid=22 members=[22, 28] color=d92e00 inherit=21",
+		"t": 202.11666666672
+	},
+	{
+		"cat": "faction",
+		"msg": "clique fid=64 members=[64, 77] color=a7d900 inherit=new",
+		"t": 202.11666666672
+	},
+	{
+		"cat": "color",
+		"msg": "Aro: faction 21→22 d92e00→d92e00",
+		"t": 202.11666666672
+	},
+	{
+		"cat": "color",
+		"msg": "Toma: faction 21→22 d92e00→d92e00",
+		"t": 202.11666666672
+	},
+	{
+		"cat": "color",
+		"msg": "Joren: faction -1→64 d1d1db→a7d900",
+		"t": 202.11666666672
+	},
+	{
+		"cat": "color",
+		"msg": "Wen: faction -1→64 d1d1db→a7d900",
+		"t": 202.11666666672
+	},
+	{
+		"cat": "color",
+		"msg": "Dex-2: faction 25→-1 d1d1db→d1d1db",
+		"t": 202.11666666672
+	},
+	{
+		"cat": "social",
+		"msg": "Joren ↔ Wen socialize",
+		"t": 202.750000000053
+	},
+	{
+		"cat": "social",
+		"msg": "Aro-1 ↔ Veda socialize",
+		"t": 204.450000000055
+	},
+	{
+		"cat": "gather",
+		"msg": "Pell gathered food",
+		"t": 204.850000000055
+	},
+	{
+		"cat": "eat",
+		"msg": "Pell ate food",
+		"t": 205.150000000055
+	},
+	{
+		"cat": "birth",
+		"msg": "Child Mira-0 (parents Aro + Toma) faction_id=22",
+		"t": 205.700000000056
+	},
+	{
+		"cat": "social",
+		"msg": "Mira-0 ↔ Joren-0 socialize",
+		"t": 206.466666666723
+	},
+	{
+		"cat": "gather",
+		"msg": "Dex-2 gathered food",
+		"t": 206.850000000057
+	},
+	{
+		"cat": "eat",
+		"msg": "Dex-2 ate food",
+		"t": 206.866666666723
+	},
+	{
+		"cat": "death",
+		"msg": "Joren died (starvation)",
+		"t": 207.266666666724
+	},
+	{
+		"cat": "social",
+		"msg": "Dex-2 ↔ Cael socialize",
+		"t": 207.383333333391
+	},
+	{
+		"cat": "social",
+		"msg": "Aro ↔ Mira-0 socialize",
+		"t": 207.783333333391
+	},
+	{
+		"cat": "gather",
+		"msg": "Sora gathered food",
+		"t": 207.950000000058
+	},
+	{
+		"cat": "color",
+		"msg": "Wen: faction 64→-1 a7d900→d1d1db",
+		"t": 208.150000000058
+	},
+	{
+		"cat": "color",
+		"msg": "Mira-0: faction 22→-1 d1d1db→d1d1db",
+		"t": 208.150000000058
+	},
+	{
+		"cat": "eat",
+		"msg": "Sora ate food",
+		"t": 208.366666666725
+	},
+	{
+		"cat": "death",
+		"msg": "Esra died (old_age)",
+		"t": 209.816666666726
+	},
+	{
+		"cat": "gather",
+		"msg": "Mira-0 gathered wood",
+		"t": 211.00000000006
+	},
+	{
+		"cat": "faction",
+		"msg": "clique fid=55 members=[55, 74] color=d90043 inherit=25",
+		"t": 211.166666666727
+	},
+	{
+		"cat": "color",
+		"msg": "Cael: faction 25→55 d90043→d90043",
+		"t": 211.166666666727
+	},
+	{
+		"cat": "color",
+		"msg": "Veda: faction 25→-1 d90043→d1d1db",
+		"t": 211.166666666727
+	},
+	{
+		"cat": "color",
+		"msg": "Pell: faction 25→55 d90043→d90043",
+		"t": 211.166666666727
+	},
+	{
+		"cat": "gather",
+		"msg": "Cael gathered food",
+		"t": 211.333333333394
+	},
+	{
+		"cat": "gather",
+		"msg": "Pell-0 gathered food",
+		"t": 211.516666666727
+	},
+	{
+		"cat": "build",
+		"msg": "Mira-0 contributed wood (1/8) site=108",
+		"t": 211.616666666727
+	},
+	{
+		"cat": "eat",
+		"msg": "Pell-0 ate food",
+		"t": 211.633333333394
+	},
+	{
+		"cat": "eat",
+		"msg": "Cael ate food",
+		"t": 211.816666666727
+	},
+	{
+		"cat": "social",
+		"msg": "Aro ↔ Mira-0 socialize",
+		"t": 212.500000000061
+	},
+	{
+		"cat": "social",
+		"msg": "Sora ↔ Veda socialize",
+		"t": 212.683333333395
+	},
+	{
+		"cat": "social",
+		"msg": "Dex-2 ↔ Cael socialize",
+		"t": 212.750000000061
+	},
+	{
+		"cat": "death",
+		"msg": "Toma died (old_age)",
+		"t": 214.61666666673
+	},
+	{
+		"cat": "social",
+		"msg": "Pell-0 ↔ Pell socialize",
+		"t": 215.250000000063
+	},
+	{
+		"cat": "gather",
+		"msg": "Mira-0 gathered wood",
+		"t": 216.783333333398
+	},
+	{
+		"cat": "color",
+		"msg": "Aro: faction 22→-1 d92e00→d1d1db",
+		"t": 217.200000000065
+	},
+	{
+		"cat": "build",
+		"msg": "Mira-0 contributed wood (2/8) site=108",
+		"t": 219.566666666734
+	},
+	{
+		"cat": "gather",
+		"msg": "Aro gathered food",
+		"t": 220.933333333401
+	},
+	{
+		"cat": "eat",
+		"msg": "Aro ate food",
+		"t": 221.133333333401
+	},
+	{
+		"cat": "social",
+		"msg": "Pell-0 ↔ Mira-0 socialize",
+		"t": 221.216666666735
+	},
+	{
+		"cat": "gather",
+		"msg": "Aro-1 gathered food",
+		"t": 224.383333333404
+	},
+	{
+		"cat": "eat",
+		"msg": "Aro-1 ate food",
+		"t": 224.833333333404
+	},
+	{
+		"cat": "social",
+		"msg": "Aro ↔ Bram-0 socialize",
+		"t": 225.400000000072
+	},
+	{
+		"cat": "gather",
+		"msg": "Pell gathered food",
+		"t": 226.550000000072
+	},
+	{
+		"cat": "eat",
+		"msg": "Pell ate food",
+		"t": 226.850000000073
+	},
+	{
+		"cat": "death",
+		"msg": "Aro died (old_age)",
+		"t": 227.200000000073
+	},
+	{
+		"cat": "gather",
+		"msg": "Mira-0 gathered wood",
+		"t": 227.71666666674
+	},
+	{
+		"cat": "social",
+		"msg": "Pell-0 ↔ Mira-0 socialize",
+		"t": 228.16666666674
+	},
+	{
+		"cat": "gather",
+		"msg": "Dex-2 gathered food",
+		"t": 229.033333333408
+	},
+	{
+		"cat": "eat",
+		"msg": "Dex-2 ate food",
+		"t": 229.083333333408
+	},
+	{
+		"cat": "social",
+		"msg": "Pell ↔ Mira-0 socialize",
+		"t": 231.100000000076
+	},
+	{
+		"cat": "social",
+		"msg": "Pell-0 ↔ Pell socialize",
+		"t": 231.73333333341
+	},
+	{
+		"cat": "social",
+		"msg": "Cael ↔ Dex-2 socialize",
+		"t": 231.966666666743
+	},
+	{
+		"cat": "social",
+		"msg": "Aro-1 ↔ Cael socialize",
+		"t": 232.33333333341
+	},
+	{
+		"cat": "social",
+		"msg": "Bram-0 ↔ Sora socialize",
+		"t": 232.783333333411
+	},
+	{
+		"cat": "social",
+		"msg": "Dex-2 ↔ Cael socialize",
+		"t": 232.850000000077
+	},
+	{
+		"cat": "gather",
+		"msg": "Wen gathered food",
+		"t": 233.400000000078
+	},
+	{
+		"cat": "eat",
+		"msg": "Wen ate food",
+		"t": 233.533333333411
+	},
+	{
+		"cat": "social",
+		"msg": "Wen ↔ Sora socialize",
+		"t": 234.516666666745
+	},
+	{
+		"cat": "gather",
+		"msg": "Pell-0 gathered food",
+		"t": 234.950000000079
+	},
+	{
+		"cat": "color",
+		"msg": "Dex-2: faction -1→55 d1d1db→d90043",
+		"t": 235.300000000079
+	},
+	{
+		"cat": "eat",
+		"msg": "Pell-0 ate food",
+		"t": 235.400000000079
+	},
+	{
+		"cat": "build",
+		"msg": "Mira-0 contributed wood (3/8) site=108",
+		"t": 235.766666666746
+	},
+	{
+		"cat": "social",
+		"msg": "Pell ↔ Pell-0 socialize",
+		"t": 235.866666666747
+	},
+	{
+		"cat": "gather",
+		"msg": "Joren-0 gathered food",
+		"t": 236.15000000008
+	},
+	{
+		"cat": "eat",
+		"msg": "Joren-0 ate food",
+		"t": 236.55000000008
+	},
+	{
+		"cat": "social",
+		"msg": "Aro-1 ↔ Dex-2 socialize",
+		"t": 237.166666666748
+	},
+	{
+		"cat": "social",
+		"msg": "Wen ↔ Veda socialize",
+		"t": 238.083333333415
+	},
+	{
+		"cat": "color",
+		"msg": "Pell-0: faction -1→55 d1d1db→d90043",
+		"t": 238.316666666748
+	},
+	{
+		"cat": "death",
+		"msg": "Veda died (starvation)",
+		"t": 238.350000000082
+	},
+	{
+		"cat": "social",
+		"msg": "Joren-0 ↔ Bram-0 socialize",
+		"t": 239.600000000083
+	},
+	{
+		"cat": "gather",
+		"msg": "Pell gathered food",
+		"t": 239.900000000083
+	},
+	{
+		"cat": "eat",
+		"msg": "Pell ate food",
+		"t": 240.283333333417
+	},
+	{
+		"cat": "social",
+		"msg": "Pell-0 ↔ Pell socialize",
+		"t": 240.583333333417
+	},
+	{
+		"cat": "social",
+		"msg": "Aro-1 ↔ Cael socialize",
+		"t": 240.733333333417
+	},
+	{
+		"cat": "birth",
+		"msg": "Child Veda-0 (parents Pell + Pell-0) faction_id=55",
+		"t": 244.016666666753
+	},
+	{
+		"cat": "color",
+		"msg": "Veda-0: faction 55→-1 d1d1db→d1d1db",
+		"t": 244.350000000087
+	},
+	{
+		"cat": "gather",
+		"msg": "Sora gathered food",
+		"t": 245.300000000087
+	},
+	{
+		"cat": "gather",
+		"msg": "Mira-0 gathered wood",
+		"t": 245.383333333421
+	},
+	{
+		"cat": "eat",
+		"msg": "Sora ate food",
+		"t": 245.566666666754
+	},
+	{
+		"cat": "social",
+		"msg": "Pell ↔ Pell-0 socialize",
+		"t": 245.633333333421
+	},
+	{
+		"cat": "social",
+		"msg": "Dex-2 ↔ Aro-1 socialize",
+		"t": 245.816666666754
+	},
+	{
+		"cat": "gather",
+		"msg": "Aro-1 gathered food",
+		"t": 245.983333333421
+	},
+	{
+		"cat": "eat",
+		"msg": "Aro-1 ate food",
+		"t": 246.016666666755
+	},
+	{
+		"cat": "social",
+		"msg": "Pell-0 ↔ Pell socialize",
+		"t": 246.216666666755
+	},
+	{
+		"cat": "social",
+		"msg": "Bram-0 ↔ Wen socialize",
+		"t": 248.233333333423
+	},
+	{
+		"cat": "social",
+		"msg": "Joren-0 ↔ Bram-0 socialize",
+		"t": 248.40000000009
+	},
+	{
+		"cat": "gather",
+		"msg": "Veda-0 gathered wood",
+		"t": 248.733333333423
+	},
+	{
+		"cat": "build",
+		"msg": "Veda-0 contributed wood (4/8) site=108",
+		"t": 249.400000000091
+	},
+	{
+		"cat": "gather",
+		"msg": "Pell-0 gathered food",
+		"t": 249.666666666757
+	},
+	{
+		"cat": "social",
+		"msg": "Sora ↔ Joren-0 socialize",
+		"t": 249.833333333424
+	},
+	{
+		"cat": "eat",
+		"msg": "Pell-0 ate food",
+		"t": 249.866666666758
+	},
+	{
+		"cat": "gather",
+		"msg": "Wen gathered food",
+		"t": 250.366666666758
+	},
+	{
+		"cat": "eat",
+		"msg": "Wen ate food",
+		"t": 250.583333333425
+	},
+	{
+		"cat": "social",
+		"msg": "Aro-1 ↔ Cael socialize",
+		"t": 251.700000000092
+	},
+	{
+		"cat": "gather",
+		"msg": "Veda-0 gathered wood",
+		"t": 252.483333333426
+	},
+	{
+		"cat": "faction",
+		"msg": "clique fid=75 members=[75, 87] color=00d9a8 inherit=new",
+		"t": 253.400000000094
+	},
+	{
+		"cat": "color",
+		"msg": "Sora: faction -1→75 d1d1db→00d9a8",
+		"t": 253.400000000094
+	},
+	{
+		"cat": "color",
+		"msg": "Joren-0: faction -1→75 d1d1db→00d9a8",
+		"t": 253.400000000094
+	},
+	{
+		"cat": "color",
+		"msg": "Aro-1: faction -1→55 d1d1db→d90043",
+		"t": 253.400000000094
+	},
+	{
+		"cat": "build",
+		"msg": "Veda-0 contributed wood (5/8) site=108",
+		"t": 255.500000000095
+	},
+	{
+		"cat": "social",
+		"msg": "Wen ↔ Bram-0 socialize",
+		"t": 255.916666666762
+	},
+	{
+		"cat": "build",
+		"msg": "Mira-0 contributed wood (6/8) site=108",
+		"t": 256.216666666762
+	},
+	{
+		"cat": "gather",
+		"msg": "Pell gathered food",
+		"t": 257.700000000094
+	},
+	{
+		"cat": "eat",
+		"msg": "Pell ate food",
+		"t": 257.850000000094
+	},
+	{
+		"cat": "social",
+		"msg": "Aro-1 ↔ Bram-0 socialize",
+		"t": 258.36666666676
+	},
+	{
+		"cat": "death",
+		"msg": "Bram-0 died (starvation)",
+		"t": 259.950000000092
+	},
+	{
+		"cat": "social",
+		"msg": "Pell-0 ↔ Wen socialize",
+		"t": 260.666666666758
+	},
+	{
+		"cat": "gather",
+		"msg": "Dex-2 gathered food",
+		"t": 261.933333333424
+	},
+	{
+		"cat": "eat",
+		"msg": "Dex-2 ate food",
+		"t": 262.15000000009
+	},
+	{
+		"cat": "color",
+		"msg": "Wen: faction -1→55 d1d1db→d90043",
+		"t": 262.45000000009
+	},
+	{
+		"cat": "social",
+		"msg": "Pell ↔ Mira-0 socialize",
+		"t": 262.50000000009
+	},
+	{
+		"cat": "social",
+		"msg": "Wen ↔ Pell-0 socialize",
+		"t": 262.583333333423
+	},
+	{
+		"cat": "gather",
+		"msg": "Joren-0 gathered food",
+		"t": 262.75000000009
+	},
+	{
+		"cat": "eat",
+		"msg": "Joren-0 ate food",
+		"t": 262.90000000009
+	},
+	{
+		"cat": "gather",
+		"msg": "Veda-0 gathered wood",
+		"t": 265.000000000088
+	},
+	{
+		"cat": "social",
+		"msg": "Joren-0 ↔ Aro-1 socialize",
+		"t": 266.43333333342
+	},
+	{
+		"cat": "social",
+		"msg": "Dex-2 ↔ Veda-0 socialize",
+		"t": 266.63333333342
+	},
+	{
+		"cat": "gather",
+		"msg": "Sora gathered food",
+		"t": 267.633333333419
+	},
+	{
+		"cat": "eat",
+		"msg": "Sora ate food",
+		"t": 267.783333333418
+	},
+	{
+		"cat": "gather",
+		"msg": "Cael gathered food",
+		"t": 268.650000000084
+	},
+	{
+		"cat": "eat",
+		"msg": "Cael ate food",
+		"t": 269.166666666751
+	},
+	{
+		"cat": "social",
+		"msg": "Pell ↔ Dex-2 socialize",
+		"t": 269.26666666675
+	},
+	{
+		"cat": "social",
+		"msg": "Pell-0 ↔ Wen socialize",
+		"t": 269.500000000084
+	},
+	{
+		"cat": "social",
+		"msg": "Joren-0 ↔ Sora socialize",
+		"t": 270.516666666749
+	},
+	{
+		"cat": "social",
+		"msg": "Sora ↔ Joren-0 socialize",
+		"t": 271.400000000082
+	},
+	{
+		"cat": "build",
+		"msg": "Veda-0 contributed wood (7/8) site=108",
+		"t": 274.016666666746
+	},
+	{
+		"cat": "gather",
+		"msg": "Aro-1 gathered food",
+		"t": 274.233333333413
+	},
+	{
+		"cat": "birth",
+		"msg": "Child Bram-1 (parents Pell + Pell-0) faction_id=55",
+		"t": 274.266666666746
+	},
+	{
+		"cat": "eat",
+		"msg": "Aro-1 ate food",
+		"t": 274.433333333412
+	},
+	{
+		"cat": "gather",
+		"msg": "Mira-0 gathered food",
+		"t": 274.433333333412
+	},
+	{
+		"cat": "color",
+		"msg": "Bram-1: faction 55→-1 d1d1db→d1d1db",
+		"t": 274.516666666746
+	},
+	{
+		"cat": "eat",
+		"msg": "Mira-0 ate food",
+		"t": 274.916666666745
+	},
+	{
+		"cat": "birth",
+		"msg": "Child Rook-0 (parents Sora + Joren-0) faction_id=75",
+		"t": 276.283333333411
+	},
+	{
+		"cat": "gather",
+		"msg": "Veda-0 gathered food",
+		"t": 277.116666666743
+	},
+	{
+		"cat": "color",
+		"msg": "Rook-0: faction 75→-1 d1d1db→d1d1db",
+		"t": 277.53333333341
+	},
+	{
+		"cat": "eat",
+		"msg": "Veda-0 ate food",
+		"t": 277.58333333341
+	},
+	{
+		"cat": "social",
+		"msg": "Aro-1 ↔ Rook-0 socialize",
+		"t": 277.733333333409
+	},
+	{
+		"cat": "social",
+		"msg": "Mira-0 ↔ Pell socialize",
+		"t": 278.016666666742
+	},
+	{
+		"cat": "gather",
+		"msg": "Bram-1 gathered wood",
+		"t": 278.966666666742
+	},
+	{
+		"cat": "gather",
+		"msg": "Cael gathered food",
+		"t": 280.483333333407
+	},
+	{
+		"cat": "eat",
+		"msg": "Cael ate food",
+		"t": 280.533333333407
+	},
+	{
+		"cat": "gather",
+		"msg": "Veda-0 gathered wood",
+		"t": 281.300000000073
+	},
+	{
+		"cat": "social",
+		"msg": "Aro-1 ↔ Sora socialize",
+		"t": 281.816666666739
+	},
+	{
+		"cat": "build",
+		"msg": "Veda-0 contributed wood (8/8) site=108",
+		"t": 281.866666666739
+	},
+	{
+		"cat": "build",
+		"msg": "Shelter complete site=108: Mira-0, Veda-0",
+		"t": 281.866666666739
+	},
+	{
+		"cat": "social",
+		"msg": "Mira-0 ↔ Cael socialize",
+		"t": 282.200000000072
+	},
+	{
+		"cat": "gather",
+		"msg": "Sora gathered food",
+		"t": 284.316666666737
+	},
+	{
+		"cat": "gather",
+		"msg": "Rook-0 gathered food",
+		"t": 284.40000000007
+	},
+	{
+		"cat": "eat",
+		"msg": "Rook-0 ate food",
+		"t": 284.533333333403
+	},
+	{
+		"cat": "social",
+		"msg": "Cael ↔ Mira-0 socialize",
+		"t": 284.616666666736
+	},
+	{
+		"cat": "eat",
+		"msg": "Sora ate food",
+		"t": 284.833333333403
+	},
+	{
+		"cat": "death",
+		"msg": "Cael died (old_age)",
+		"t": 285.133333333403
+	},
+	{
+		"cat": "faction",
+		"msg": "clique fid=74 members=[74, 77, 86] color=d90043 inherit=55",
+		"t": 286.583333333401
+	},
+	{
+		"cat": "color",
+		"msg": "Pell: faction 55→74 d90043→d90043",
+		"t": 286.583333333401
+	},
+	{
+		"cat": "color",
+		"msg": "Wen: faction 55→74 d90043→d90043",
+		"t": 286.583333333401
+	},
+	{
+		"cat": "color",
+		"msg": "Pell-0: faction 55→74 d90043→d90043",
+		"t": 286.583333333401
+	},
+	{
+		"cat": "color",
+		"msg": "Aro-1: faction 55→-1 d90043→d1d1db",
+		"t": 286.583333333401
+	},
+	{
+		"cat": "color",
+		"msg": "Dex-2: faction 55→-1 d90043→d1d1db",
+		"t": 286.583333333401
+	},
+	{
+		"cat": "social",
+		"msg": "Bram-1 ↔ Wen socialize",
+		"t": 286.883333333401
+	},
+	{
+		"cat": "social",
+		"msg": "Bram-1 ↔ Wen socialize",
+		"t": 289.650000000065
+	},
+	{
+		"cat": "social",
+		"msg": "Veda-0 ↔ Rook-0 socialize",
+		"t": 289.983333333398
+	},
+	{
+		"cat": "social",
+		"msg": "Rook-0 ↔ Veda-0 socialize",
+		"t": 290.216666666731
+	},
+	{
+		"cat": "gather",
+		"msg": "Dex-2 gathered food",
+		"t": 290.316666666731
+	},
+	{
+		"cat": "eat",
+		"msg": "Dex-2 ate food",
+		"t": 290.566666666731
+	},
+	{
+		"cat": "social",
+		"msg": "Sora ↔ Pell-0 socialize",
+		"t": 291.900000000063
+	},
+	{
+		"cat": "social",
+		"msg": "Aro-1 ↔ Bram-1 socialize",
+		"t": 292.000000000063
+	},
+	{
+		"cat": "social",
+		"msg": "Mira-0 ↔ Dex-2 socialize",
+		"t": 293.000000000062
+	},
+	{
+		"cat": "social",
+		"msg": "Bram-1 ↔ Pell-0 socialize",
+		"t": 293.216666666729
+	},
+	{
+		"cat": "social",
+		"msg": "Dex-2 ↔ Mira-0 socialize",
+		"t": 294.183333333394
+	},
+	{
+		"cat": "social",
+		"msg": "Sora ↔ Bram-1 socialize",
+		"t": 294.433333333394
+	},
+	{
+		"cat": "faction",
+		"msg": "clique fid=109 members=[109, 119] color=00d938 inherit=new",
+		"t": 295.633333333393
+	},
+	{
+		"cat": "color",
+		"msg": "Veda-0: faction -1→109 d1d1db→00d938",
+		"t": 295.633333333393
+	},
+	{
+		"cat": "color",
+		"msg": "Rook-0: faction -1→109 d1d1db→00d938",
+		"t": 295.633333333393
+	},
+	{
+		"cat": "social",
+		"msg": "Veda-0 ↔ Rook-0 socialize",
+		"t": 296.183333333393
+	},
+	{
+		"cat": "social",
+		"msg": "Sora ↔ Bram-1 socialize",
+		"t": 296.966666666725
+	},
+	{
+		"cat": "gather",
+		"msg": "Rook-0 gathered food",
+		"t": 298.033333333391
+	},
+	{
+		"cat": "eat",
+		"msg": "Rook-0 ate food",
+		"t": 298.483333333391
+	},
+	{
+		"cat": "faction",
+		"msg": "clique fid=106 members=[106, 107] color=3c00d9 inherit=new",
+		"t": 298.650000000057
+	},
+	{
+		"cat": "color",
+		"msg": "Dex-2: faction -1→106 d1d1db→3c00d9",
+		"t": 298.650000000057
+	},
+	{
+		"cat": "color",
+		"msg": "Mira-0: faction -1→106 d1d1db→3c00d9",
+		"t": 298.650000000057
+	},
+	{
+		"cat": "social",
+		"msg": "Sora ↔ Bram-1 socialize",
+		"t": 300.333333333389
+	},
+	{
+		"cat": "gather",
+		"msg": "Wen gathered food",
+		"t": 300.450000000055
+	},
+	{
+		"cat": "eat",
+		"msg": "Wen ate food",
+		"t": 300.700000000055
+	},
+	{
+		"cat": "build",
+		"msg": "Bram-1 contributed wood (1/8) site=128",
+		"t": 300.983333333388
+	},
+	{
+		"cat": "social",
+		"msg": "Wen ↔ Aro-1 socialize",
+		"t": 301.333333333388
+	},
+	{
+		"cat": "social",
+		"msg": "Sora ↔ Dex-2 socialize",
+		"t": 303.433333333386
+	},
+	{
+		"cat": "social",
+		"msg": "Dex-2 ↔ Sora socialize",
+		"t": 303.483333333386
+	},
+	{
+		"cat": "birth",
+		"msg": "Child Nim-0 (parents Pell + Pell-0) faction_id=74",
+		"t": 304.516666666718
+	},
+	{
+		"cat": "color",
+		"msg": "Nim-0: faction 74→-1 d1d1db→d1d1db",
+		"t": 304.683333333385
+	},
+	{
+		"cat": "gather",
+		"msg": "Bram-1 gathered wood",
+		"t": 304.883333333385
+	},
+	{
+		"cat": "birth",
+		"msg": "Child Aro-0 (parents Sora + Joren-0) faction_id=75",
+		"t": 306.533333333383
+	},
+	{
+		"cat": "gather",
+		"msg": "Pell gathered food",
+		"t": 307.266666666716
+	},
+	{
+		"cat": "eat",
+		"msg": "Pell ate food",
+		"t": 307.450000000049
+	},
+	{
+		"cat": "social",
+		"msg": "Dex-2 ↔ Sora socialize",
+		"t": 307.516666666716
+	},
+	{
+		"cat": "color",
+		"msg": "Aro-0: faction 75→-1 d1d1db→d1d1db",
+		"t": 307.700000000049
+	},
+	{
+		"cat": "build",
+		"msg": "Bram-1 contributed wood (2/8) site=128",
+		"t": 308.750000000048
+	},
+	{
+		"cat": "gather",
+		"msg": "Joren-0 gathered food",
+		"t": 311.316666666712
+	},
+	{
+		"cat": "eat",
+		"msg": "Joren-0 ate food",
+		"t": 311.466666666712
+	},
+	{
+		"cat": "social",
+		"msg": "Aro-0 ↔ Aro-1 socialize",
+		"t": 312.700000000044
+	},
+	{
+		"cat": "social",
+		"msg": "Joren-0 ↔ Pell-0 socialize",
+		"t": 312.833333333377
+	},
+	{
+		"cat": "gather",
+		"msg": "Mira-0 gathered food",
+		"t": 312.900000000044
+	},
+	{
+		"cat": "eat",
+		"msg": "Mira-0 ate food",
+		"t": 313.150000000044
+	},
+	{
+		"cat": "gather",
+		"msg": "Bram-1 gathered wood",
+		"t": 313.750000000043
+	},
+	{
+		"cat": "social",
+		"msg": "Pell ↔ Nim-0 socialize",
+		"t": 316.233333333374
+	},
+	{
+		"cat": "gather",
+		"msg": "Dex-2 gathered food",
+		"t": 317.60000000004
+	},
+	{
+		"cat": "eat",
+		"msg": "Dex-2 ate food",
+		"t": 317.950000000039
+	},
+	{
+		"cat": "build",
+		"msg": "Bram-1 contributed wood (3/8) site=128",
+		"t": 318.366666666706
+	},
+	{
+		"cat": "social",
+		"msg": "Dex-2 ↔ Aro-1 socialize",
+		"t": 321.416666666703
+	},
+	{
+		"cat": "gather",
+		"msg": "Veda-0 gathered food",
+		"t": 321.466666666703
+	},
+	{
+		"cat": "eat",
+		"msg": "Veda-0 ate food",
+		"t": 321.500000000036
+	},
+	{
+		"cat": "social",
+		"msg": "Rook-0 ↔ Aro-0 socialize",
+		"t": 322.200000000036
+	},
+	{
+		"cat": "gather",
+		"msg": "Nim-0 gathered food",
+		"t": 322.250000000036
+	},
+	{
+		"cat": "eat",
+		"msg": "Nim-0 ate food",
+		"t": 322.583333333369
+	},
+	{
+		"cat": "faction",
+		"msg": "clique fid=97 members=[97, 106, 107] color=3c00d9 inherit=106",
+		"t": 322.783333333368
+	},
+	{
+		"cat": "color",
+		"msg": "Aro-1: faction -1→97 d1d1db→3c00d9",
+		"t": 322.783333333368
+	},
+	{
+		"cat": "color",
+		"msg": "Dex-2: faction 106→97 3c00d9→3c00d9",
+		"t": 322.783333333368
+	},
+	{
+		"cat": "color",
+		"msg": "Mira-0: faction 106→97 3c00d9→3c00d9",
+		"t": 322.783333333368
+	},
+	{
+		"cat": "gather",
+		"msg": "Bram-1 gathered wood",
+		"t": 323.400000000035
+	},
+	{
+		"cat": "social",
+		"msg": "Veda-0 ↔ Sora socialize",
+		"t": 323.616666666701
+	},
+	{
+		"cat": "social",
+		"msg": "Mira-0 ↔ Joren-0 socialize",
+		"t": 324.4166666667
+	},
+	{
+		"cat": "social",
+		"msg": "Dex-2 ↔ Aro-1 socialize",
+		"t": 325.133333333366
+	},
+	{
+		"cat": "gather",
+		"msg": "Aro-0 gathered food",
+		"t": 326.316666666699
+	},
+	{
+		"cat": "eat",
+		"msg": "Aro-0 ate food",
+		"t": 326.666666666698
+	},
+	{
+		"cat": "gather",
+		"msg": "Nim-0 gathered wood",
+		"t": 326.833333333365
+	},
+	{
+		"cat": "social",
+		"msg": "Veda-0 ↔ Rook-0 socialize",
+		"t": 327.683333333364
+	},
+	{
+		"cat": "build",
+		"msg": "Bram-1 contributed wood (4/8) site=128",
+		"t": 328.266666666697
+	},
+	{
+		"cat": "social",
+		"msg": "Veda-0 ↔ Dex-2 socialize",
+		"t": 329.700000000029
+	},
+	{
+		"cat": "gather",
+		"msg": "Pell gathered food",
+		"t": 329.950000000029
+	},
+	{
+		"cat": "eat",
+		"msg": "Pell ate food",
+		"t": 330.183333333362
+	},
+	{
+		"cat": "social",
+		"msg": "Aro-0 ↔ Rook-0 socialize",
+		"t": 330.983333333361
+	},
+	{
+		"cat": "color",
+		"msg": "Veda-0: faction 109→97 00d938→3c00d9",
+		"t": 331.83333333336
+	},
+	{
+		"cat": "color",
+		"msg": "Rook-0: faction 109→97 00d938→3c00d9",
+		"t": 331.83333333336
+	},
+	{
+		"cat": "death",
+		"msg": "Wen died (old_age)",
+		"t": 333.166666666692
+	},
+	{
+		"cat": "gather",
+		"msg": "Bram-1 gathered wood",
+		"t": 334.050000000025
+	},
+	{
+		"cat": "death",
+		"msg": "Pell-0 died (starvation)",
+		"t": 334.383333333358
+	},
+	{
+		"cat": "social",
+		"msg": "Joren-0 ↔ Aro-1 socialize",
+		"t": 334.483333333358
+	},
+	{
+		"cat": "color",
+		"msg": "Pell: faction 74→-1 d90043→d1d1db",
+		"t": 334.850000000024
+	},
+	{
+		"cat": "build",
+		"msg": "Nim-0 contributed wood (5/8) site=128",
+		"t": 335.883333333357
+	},
+	{
+		"cat": "gather",
+		"msg": "Aro-1 gathered food",
+		"t": 336.11666666669
+	},
+	{
+		"cat": "eat",
+		"msg": "Aro-1 ate food",
+		"t": 336.433333333356
+	},
+	{
+		"cat": "birth",
+		"msg": "Child Toma-0 (parents Sora + Joren-0) faction_id=75",
+		"t": 336.783333333356
+	},
+	{
+		"cat": "color",
+		"msg": "Toma-0: faction 75→-1 d1d1db→d1d1db",
+		"t": 337.866666666688
+	},
+	{
+		"cat": "build",
+		"msg": "Bram-1 contributed wood (6/8) site=128",
+		"t": 339.85000000002
+	},
+	{
+		"cat": "gather",
+		"msg": "Nim-0 gathered wood",
+		"t": 340.066666666686
+	},
+	{
+		"cat": "social",
+		"msg": "Toma-0 ↔ Sora socialize",
+		"t": 340.400000000019
+	},
+	{
+		"cat": "social",
+		"msg": "Pell ↔ Nim-0 socialize",
+		"t": 343.116666666683
+	},
+	{
+		"cat": "gather",
+		"msg": "Mira-0 gathered food",
+		"t": 344.183333333349
+	},
+	{
+		"cat": "build",
+		"msg": "Nim-0 contributed wood (7/8) site=128",
+		"t": 344.266666666682
+	},
+	{
+		"cat": "eat",
+		"msg": "Mira-0 ate food",
+		"t": 344.666666666682
+	},
+	{
+		"cat": "social",
+		"msg": "Mira-0 ↔ Rook-0 socialize",
+		"t": 345.583333333348
+	},
+	{
+		"cat": "faction",
+		"msg": "clique fid=74 members=[74, 129] color=d90010 inherit=new",
+		"t": 346.91666666668
+	},
+	{
+		"cat": "color",
+		"msg": "Pell: faction -1→74 d1d1db→d90010",
+		"t": 346.91666666668
+	},
+	{
+		"cat": "color",
+		"msg": "Nim-0: faction -1→74 d1d1db→d90010",
+		"t": 346.91666666668
+	},
+	{
+		"cat": "social",
+		"msg": "Mira-0 ↔ Nim-0 socialize",
+		"t": 348.283333333345
+	},
+	{
+		"cat": "death",
+		"msg": "Sora died (old_age)",
+		"t": 348.900000000011
+	},
+	{
+		"cat": "gather",
+		"msg": "Nim-0 gathered wood",
+		"t": 349.216666666678
+	},
+	{
+		"cat": "color",
+		"msg": "Joren-0: faction 75→-1 00d9a8→d1d1db",
+		"t": 349.933333333344
+	},
+	{
+		"cat": "social",
+		"msg": "Pell ↔ Mira-0 socialize",
+		"t": 350.533333333343
+	},
+	{
+		"cat": "gather",
+		"msg": "Veda-0 gathered food",
+		"t": 350.566666666676
+	},
+	{
+		"cat": "eat",
+		"msg": "Veda-0 ate food",
+		"t": 350.950000000009
+	},
+	{
+		"cat": "gather",
+		"msg": "Bram-1 gathered food",
+		"t": 351.533333333342
+	},
+	{
+		"cat": "eat",
+		"msg": "Bram-1 ate food",
+		"t": 351.750000000009
+	},
+	{
+		"cat": "social",
+		"msg": "Joren-0 ↔ Nim-0 socialize",
+		"t": 352.000000000009
+	},
+	{
+		"cat": "color",
+		"msg": "Aro-1: faction 97→74 3c00d9→d90010",
+		"t": 352.950000000008
+	},
+	{
+		"cat": "color",
+		"msg": "Dex-2: faction 97→74 3c00d9→d90010",
+		"t": 352.950000000008
+	},
+	{
+		"cat": "color",
+		"msg": "Mira-0: faction 97→74 3c00d9→d90010",
+		"t": 352.950000000008
+	},
+	{
+		"cat": "color",
+		"msg": "Veda-0: faction 97→74 3c00d9→d90010",
+		"t": 352.950000000008
+	},
+	{
+		"cat": "color",
+		"msg": "Rook-0: faction 97→74 3c00d9→d90010",
+		"t": 352.950000000008
+	},
+	{
+		"cat": "social",
+		"msg": "Veda-0 ↔ Dex-2 socialize",
+		"t": 353.416666666674
+	},
+	{
+		"cat": "gather",
+		"msg": "Aro-0 gathered food",
+		"t": 353.98333333334
+	},
+	{
+		"cat": "eat",
+		"msg": "Aro-0 ate food",
+		"t": 354.050000000007
+	},
+	{
+		"cat": "death",
+		"msg": "Pell died (old_age)",
+		"t": 354.933333333339
+	},
+	{
+		"cat": "faction",
+		"msg": "clique fid=97 members=[97, 106, 107, 109, 119] color=d90010 inherit=74",
+		"t": 355.966666666672
+	},
+	{
+		"cat": "color",
+		"msg": "Aro-1: faction 74→97 d90010→d90010",
+		"t": 355.966666666672
+	},
+	{
+		"cat": "color",
+		"msg": "Dex-2: faction 74→97 d90010→d90010",
+		"t": 355.966666666672
+	},
+	{
+		"cat": "color",
+		"msg": "Mira-0: faction 74→97 d90010→d90010",
+		"t": 355.966666666672
+	},
+	{
+		"cat": "color",
+		"msg": "Veda-0: faction 74→97 d90010→d90010",
+		"t": 355.966666666672
+	},
+	{
+		"cat": "color",
+		"msg": "Rook-0: faction 74→97 d90010→d90010",
+		"t": 355.966666666672
+	},
+	{
+		"cat": "color",
+		"msg": "Nim-0: faction 74→-1 d90010→d1d1db",
+		"t": 355.966666666672
+	},
+	{
+		"cat": "social",
+		"msg": "Aro-0 ↔ Rook-0 socialize",
+		"t": 356.050000000005
+	},
+	{
+		"cat": "gather",
+		"msg": "Rook-0 gathered food",
+		"t": 356.966666666671
+	},
+	{
+		"cat": "eat",
+		"msg": "Rook-0 ate food",
+		"t": 357.383333333337
+	},
+	{
+		"cat": "social",
+		"msg": "Mira-0 ↔ Joren-0 socialize",
+		"t": 358.150000000003
+	},
+	{
+		"cat": "social",
+		"msg": "Rook-0 ↔ Dex-2 socialize",
+		"t": 358.316666666669
+	},
+	{
+		"cat": "social",
+		"msg": "Aro-0 ↔ Rook-0 socialize",
+		"t": 358.583333333336
+	},
+	{
+		"cat": "build",
+		"msg": "Nim-0 contributed wood (8/8) site=128",
+		"t": 358.866666666669
+	},
+	{
+		"cat": "build",
+		"msg": "Shelter complete site=128: Bram-1, Nim-0",
+		"t": 358.866666666669
+	},
+	{
+		"cat": "faction",
+		"msg": "clique fid=87 members=[87, 97, 106, 107, 109, 119] color=d90010 inherit=97",
+		"t": 358.983333333336
+	},
+	{
+		"cat": "color",
+		"msg": "Joren-0: faction -1→87 d1d1db→d90010",
+		"t": 358.983333333336
+	},
+	{
+		"cat": "color",
+		"msg": "Aro-1: faction 97→87 d90010→d90010",
+		"t": 358.983333333336
+	},
+	{
+		"cat": "color",
+		"msg": "Dex-2: faction 97→87 d90010→d90010",
+		"t": 358.983333333336
+	},
+	{
+		"cat": "color",
+		"msg": "Mira-0: faction 97→87 d90010→d90010",
+		"t": 358.983333333336
+	},
+	{
+		"cat": "color",
+		"msg": "Veda-0: faction 97→87 d90010→d90010",
+		"t": 358.983333333336
+	},
+	{
+		"cat": "color",
+		"msg": "Rook-0: faction 97→87 d90010→d90010",
+		"t": 358.983333333336
+	},
+	{
+		"cat": "social",
+		"msg": "Veda-0 ↔ Aro-0 socialize",
+		"t": 359.583333333335
+	},
+	{
+		"cat": "social",
+		"msg": "Aro-1 ↔ Mira-0 socialize",
+		"t": 359.600000000002
+	},
+	{
+		"cat": "color",
+		"msg": "Aro-0: faction -1→87 d1d1db→d90010",
+		"t": 361.999999999999
+	},
+	{
+		"cat": "gather",
+		"msg": "Toma-0 gathered food",
+		"t": 362.149999999999
+	},
+	{
+		"cat": "eat",
+		"msg": "Toma-0 ate food",
+		"t": 362.599999999999
+	},
+	{
+		"cat": "gather",
+		"msg": "Rook-0 gathered food",
+		"t": 363.149999999998
+	},
+	{
+		"cat": "eat",
+		"msg": "Rook-0 ate food",
+		"t": 363.583333333331
+	},
+	{
+		"cat": "gather",
+		"msg": "Aro-0 gathered food",
+		"t": 368.049999999994
+	},
+	{
+		"cat": "eat",
+		"msg": "Aro-0 ate food",
+		"t": 368.51666666666
+	},
+	{
+		"cat": "social",
+		"msg": "Rook-0 ↔ Aro-1 socialize",
+		"t": 369.21666666666
+	},
+	{
+		"cat": "social",
+		"msg": "Toma-0 ↔ Dex-2 socialize",
+		"t": 369.733333333326
+	},
+	{
+		"cat": "social",
+		"msg": "Bram-1 ↔ Nim-0 socialize",
+		"t": 371.049999999991
+	},
+	{
+		"cat": "social",
+		"msg": "Aro-0 ↔ Bram-1 socialize",
+		"t": 372.64999999999
+	},
+	{
+		"cat": "social",
+		"msg": "Rook-0 ↔ Aro-1 socialize",
+		"t": 372.833333333323
+	},
+	{
+		"cat": "social",
+		"msg": "Toma-0 ↔ Dex-2 socialize",
+		"t": 372.833333333323
+	},
+	{
+		"cat": "gather",
+		"msg": "Nim-0 gathered food",
+		"t": 375.63333333332
+	},
+	{
+		"cat": "eat",
+		"msg": "Nim-0 ate food",
+		"t": 375.799999999987
+	},
+	{
+		"cat": "social",
+		"msg": "Rook-0 ↔ Joren-0 socialize",
+		"t": 375.949999999987
+	},
+	{
+		"cat": "death",
+		"msg": "Joren-0 died (starvation)",
+		"t": 375.98333333332
+	},
+	{
+		"cat": "social",
+		"msg": "Toma-0 ↔ Dex-2 socialize",
+		"t": 376.38333333332
+	},
+	{
+		"cat": "faction",
+		"msg": "clique fid=97 members=[97, 106, 107, 109, 119, 130] color=d90010 inherit=87",
+		"t": 377.083333333319
+	},
+	{
+		"cat": "color",
+		"msg": "Aro-1: faction 87→97 d90010→d90010",
+		"t": 377.083333333319
+	},
+	{
+		"cat": "color",
+		"msg": "Dex-2: faction 87→97 d90010→d90010",
+		"t": 377.083333333319
+	},
+	{
+		"cat": "color",
+		"msg": "Mira-0: faction 87→97 d90010→d90010",
+		"t": 377.083333333319
+	},
+	{
+		"cat": "color",
+		"msg": "Veda-0: faction 87→97 d90010→d90010",
+		"t": 377.083333333319
+	},
+	{
+		"cat": "color",
+		"msg": "Rook-0: faction 87→97 d90010→d90010",
+		"t": 377.083333333319
+	},
+	{
+		"cat": "color",
+		"msg": "Aro-0: faction 87→97 d90010→d90010",
+		"t": 377.083333333319
+	},
+	{
+		"cat": "social",
+		"msg": "Nim-0 ↔ Veda-0 socialize",
+		"t": 377.133333333319
+	},
+	{
+		"cat": "social",
+		"msg": "Aro-1 ↔ Rook-0 socialize",
+		"t": 377.766666666652
+	},
+	{
+		"cat": "social",
+		"msg": "Nim-0 ↔ Aro-0 socialize",
+		"t": 379.199999999984
+	},
+	{
+		"cat": "social",
+		"msg": "Toma-0 ↔ Dex-2 socialize",
+		"t": 379.633333333317
+	},
+	{
+		"cat": "faction",
+		"msg": "clique fid=118 members=[118, 129] color=00d902 inherit=new",
+		"t": 380.099999999983
+	},
+	{
+		"cat": "color",
+		"msg": "Bram-1: faction -1→118 d1d1db→00d902",
+		"t": 380.099999999983
+	},
+	{
+		"cat": "color",
+		"msg": "Nim-0: faction -1→118 d1d1db→00d902",
+		"t": 380.099999999983
+	},
+	{
+		"cat": "gather",
+		"msg": "Bram-1 gathered food",
+		"t": 380.983333333315
+	},
+	{
+		"cat": "eat",
+		"msg": "Bram-1 ate food",
+		"t": 381.199999999982
+	},
+	{
+		"cat": "social",
+		"msg": "Nim-0 ↔ Mira-0 socialize",
+		"t": 381.383333333315
+	},
+	{
+		"cat": "social",
+		"msg": "Bram-1 ↔ Veda-0 socialize",
+		"t": 381.849999999981
+	},
+	{
+		"cat": "social",
+		"msg": "Toma-0 ↔ Dex-2 socialize",
+		"t": 383.183333333313
+	},
+	{
+		"cat": "social",
+		"msg": "Nim-0 ↔ Bram-1 socialize",
+		"t": 383.39999999998
+	},
+	{
+		"cat": "gather",
+		"msg": "Rook-0 gathered food",
+		"t": 384.449999999979
+	},
+	{
+		"cat": "gather",
+		"msg": "Dex-2 gathered food",
+		"t": 384.766666666645
+	},
+	{
+		"cat": "eat",
+		"msg": "Rook-0 ate food",
+		"t": 384.766666666645
+	},
+	{
+		"cat": "eat",
+		"msg": "Dex-2 ate food",
+		"t": 385.116666666645
+	},
+	{
+		"cat": "color",
+		"msg": "Toma-0: faction -1→97 d1d1db→d90010",
+		"t": 386.133333333311
+	},
+	{
+		"cat": "social",
+		"msg": "Bram-1 ↔ Nim-0 socialize",
+		"t": 386.449999999977
+	},
+	{
+		"cat": "social",
+		"msg": "Aro-1 ↔ Rook-0 socialize",
+		"t": 386.549999999977
+	},
+	{
+		"cat": "social",
+		"msg": "Rook-0 ↔ Aro-1 socialize",
+		"t": 387.349999999976
+	},
+	{
+		"cat": "social",
+		"msg": "Toma-0 ↔ Dex-2 socialize",
+		"t": 388.299999999976
+	},
+	{
+		"cat": "birth",
+		"msg": "Child Cael-2 (parents Aro-1 + Rook-0) faction_id=97",
+		"t": 391.233333333306
+	},
+	{
+		"cat": "social",
+		"msg": "Dex-2 ↔ Toma-0 socialize",
+		"t": 391.833333333306
+	},
+	{
+		"cat": "social",
+		"msg": "Rook-0 ↔ Cael-2 socialize",
+		"t": 391.949999999972
+	},
+	{
+		"cat": "color",
+		"msg": "Cael-2: faction 97→-1 d1d1db→d1d1db",
+		"t": 392.166666666639
+	},
+	{
+		"cat": "social",
+		"msg": "Toma-0 ↔ Dex-2 socialize",
+		"t": 392.383333333305
+	},
+	{
+		"cat": "social",
+		"msg": "Veda-0 ↔ Mira-0 socialize",
+		"t": 393.633333333304
+	},
+	{
+		"cat": "gather",
+		"msg": "Toma-0 gathered food",
+		"t": 393.666666666637
+	},
+	{
+		"cat": "eat",
+		"msg": "Toma-0 ate food",
+		"t": 394.116666666637
+	},
+	{
+		"cat": "social",
+		"msg": "Aro-1 ↔ Rook-0 socialize",
+		"t": 394.24999999997
+	},
+	{
+		"cat": "gather",
+		"msg": "Cael-2 gathered wood",
+		"t": 394.84999999997
+	},
+	{
+		"cat": "gather",
+		"msg": "Bram-1 gathered food",
+		"t": 395.999999999969
+	},
+	{
+		"cat": "eat",
+		"msg": "Bram-1 ate food",
+		"t": 396.183333333302
+	},
+	{
+		"cat": "social",
+		"msg": "Toma-0 ↔ Dex-2 socialize",
+		"t": 397.6333333333
+	},
+	{
+		"cat": "death",
+		"msg": "Mira-0 died (old_age)",
+		"t": 399.016666666632
+	},
+	{
+		"cat": "social",
+		"msg": "Bram-1 ↔ Veda-0 socialize",
+		"t": 399.699999999965
+	},
+	{
+		"cat": "gather",
+		"msg": "Dex-2 gathered food",
+		"t": 400.733333333298
+	},
+	{
+		"cat": "social",
+		"msg": "Toma-0 ↔ Dex-2 socialize",
+		"t": 400.733333333298
+	},
+	{
+		"cat": "death",
+		"msg": "Aro-1 died (starvation)",
+		"t": 400.949999999964
+	},
+	{
+		"cat": "eat",
+		"msg": "Dex-2 ate food",
+		"t": 401.133333333297
+	},
+	{
+		"cat": "faction",
+		"msg": "clique fid=106 members=[106, 109, 119, 130, 147] color=d90010 inherit=97",
+		"t": 401.21666666663
+	},
+	{
+		"cat": "color",
+		"msg": "Dex-2: faction 97→106 d90010→d90010",
+		"t": 401.21666666663
+	},
+	{
+		"cat": "color",
+		"msg": "Veda-0: faction 97→106 d90010→d90010",
+		"t": 401.21666666663
+	},
+	{
+		"cat": "color",
+		"msg": "Rook-0: faction 97→106 d90010→d90010",
+		"t": 401.21666666663
+	},
+	{
+		"cat": "color",
+		"msg": "Aro-0: faction 97→106 d90010→d90010",
+		"t": 401.21666666663
+	},
+	{
+		"cat": "color",
+		"msg": "Toma-0: faction 97→106 d90010→d90010",
+		"t": 401.21666666663
+	},
+	{
+		"cat": "gather",
+		"msg": "Aro-0 gathered food",
+		"t": 403.699999999962
+	},
+	{
+		"cat": "eat",
+		"msg": "Aro-0 ate food",
+		"t": 404.166666666628
+	},
+	{
+		"cat": "social",
+		"msg": "Cael-2 ↔ Bram-1 socialize",
+		"t": 405.033333333294
+	},
+	{
+		"cat": "social",
+		"msg": "Aro-0 ↔ Veda-0 socialize",
+		"t": 406.183333333293
+	},
+	{
+		"cat": "gather",
+		"msg": "Veda-0 gathered food",
+		"t": 406.216666666626
+	},
+	{
+		"cat": "eat",
+		"msg": "Veda-0 ate food",
+		"t": 406.233333333293
+	},
+	{
+		"cat": "gather",
+		"msg": "Nim-0 gathered food",
+		"t": 406.849999999959
+	},
+	{
+		"cat": "social",
+		"msg": "Bram-1 ↔ Cael-2 socialize",
+		"t": 406.883333333292
+	},
+	{
+		"cat": "build",
+		"msg": "Cael-2 contributed wood (1/8) site=189",
+		"t": 407.099999999958
+	},
+	{
+		"cat": "eat",
+		"msg": "Nim-0 ate food",
+		"t": 407.316666666625
+	},
+	{
+		"cat": "gather",
+		"msg": "Cael-2 gathered wood",
+		"t": 407.349999999958
+	},
+	{
+		"cat": "build",
+		"msg": "Cael-2 contributed wood (2/8) site=189",
+		"t": 407.749999999958
+	},
+	{
+		"cat": "social",
+		"msg": "Toma-0 ↔ Nim-0 socialize",
+		"t": 408.949999999957
+	},
+	{
+		"cat": "social",
+		"msg": "Dex-2 ↔ Toma-0 socialize",
+		"t": 409.783333333289
+	},
+	{
+		"cat": "color",
+		"msg": "Cael-2: faction -1→118 d1d1db→00d902",
+		"t": 410.266666666622
+	},
+	{
+		"cat": "birth",
+		"msg": "Child Nim-1 (parents Dex-2 + Toma-0) faction_id=106",
+		"t": 411.399999999955
+	},
+	{
+		"cat": "social",
+		"msg": "Veda-0 ↔ Aro-0 socialize",
+		"t": 412.183333333287
+	},
+	{
+		"cat": "social",
+		"msg": "Aro-0 ↔ Veda-0 socialize",
+		"t": 412.333333333287
+	},
+	{
+		"cat": "social",
+		"msg": "Nim-1 ↔ Dex-2 socialize",
+		"t": 412.41666666662
+	},
+	{
+		"cat": "color",
+		"msg": "Bram-1: faction 118→106 00d902→d90010",
+		"t": 413.283333333286
+	},
+	{
+		"cat": "color",
+		"msg": "Nim-0: faction 118→106 00d902→d90010",
+		"t": 413.283333333286
+	},
+	{
+		"cat": "color",
+		"msg": "Cael-2: faction 118→106 00d902→d90010",
+		"t": 413.283333333286
+	},
+	{
+		"cat": "color",
+		"msg": "Nim-1: faction 106→-1 d1d1db→d1d1db",
+		"t": 413.283333333286
+	},
+	{
+		"cat": "birth",
+		"msg": "Child Lyse-1 (parents Veda-0 + Aro-0) faction_id=106",
+		"t": 413.416666666619
+	},
+	{
+		"cat": "social",
+		"msg": "Dex-2 ↔ Nim-1 socialize",
+		"t": 414.383333333285
+	},
+	{
+		"cat": "gather",
+		"msg": "Cael-2 gathered wood",
+		"t": 414.433333333285
+	},
+	{
+		"cat": "social",
+		"msg": "Lyse-1 ↔ Veda-0 socialize",
+		"t": 414.433333333285
+	},
+	{
+		"cat": "gather",
+		"msg": "Rook-0 gathered food",
+		"t": 414.833333333285
+	},
+	{
+		"cat": "eat",
+		"msg": "Rook-0 ate food",
+		"t": 415.249999999951
+	},
+	{
+		"cat": "color",
+		"msg": "Lyse-1: faction 106→-1 d1d1db→d1d1db",
+		"t": 416.29999999995
+	},
+	{
+		"cat": "social",
+		"msg": "Rook-0 ↔ Bram-1 socialize",
+		"t": 417.316666666616
+	},
+	{
+		"cat": "gather",
+		"msg": "Nim-0 gathered food",
+		"t": 418.916666666614
+	},
+	{
+		"cat": "eat",
+		"msg": "Nim-0 ate food",
+		"t": 419.199999999947
+	},
+	{
+		"cat": "social",
+		"msg": "Nim-0 ↔ Toma-0 socialize",
+		"t": 419.849999999947
+	},
+	{
+		"cat": "build",
+		"msg": "Cael-2 contributed wood (3/8) site=189",
+		"t": 420.549999999946
+	},
+	{
+		"cat": "social",
+		"msg": "Nim-0 ↔ Dex-2 socialize",
+		"t": 422.166666666611
+	},
+	{
+		"cat": "social",
+		"msg": "Nim-0 ↔ Dex-2 socialize",
+		"t": 424.266666666609
+	},
+	{
+		"cat": "death",
+		"msg": "Veda-0 died (old_age)",
+		"t": 427.24999999994
+	},
+	{
+		"cat": "social",
+		"msg": "Rook-0 ↔ Dex-2 socialize",
+		"t": 428.116666666606
+	},
+	{
+		"cat": "faction",
+		"msg": "clique fid=119 members=[119, 130] color=d90010 inherit=106",
+		"t": 428.366666666606
+	},
+	{
+		"cat": "color",
+		"msg": "Rook-0: faction 106→119 d90010→d90010",
+		"t": 428.366666666606
+	},
+	{
+		"cat": "color",
+		"msg": "Aro-0: faction 106→119 d90010→d90010",
+		"t": 428.366666666606
+	},
+	{
+		"cat": "gather",
+		"msg": "Cael-2 gathered wood",
+		"t": 429.299999999938
+	},
+	{
+		"cat": "social",
+		"msg": "Lyse-1 ↔ Nim-1 socialize",
+		"t": 429.883333333271
+	},
+	{
+		"cat": "gather",
+		"msg": "Rook-0 gathered food",
+		"t": 431.733333333269
+	},
+	{
+		"cat": "eat",
+		"msg": "Rook-0 ate food",
+		"t": 431.783333333269
+	},
+	{
+		"cat": "gather",
+		"msg": "Lyse-1 gathered food",
+		"t": 432.733333333268
+	},
+	{
+		"cat": "death",
+		"msg": "Dex-2 died (old_age)",
+		"t": 432.833333333268
+	},
+	{
+		"cat": "eat",
+		"msg": "Lyse-1 ate food",
+		"t": 433.033333333268
+	},
+	{
+		"cat": "faction",
+		"msg": "clique fid=118 members=[118, 129, 147, 180] color=d90010 inherit=106",
+		"t": 434.399999999934
+	},
+	{
+		"cat": "color",
+		"msg": "Bram-1: faction 106→118 d90010→d90010",
+		"t": 434.399999999934
+	},
+	{
+		"cat": "color",
+		"msg": "Nim-0: faction 106→118 d90010→d90010",
+		"t": 434.399999999934
+	},
+	{
+		"cat": "color",
+		"msg": "Toma-0: faction 106→118 d90010→d90010",
+		"t": 434.399999999934
+	},
+	{
+		"cat": "color",
+		"msg": "Cael-2: faction 106→118 d90010→d90010",
+		"t": 434.399999999934
+	},
+	{
+		"cat": "social",
+		"msg": "Nim-0 ↔ Cael-2 socialize",
+		"t": 434.399999999934
+	},
+	{
+		"cat": "gather",
+		"msg": "Bram-1 gathered food",
+		"t": 435.533333333266
+	},
+	{
+		"cat": "eat",
+		"msg": "Bram-1 ate food",
+		"t": 435.966666666599
+	},
+	{
+		"cat": "social",
+		"msg": "Lyse-1 ↔ Nim-1 socialize",
+		"t": 436.183333333265
+	},
+	{
+		"cat": "social",
+		"msg": "Bram-1 ↔ Lyse-1 socialize",
+		"t": 436.799999999931
+	},
+	{
+		"cat": "gather",
+		"msg": "Toma-0 gathered food",
+		"t": 438.383333333263
+	},
+	{
+		"cat": "eat",
+		"msg": "Toma-0 ate food",
+		"t": 438.54999999993
+	},
+	{
+		"cat": "social",
+		"msg": "Bram-1 ↔ Lyse-1 socialize",
+		"t": 438.816666666596
+	},
+	{
+		"cat": "build",
+		"msg": "Cael-2 contributed wood (4/8) site=189",
+		"t": 439.466666666596
+	},
+	{
+		"cat": "gather",
+		"msg": "Cael-2 gathered wood",
+		"t": 439.916666666595
+	},
+	{
+		"cat": "social",
+		"msg": "Nim-0 ↔ Cael-2 socialize",
+		"t": 440.033333333262
+	},
+	{
+		"cat": "build",
+		"msg": "Cael-2 contributed wood (5/8) site=189",
+		"t": 440.299999999928
+	},
+	{
+		"cat": "color",
+		"msg": "Lyse-1: faction -1→118 d1d1db→d90010",
+		"t": 440.433333333261
+	},
+	{
+		"cat": "social",
+		"msg": "Rook-0 ↔ Toma-0 socialize",
+		"t": 441.199999999927
+	},
+	{
+		"cat": "social",
+		"msg": "Toma-0 ↔ Rook-0 socialize",
+		"t": 441.966666666593
+	},
+	{
+		"cat": "social",
+		"msg": "Nim-0 ↔ Cael-2 socialize",
+		"t": 442.399999999926
+	},
+	{
+		"cat": "gather",
+		"msg": "Nim-1 gathered food",
+		"t": 444.516666666591
+	},
+	{
+		"cat": "eat",
+		"msg": "Nim-1 ate food",
+		"t": 444.966666666591
+	},
+	{
+		"cat": "gather",
+		"msg": "Cael-2 gathered wood",
+		"t": 447.549999999922
+	},
+	{
+		"cat": "gather",
+		"msg": "Aro-0 gathered food",
+		"t": 448.616666666587
+	},
+	{
+		"cat": "eat",
+		"msg": "Aro-0 ate food",
+		"t": 449.116666666587
+	},
+	{
+		"cat": "social",
+		"msg": "Nim-1 ↔ Rook-0 socialize",
+		"t": 450.083333333253
+	},
+	{
+		"cat": "social",
+		"msg": "Nim-1 ↔ Rook-0 socialize",
+		"t": 454.766666666582
+	},
+	{
+		"cat": "social",
+		"msg": "Nim-0 ↔ Toma-0 socialize",
+		"t": 457.16666666658
+	},
+	{
+		"cat": "social",
+		"msg": "Aro-0 ↔ Lyse-1 socialize",
+		"t": 457.949999999912
+	},
+	{
+		"cat": "gather",
+		"msg": "Nim-0 gathered food",
+		"t": 458.433333333245
+	},
+	{
+		"cat": "eat",
+		"msg": "Nim-0 ate food",
+		"t": 458.466666666578
+	},
+	{
+		"cat": "social",
+		"msg": "Nim-1 ↔ Rook-0 socialize",
+		"t": 459.316666666578
+	},
+	{
+		"cat": "build",
+		"msg": "Cael-2 contributed wood (6/8) site=189",
+		"t": 459.649999999911
+	},
+	{
+		"cat": "social",
+		"msg": "Aro-0 ↔ Rook-0 socialize",
+		"t": 460.999999999909
+	},
+	{
+		"cat": "color",
+		"msg": "Nim-1: faction -1→119 d1d1db→d90010",
+		"t": 461.549999999909
+	},
+	{
+		"cat": "death",
+		"msg": "Rook-0 died (old_age)",
+		"t": 462.033333333242
+	},
+	{
+		"cat": "social",
+		"msg": "Nim-0 ↔ Nim-1 socialize",
+		"t": 464.416666666573
+	},
+	{
+		"cat": "gather",
+		"msg": "Bram-1 gathered food",
+		"t": 464.516666666573
+	},
+	{
+		"cat": "color",
+		"msg": "Aro-0: faction 119→-1 d90010→d1d1db",
+		"t": 464.566666666573
+	},
+	{
+		"cat": "color",
+		"msg": "Nim-1: faction 119→-1 d90010→d1d1db",
+		"t": 464.566666666573
+	},
+	{
+		"cat": "eat",
+		"msg": "Bram-1 ate food",
+		"t": 464.899999999906
+	},
+	{
+		"cat": "social",
+		"msg": "Aro-0 ↔ Nim-0 socialize",
+		"t": 465.516666666572
+	},
+	{
+		"cat": "gather",
+		"msg": "Toma-0 gathered food",
+		"t": 465.516666666572
+	},
+	{
+		"cat": "eat",
+		"msg": "Toma-0 ate food",
+		"t": 465.933333333238
+	},
+	{
+		"cat": "gather",
+		"msg": "Lyse-1 gathered food",
+		"t": 466.333333333238
+	},
+	{
+		"cat": "gather",
+		"msg": "Cael-2 gathered wood",
+		"t": 466.416666666571
+	},
+	{
+		"cat": "eat",
+		"msg": "Lyse-1 ate food",
+		"t": 466.616666666571
+	},
+	{
+		"cat": "social",
+		"msg": "Lyse-1 ↔ Toma-0 socialize",
+		"t": 468.966666666569
+	},
+	{
+		"cat": "social",
+		"msg": "Toma-0 ↔ Lyse-1 socialize",
+		"t": 469.816666666568
+	},
+	{
+		"cat": "social",
+		"msg": "Cael-2 ↔ Aro-0 socialize",
+		"t": 471.216666666567
+	},
+	{
+		"cat": "gather",
+		"msg": "Nim-1 gathered food",
+		"t": 471.333333333233
+	},
+	{
+		"cat": "eat",
+		"msg": "Nim-1 ate food",
+		"t": 471.833333333233
+	},
+	{
+		"cat": "social",
+		"msg": "Nim-0 ↔ Cael-2 socialize",
+		"t": 472.416666666566
+	},
+	{
+		"cat": "social",
+		"msg": "Lyse-1 ↔ Toma-0 socialize",
+		"t": 473.216666666565
+	},
+	{
+		"cat": "social",
+		"msg": "Cael-2 ↔ Nim-0 socialize",
+		"t": 473.233333333232
+	},
+	{
+		"cat": "social",
+		"msg": "Bram-1 ↔ Nim-1 socialize",
+		"t": 475.23333333323
+	},
+	{
+		"cat": "death",
+		"msg": "Cael-2 died (starvation)",
+		"t": 475.733333333229
+	},
+	{
+		"cat": "social",
+		"msg": "Nim-1 ↔ Bram-1 socialize",
+		"t": 477.349999999895
+	},
+	{
+		"cat": "gather",
+		"msg": "Bram-1 gathered food",
+		"t": 479.366666666559
+	},
+	{
+		"cat": "color",
+		"msg": "Nim-1: faction -1→118 d1d1db→d90010",
+		"t": 479.649999999892
+	},
+	{
+		"cat": "gather",
+		"msg": "Aro-0 gathered food",
+		"t": 479.749999999892
+	},
+	{
+		"cat": "eat",
+		"msg": "Bram-1 ate food",
+		"t": 479.883333333226
+	},
+	{
+		"cat": "eat",
+		"msg": "Aro-0 ate food",
+		"t": 480.116666666559
+	},
+	{
+		"cat": "social",
+		"msg": "Bram-1 ↔ Nim-1 socialize",
+		"t": 481.383333333224
+	},
+	{
+		"cat": "death",
+		"msg": "Aro-0 died (old_age)",
+		"t": 487.083333333219
+	},
+	{
+		"cat": "social",
+		"msg": "Bram-1 ↔ Nim-0 socialize",
+		"t": 493.316666666547
+	},
+	{
+		"cat": "gather",
+		"msg": "Nim-1 gathered food",
+		"t": 493.716666666546
+	},
+	{
+		"cat": "eat",
+		"msg": "Nim-1 ate food",
+		"t": 494.049999999879
+	},
+	{
+		"cat": "gather",
+		"msg": "Nim-0 gathered food",
+		"t": 495.533333333211
+	},
+	{
+		"cat": "eat",
+		"msg": "Nim-0 ate food",
+		"t": 495.666666666545
+	},
+	{
+		"cat": "birth",
+		"msg": "Child Lyse-0 (parents Bram-1 + Nim-0) faction_id=118",
+		"t": 496.099999999877
+	},
+	{
+		"cat": "social",
+		"msg": "Lyse-0 ↔ Toma-0 socialize",
+		"t": 496.599999999877
+	},
+	{
+		"cat": "social",
+		"msg": "Bram-1 ↔ Lyse-0 socialize",
+		"t": 496.88333333321
+	},
+	{
+		"cat": "color",
+		"msg": "Lyse-0: faction 118→-1 d1d1db→d1d1db",
+		"t": 497.749999999876
+	},
+	{
+		"cat": "gather",
+		"msg": "Lyse-0 gathered wood",
+		"t": 498.166666666542
+	},
+	{
+		"cat": "social",
+		"msg": "Nim-0 ↔ Lyse-0 socialize",
+		"t": 498.199999999876
+	},
+	{
+		"cat": "gather",
+		"msg": "Lyse-1 gathered food",
+		"t": 500.399999999874
+	},
+	{
+		"cat": "eat",
+		"msg": "Lyse-1 ate food",
+		"t": 500.71666666654
+	},
+	{
+		"cat": "social",
+		"msg": "Lyse-1 ↔ Toma-0 socialize",
+		"t": 503.299999999871
+	},
+	{
+		"cat": "gather",
+		"msg": "Toma-0 gathered food",
+		"t": 504.233333333203
+	},
+	{
+		"cat": "eat",
+		"msg": "Toma-0 ate food",
+		"t": 504.683333333203
+	},
+	{
+		"cat": "death",
+		"msg": "Bram-1 died (old_age)",
+		"t": 506.783333333201
+	},
+	{
+		"cat": "faction",
+		"msg": "clique fid=129 members=[129, 147, 199] color=d90010 inherit=118",
+		"t": 506.799999999868
+	},
+	{
+		"cat": "color",
+		"msg": "Nim-0: faction 118→129 d90010→d90010",
+		"t": 506.799999999868
+	},
+	{
+		"cat": "color",
+		"msg": "Toma-0: faction 118→129 d90010→d90010",
+		"t": 506.799999999868
+	},
+	{
+		"cat": "color",
+		"msg": "Nim-1: faction 118→-1 d90010→d1d1db",
+		"t": 506.799999999868
+	},
+	{
+		"cat": "color",
+		"msg": "Lyse-1: faction 118→129 d90010→d90010",
+		"t": 506.799999999868
+	},
+	{
+		"cat": "build",
+		"msg": "Lyse-0 contributed wood (7/8) site=189",
+		"t": 507.599999999867
+	},
+	{
+		"cat": "gather",
+		"msg": "Lyse-0 gathered wood",
+		"t": 508.116666666533
+	},
+	{
+		"cat": "build",
+		"msg": "Lyse-0 contributed wood (8/8) site=189",
+		"t": 508.4833333332
+	},
+	{
+		"cat": "build",
+		"msg": "Shelter complete site=189: Lyse-0",
+		"t": 508.4833333332
+	},
+	{
+		"cat": "gather",
+		"msg": "Nim-0 gathered food",
+		"t": 509.549999999865
+	},
+	{
+		"cat": "eat",
+		"msg": "Nim-0 ate food",
+		"t": 509.616666666532
+	},
+	{
+		"cat": "gather",
+		"msg": "Lyse-0 gathered food",
+		"t": 510.649999999864
+	},
+	{
+		"cat": "eat",
+		"msg": "Lyse-0 ate food",
+		"t": 511.066666666531
+	},
+	{
+		"cat": "gather",
+		"msg": "Lyse-1 gathered food",
+		"t": 511.549999999863
+	},
+	{
+		"cat": "eat",
+		"msg": "Lyse-1 ate food",
+		"t": 511.56666666653
+	},
+	{
+		"cat": "social",
+		"msg": "Nim-0 ↔ Toma-0 socialize",
+		"t": 512.033333333196
+	},
+	{
+		"cat": "social",
+		"msg": "Lyse-1 ↔ Toma-0 socialize",
+		"t": 512.549999999863
+	},
+	{
+		"cat": "birth",
+		"msg": "Child Dex-1 (parents Toma-0 + Lyse-1) faction_id=129",
+		"t": 514.249999999861
+	},
+	{
+		"cat": "social",
+		"msg": "Nim-1 ↔ Lyse-1 socialize",
+		"t": 514.733333333194
+	},
+	{
+		"cat": "social",
+		"msg": "Nim-0 ↔ Lyse-1 socialize",
+		"t": 515.59999999986
+	},
+	{
+		"cat": "color",
+		"msg": "Dex-1: faction 129→-1 d1d1db→d1d1db",
+		"t": 515.84999999986
+	},
+	{
+		"cat": "gather",
+		"msg": "Toma-0 gathered food",
+		"t": 517.949999999858
+	},
+	{
+		"cat": "eat",
+		"msg": "Toma-0 ate food",
+		"t": 518.116666666524
+	},
+	{
+		"cat": "social",
+		"msg": "Dex-1 ↔ Nim-1 socialize",
+		"t": 519.066666666523
+	},
+	{
+		"cat": "social",
+		"msg": "Lyse-0 ↔ Dex-1 socialize",
+		"t": 521.333333333188
+	},
+	{
+		"cat": "social",
+		"msg": "Nim-0 ↔ Lyse-0 socialize",
+		"t": 521.899999999854
+	},
+	{
+		"cat": "color",
+		"msg": "Lyse-0: faction -1→129 d1d1db→d90010",
+		"t": 524.899999999851
+	},
+	{
+		"cat": "social",
+		"msg": "Lyse-0 ↔ Nim-0 socialize",
+		"t": 525.533333333184
+	},
+	{
+		"cat": "gather",
+		"msg": "Dex-1 gathered food",
+		"t": 526.966666666516
+	},
+	{
+		"cat": "eat",
+		"msg": "Dex-1 ate food",
+		"t": 527.149999999849
+	},
+	{
+		"cat": "death",
+		"msg": "Nim-0 died (old_age)",
+		"t": 529.48333333318
+	},
+	{
+		"cat": "death",
+		"msg": "Toma-0 died (old_age)",
+		"t": 530.08333333318
+	},
+	{
+		"cat": "social",
+		"msg": "Lyse-1 ↔ Dex-1 socialize",
+		"t": 530.13333333318
+	},
+	{
+		"cat": "social",
+		"msg": "Dex-1 ↔ Lyse-1 socialize",
+		"t": 530.899999999846
+	},
+	{
+		"cat": "color",
+		"msg": "Lyse-1: faction 129→-1 d90010→d1d1db",
+		"t": 530.933333333179
+	},
+	{
+		"cat": "color",
+		"msg": "Lyse-0: faction 129→-1 d90010→d1d1db",
+		"t": 530.933333333179
+	},
+	{
+		"cat": "gather",
+		"msg": "Nim-1 gathered food",
+		"t": 532.849999999844
+	},
+	{
+		"cat": "eat",
+		"msg": "Nim-1 ate food",
+		"t": 533.31666666651
+	},
+	{
+		"cat": "social",
+		"msg": "Dex-1 ↔ Lyse-1 socialize",
+		"t": 533.849999999843
+	},
+	{
+		"cat": "gather",
+		"msg": "Lyse-0 gathered food",
+		"t": 537.04999999984
+	},
+	{
+		"cat": "eat",
+		"msg": "Lyse-0 ate food",
+		"t": 537.416666666507
+	},
+	{
+		"cat": "social",
+		"msg": "Dex-1 ↔ Lyse-0 socialize",
+		"t": 539.049999999838
+	},
+	{
+		"cat": "social",
+		"msg": "Nim-1 ↔ Lyse-0 socialize",
+		"t": 540.616666666504
+	},
+	{
+		"cat": "gather",
+		"msg": "Lyse-1 gathered food",
+		"t": 541.466666666503
+	},
+	{
+		"cat": "eat",
+		"msg": "Lyse-1 ate food",
+		"t": 541.533333333169
+	},
+	{
+		"cat": "gather",
+		"msg": "Dex-1 gathered food",
+		"t": 545.683333333166
+	},
+	{
+		"cat": "eat",
+		"msg": "Dex-1 ate food",
+		"t": 545.749999999832
+	},
+	{
+		"cat": "social",
+		"msg": "Lyse-1 ↔ Dex-1 socialize",
+		"t": 546.649999999831
+	},
+	{
+		"cat": "gather",
+		"msg": "Lyse-0 gathered food",
+		"t": 548.833333333163
+	},
+	{
+		"cat": "eat",
+		"msg": "Lyse-0 ate food",
+		"t": 549.299999999829
+	},
+	{
+		"cat": "social",
+		"msg": "Nim-1 ↔ Lyse-0 socialize",
+		"t": 550.016666666495
+	},
+	{
+		"cat": "faction",
+		"msg": "clique fid=198 members=[198, 224] color=d90052 inherit=new",
+		"t": 552.049999999827
+	},
+	{
+		"cat": "faction",
+		"msg": "clique fid=199 members=[199, 241] color=d97300 inherit=new",
+		"t": 552.049999999827
+	},
+	{
+		"cat": "color",
+		"msg": "Nim-1: faction -1→198 d1d1db→d90052",
+		"t": 552.049999999827
+	},
+	{
+		"cat": "color",
+		"msg": "Lyse-1: faction -1→199 d1d1db→d97300",
+		"t": 552.049999999827
+	},
+	{
+		"cat": "color",
+		"msg": "Lyse-0: faction -1→198 d1d1db→d90052",
+		"t": 552.049999999827
+	},
+	{
+		"cat": "color",
+		"msg": "Dex-1: faction -1→199 d1d1db→d97300",
+		"t": 552.049999999827
+	},
+	{
+		"cat": "gather",
+		"msg": "Lyse-0 gathered wood",
+		"t": 552.166666666493
+	},
+	{
+		"cat": "build",
+		"msg": "Lyse-0 contributed wood (1/8) site=242",
+		"t": 552.583333333159
+	},
+	{
+		"cat": "gather",
+		"msg": "Dex-1 gathered food",
+		"t": 557.416666666488
+	},
+	{
+		"cat": "eat",
+		"msg": "Dex-1 ate food",
+		"t": 557.633333333155
+	},
+	{
+		"cat": "gather",
+		"msg": "Dex-1 gathered wood",
+		"t": 559.04999999982
+	},
+	{
+		"cat": "gather",
+		"msg": "Nim-1 gathered food",
+		"t": 559.416666666487
+	},
+	{
+		"cat": "eat",
+		"msg": "Nim-1 ate food",
+		"t": 559.666666666486
+	},
+	{
+		"cat": "gather",
+		"msg": "Lyse-0 gathered wood",
+		"t": 560.366666666486
+	},
+	{
+		"cat": "gather",
+		"msg": "Lyse-1 gathered food",
+		"t": 567.349999999813
+	},
+	{
+		"cat": "eat",
+		"msg": "Lyse-1 ate food",
+		"t": 567.366666666479
+	},
+	{
+		"cat": "build",
+		"msg": "Lyse-0 contributed wood (2/8) site=242",
+		"t": 567.933333333145
+	},
+	{
+		"cat": "social",
+		"msg": "Nim-1 ↔ Lyse-0 socialize",
+		"t": 569.016666666478
+	},
+	{
+		"cat": "social",
+		"msg": "Nim-1 ↔ Dex-1 socialize",
+		"t": 572.066666666475
+	},
+	{
+		"cat": "build",
+		"msg": "Dex-1 contributed wood (3/8) site=242",
+		"t": 573.866666666473
+	},
+	{
+		"cat": "social",
+		"msg": "Nim-1 ↔ Dex-1 socialize",
+		"t": 574.649999999806
+	},
+	{
+		"cat": "gather",
+		"msg": "Lyse-0 gathered wood",
+		"t": 576.049999999805
+	},
+	{
+		"cat": "build",
+		"msg": "Lyse-0 contributed wood (4/8) site=242",
+		"t": 583.766666666464
+	},
+	{
+		"cat": "gather",
+		"msg": "Lyse-0 gathered wood",
+		"t": 584.166666666464
+	},
+	{
+		"cat": "build",
+		"msg": "Lyse-0 contributed wood (5/8) site=242",
+		"t": 584.63333333313
+	},
+	{
+		"cat": "social",
+		"msg": "Nim-1 ↔ Dex-1 socialize",
+		"t": 587.049999999795
+	},
+	{
+		"cat": "social",
+		"msg": "Dex-1 ↔ Nim-1 socialize",
+		"t": 588.66666666646
+	},
+	{
+		"cat": "social",
+		"msg": "Nim-1 ↔ Dex-1 socialize",
+		"t": 591.133333333124
+	},
+	{
+		"cat": "color",
+		"msg": "Lyse-1: faction 199→198 d97300→d90052",
+		"t": 591.266666666458
+	},
+	{
+		"cat": "color",
+		"msg": "Dex-1: faction 199→198 d97300→d90052",
+		"t": 591.266666666458
+	},
+	{
+		"cat": "gather",
+		"msg": "Nim-1 gathered food",
+		"t": 594.016666666455
+	},
+	{
+		"cat": "gather",
+		"msg": "Lyse-0 gathered wood",
+		"t": 594.249999999788
+	},
+	{
+		"cat": "eat",
+		"msg": "Nim-1 ate food",
+		"t": 594.283333333122
+	},
+	{
+		"cat": "social",
+		"msg": "Lyse-0 ↔ Nim-1 socialize",
+		"t": 596.783333333119
+	},
+	{
+		"cat": "birth",
+		"msg": "Child Mira-1 (parents Nim-1 + Lyse-0) faction_id=198",
+		"t": 598.949999999784
+	},
+	{
+		"cat": "social",
+		"msg": "Lyse-1 ↔ Nim-1 socialize",
+		"t": 598.949999999784
+	},
+	{
+		"cat": "social",
+		"msg": "Nim-1 ↔ Lyse-0 socialize",
+		"t": 599.349999999784
+	},
+	{
+		"cat": "gather",
+		"msg": "Dex-1 gathered food",
+		"t": 599.599999999783
+	}
+]

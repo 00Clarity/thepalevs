@@ -18,6 +18,8 @@ var tint_timer: float = 0.0
 const TINT_INTERVAL: float = 1.0
 
 var _base_move_speed: float = 3.5
+var _social_debug_cooldown: float = 0.0
+var _audit_state_accum: float = 0.0
 
 
 func initialize(agent_data: AgentData, world_ref: WorldManager) -> void:
@@ -63,6 +65,11 @@ func _physics_process(delta: float) -> void:
 		data.max_health *= 0.8
 		data.health = minf(data.health, data.max_health)
 		_base_move_speed *= 0.8
+		if SimAuditLog.level >= SimAuditLog.Level.FULL:
+			SimAuditLog.log_custom_full(
+				"elderly_debuff",
+				{"agent_id": data.id, "agent": data.agent_name, "age": data.age, "max_age": data.max_age}
+			)
 
 	move_speed = _base_move_speed
 
@@ -70,9 +77,37 @@ func _physics_process(delta: float) -> void:
 	data.position = global_position
 
 	# Decay needs (tuned for compressed time: ~1 game minute per real second)
-	data.hunger = max(0.0, data.hunger - delta * 2.0)
+	# Hunger 5× slower than before — longer span from “getting hungry” to needing to eat.
+	data.hunger = max(0.0, data.hunger - delta * 0.4)
 	data.rest = max(0.0, data.rest - delta * 1.5)
 	data.social = max(0.0, data.social - delta * 1.8)
+
+	if data.hunger <= WorldManager.STARVATION_HUNGER_THRESHOLD:
+		data.hunger_critical_time += delta
+		if data.hunger_critical_time >= WorldManager.STARVATION_TIME_LIMIT:
+			world.start_agent_death(data.id, true, "starvation")
+			return
+	else:
+		data.hunger_critical_time = 0.0
+
+	if SimAuditLog.level >= SimAuditLog.Level.FULL:
+		_audit_state_accum += delta
+		while _audit_state_accum >= 1.0:
+			_audit_state_accum -= 1.0
+			SimAuditLog.log_state_tick(
+				data.id,
+				data.agent_name,
+				data.hunger,
+				data.rest,
+				data.social,
+				data.health,
+				data.carrying,
+				data.faction_id,
+				data.hunger_critical_time,
+				data.current_action,
+				data.current_target_id,
+				data.position
+			)
 
 	# Periodically re-evaluate what to do
 	action_timer += delta
@@ -91,20 +126,27 @@ func _physics_process(delta: float) -> void:
 
 func reevaluate_action() -> void:
 	var choice: Dictionary = UtilityAI.choose_action(data, world)
-	data.current_action = choice.action
-	data.current_target_id = choice.target_id
+	var na: String = choice.action
+	var nt: int = int(choice.target_id)
+	if SimAuditLog.level >= SimAuditLog.Level.FULL:
+		if na != data.current_action or nt != data.current_target_id:
+			SimAuditLog.log_action_change(
+				data.id, data.agent_name, data.current_action, data.current_target_id, na, nt
+			)
+	data.current_action = na
+	data.current_target_id = nt
 
-	match choice.action:
+	match na:
 		"gather":
-			var pos = world.get_resource_position(choice.target_id)
+			var pos = world.get_resource_position(nt)
 			if pos != null:
 				nav_agent.target_position = pos
 		"socialize":
-			var pos = world.get_agent_position(choice.target_id)
+			var pos = world.get_agent_position(nt)
 			if pos != null:
 				nav_agent.target_position = pos
 		"build":
-			var pos = world.get_build_site_position(choice.target_id)
+			var pos = world.get_build_site_position(nt)
 			if pos != null:
 				nav_agent.target_position = pos
 		"wander":
@@ -115,11 +157,11 @@ func reevaluate_action() -> void:
 		"rest", "eat":
 			nav_agent.target_position = global_position
 		"attack":
-			var pos_a = world.get_agent_position(choice.target_id)
+			var pos_a = world.get_agent_position(nt)
 			if pos_a != null:
 				nav_agent.target_position = pos_a
 		"attack_wall":
-			var wp = world.get_wall_position(choice.target_id)
+			var wp = world.get_wall_position(nt)
 			if wp != null:
 				nav_agent.target_position = wp as Vector3
 
@@ -163,6 +205,7 @@ func execute_current_action(delta: float) -> void:
 				data.hunger = min(100.0, data.hunger + 60.0)
 				data.carrying = "none"
 				data.record_memory("Ate food")
+				world.log_debug_event("eat", "%s ate food" % data.agent_name)
 		"rest":
 			data.rest = min(100.0, data.rest + delta * 8.0)
 		"gather":
@@ -171,10 +214,15 @@ func execute_current_action(delta: float) -> void:
 				if item != "none":
 					data.carrying = item
 					data.record_memory("Gathered " + item)
+					world.log_debug_event("gather", "%s gathered %s" % [data.agent_name, item])
 		"socialize":
+			_social_debug_cooldown -= delta
 			if nav_agent.is_navigation_finished():
 				var other: AgentData = world.get_agent_data(data.current_target_id)
 				if other != null and global_position.distance_to(other.position) < 3.0:
+					if _social_debug_cooldown <= 0.0:
+						world.log_debug_event("social", "%s ↔ %s socialize" % [data.agent_name, other.agent_name])
+						_social_debug_cooldown = 2.0
 					data.social = min(100.0, data.social + delta * 15.0)
 					other.social = min(100.0, other.social + delta * 15.0)
 					var bump: float = delta * 15.0

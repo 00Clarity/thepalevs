@@ -10,6 +10,9 @@ extends Node3D
 @export var spawn_radius: float = 30.0
 @export var resource_respawn_time: float = 30.0
 @export var wood_per_shelter: int = 8
+@export var debug_log_interactions: bool = true
+## JSON Lines audit file under user://audit_logs/ (no HUD). Mirror = same lines as interaction log; Relationships = + affection/reputation/memory; Full = + action changes, 1 Hz state ticks, combat/wall damage.
+@export_enum("Off", "Mirror", "Relationships", "Full") var audit_log_level: int = 0
 
 # Prefab placeholders - set these in the inspector
 @export var agent_scene: PackedScene
@@ -35,11 +38,10 @@ var _witness_memory_keys: Dictionary = {}
 const WITNESS_MEMORY_KEYS_MAX: int = 500
 
 ## Faction tint (mutual affection > threshold, transitive). Recomputed every 3s.
+## faction_id is min(living member id) in the clique (gameplay). Visual color is keyed by member-set signature + Jaccard continuity, not faction_id.
 var _faction_colors: Dictionary = {} # agent_id -> Color (rebuilt each recompute)
-## Persistent color per faction_id (clique root); pruned when no clique uses that id.
-var _faction_color_assignments: Dictionary = {} # faction_id -> Color
-## Hues for active assignments — used to keep new factions visually separated on the wheel.
-var _faction_assignment_hues: Dictionary = {} # faction_id -> float in [0, 1)
+## Sorted member-id signature string -> Color; continuity via Jaccard >= 0.5 with previous keys.
+var _faction_color_by_member_signature: Dictionary = {}
 var _faction_tick: float = 0.0
 const FACTION_RECOMPUTE_INTERVAL: float = 3.0
 
@@ -56,15 +58,22 @@ const REPRO_MIN_AGE: float = 15.0
 const REPRO_COOLDOWN: float = 30.0
 const REPRO_MUTUAL_AFFECTION: float = 70.0
 const POPULATION_CAP: int = 40
+## Hunger at or below this counts as starving; after STARVATION_TIME_LIMIT consecutive sim seconds, death.
+const STARVATION_HUNGER_THRESHOLD: float = 15.0
+const STARVATION_TIME_LIMIT: float = 42.0
 const MELEE_STRIKE_INTERVAL: float = 0.5
-const GOSSIP_BLEED_FRACTION: float = 0.2
+## Gossip: reputation bleeds into affection each faction tick. Negative spreads faster than positive.
+const GOSSIP_BLEED_NEGATIVE: float = 0.4
+const GOSSIP_BLEED_POSITIVE: float = 0.15
 const FACTION_WALL_BUILD_COOLDOWN: float = 30.0
+## Cross-faction directed affection drifts 1% toward 0 each faction tick (same-faction pairs unchanged).
+const CROSS_FACTION_AFFECTION_DECAY_FACTOR: float = 0.99
 
 ## Cross-faction posture from collective mean affection between all living pairs (faction A × faction B).
 ## Attack / siege only when average <= INTER_FACTION_HOSTILE_MAX; above INTER_FACTION_FINE_MIN they are "fine";
 ## above INTER_FACTION_COOPERATE_MIN they get cooperation bonuses in utility AI.
 ## At or below INTER_FACTION_BLOOD_FEUD_MAX, factions actively hunt each other (longer detect range + attack score).
-const INTER_FACTION_HOSTILE_MAX: float = -50.0
+const INTER_FACTION_HOSTILE_MAX: float = -30.0
 const INTER_FACTION_BLOOD_FEUD_MAX: float = -90.0
 const INTER_FACTION_FINE_MIN: float = 25.0
 const INTER_FACTION_COOPERATE_MIN: float = 75.0
@@ -124,6 +133,18 @@ func _ready() -> void:
 	_compute_territory_centroids()
 	_update_faction_leaders()
 	_faction_leaders_prev = _faction_leaders.duplicate()
+	var eff_audit: int = audit_log_level
+	for arg in OS.get_cmdline_args():
+		match str(arg):
+			"--audit-off":
+				eff_audit = SimAuditLog.Level.OFF
+			"--audit-mirror":
+				eff_audit = SimAuditLog.Level.MIRROR
+			"--audit-relationships":
+				eff_audit = SimAuditLog.Level.RELATIONSHIPS
+			"--audit-full":
+				eff_audit = SimAuditLog.Level.FULL
+	SimAuditLog.begin_session(self, eff_audit)
 	set_process(true)
 
 
@@ -137,6 +158,7 @@ func _process(delta: float) -> void:
 		_update_faction_leaders()
 		_count_leader_changes_since_last()
 		_apply_gossip_bleed()
+		_apply_cross_faction_affection_decay()
 		_try_build_walls_all_factions()
 	_reproduction_tick += delta
 	if _reproduction_tick >= REPRODUCTION_INTERVAL:
@@ -162,6 +184,26 @@ func count_alive_agents() -> int:
 		if a.is_alive:
 			n += 1
 	return n
+
+
+func get_sim_time() -> float:
+	return _sim_time_total
+
+
+func log_debug_event(category: String, msg: String) -> void:
+	if SimAuditLog.level >= SimAuditLog.Level.MIRROR:
+		SimAuditLog.mirror_interaction(category, msg)
+	if not debug_log_interactions:
+		return
+	if not is_inside_tree():
+		return
+	var log: Node = get_tree().root.get_node_or_null("SimDebugLog")
+	if log != null and log.has_method("event"):
+		log.call("event", _sim_time_total, category, msg)
+
+
+func _faction_color_hex(c: Color) -> String:
+	return c.to_html(false)
 
 
 func get_faction_leader_id(faction_id: int) -> int:
@@ -336,6 +378,12 @@ func on_wall_destroyed_with_attacker(wall_id: int, attacker_agent_id: int) -> vo
 		walls.erase(wall_id)
 	walls_destroyed_interval += 1
 	walls_destroyed_total += 1
+	var an: String = ""
+	if attacker_agent_id >= 0 and agents.has(attacker_agent_id):
+		var ad: AgentData = agents[attacker_agent_id]
+		if ad.is_alive:
+			an = ad.agent_name
+	log_debug_event("wall", "wall %d destroyed by %s" % [wall_id, an if an != "" else "?"])
 	if attacker_agent_id >= 0 and agents.has(attacker_agent_id):
 		var att: AgentData = agents[attacker_agent_id]
 		if att.is_alive and att.faction_id >= 0:
@@ -449,7 +497,33 @@ func _apply_gossip_bleed() -> void:
 			var rep: float = float(a.reputation[tid])
 			if absf(rep) < 0.001:
 				continue
-			a.modify_affection(oid, rep * GOSSIP_BLEED_FRACTION)
+			var frac: float = GOSSIP_BLEED_NEGATIVE if rep < 0.0 else GOSSIP_BLEED_POSITIVE
+			a.modify_affection(oid, rep * frac)
+
+
+func _apply_cross_faction_affection_decay() -> void:
+	for a in agents.values():
+		if not a.is_alive:
+			continue
+		for tid in a.relationships.keys():
+			var oid: int = int(tid)
+			if not agents.has(oid):
+				continue
+			var b: AgentData = agents[oid]
+			if not b.is_alive:
+				continue
+			if a.faction_id >= 0 and b.faction_id >= 0 and a.faction_id == b.faction_id:
+				continue
+			var v: float = float(a.relationships[tid])
+			if absf(v) < 0.0001:
+				continue
+			var v_before: float = v
+			v *= CROSS_FACTION_AFFECTION_DECAY_FACTOR
+			if absf(v) < 0.01:
+				v = 0.0
+			a.relationships[tid] = v
+			if SimAuditLog.level >= SimAuditLog.Level.RELATIONSHIPS and absf(v - v_before) > 1e-6:
+				SimAuditLog.log_affection(a.id, a.agent_name, oid, v - v_before, v_before, v, "cross_faction_decay")
 
 
 func _try_build_walls_all_factions() -> void:
@@ -636,6 +710,7 @@ func _spawn_child_from_parents(p1: AgentData, p2: AgentData) -> void:
 	p2.record_memory("Had a child with " + p1.agent_name)
 	births_total += 1
 	births_interval += 1
+	log_debug_event("birth", "Child %s (parents %s + %s) faction_id=%d" % [child_name, p1.agent_name, p2.agent_name, data.faction_id])
 
 
 func _register_attack_witnesses(attacker_id: int, victim_id: int) -> void:
@@ -687,6 +762,7 @@ func _territory_violation_on_attack(attacker: AgentData, victim: AgentData) -> v
 	if attacker.position.distance_to(centroid) > radius:
 		return
 	var vf: int = victim.faction_id
+	log_debug_event("territory", "%s hit %s inside faction %d territory" % [attacker.agent_name, victim.agent_name, vf])
 	var rally: Array[AgentData] = []
 	for a in agents.values():
 		if not a.is_alive or a.faction_id != vf:
@@ -703,17 +779,18 @@ func _territory_violation_on_attack(attacker: AgentData, victim: AgentData) -> v
 		a.record_memory("Territory violated by " + attacker.agent_name)
 
 
-func _natural_death_neighbor_memories(victim: AgentData) -> void:
+func _natural_death_neighbor_memories(victim: AgentData, cause: String = "old_age") -> void:
 	if victim.faction_id < 0:
 		return
 	var vf: int = victim.faction_id
+	var suffix: String = " died of starvation" if cause == "starvation" else " died of old age"
 	for a in agents.values():
 		if not a.is_alive or a.faction_id != vf:
 			continue
 		if a.id == victim.id:
 			continue
 		if a.position.distance_to(victim.position) <= 20.0:
-			a.record_memory(victim.agent_name + " died of old age")
+			a.record_memory(victim.agent_name + suffix)
 
 
 func apply_wall_attack(attacker_id: int, wall_id: int) -> void:
@@ -732,9 +809,12 @@ func apply_wall_attack(attacker_id: int, wall_id: int) -> void:
 		return
 	att.last_melee_strike_sim_time = _sim_time_total
 	combat_attacks_total += 1
+	log_debug_event("wall", "%s hits wall %d (enemy faction %d)" % [att.agent_name, wall_id, wf])
 	var root: Node = wentry["node"] as Node
 	if root != null and root.has_method("take_damage"):
 		root.call("take_damage", 28.0, attacker_id)
+		if SimAuditLog.level >= SimAuditLog.Level.FULL:
+			SimAuditLog.log_wall_damage(attacker_id, wall_id, 28.0)
 
 
 func _print_sim_diagnostic() -> void:
@@ -900,17 +980,44 @@ func _hue_circular_distance(a: float, b: float) -> float:
 	return minf(d, 1.0 - d)
 
 
-func _existing_assignment_hues_excluding(exclude_fid: int) -> Array[float]:
-	var out: Array[float] = []
-	for k in _faction_assignment_hues.keys():
-		if k == exclude_fid:
+func _member_ids_to_signature(member_ids: Array) -> String:
+	var parts: PackedStringArray = []
+	for x in member_ids:
+		parts.append(str(int(x)))
+	return ",".join(parts)
+
+
+func _jaccard_from_signatures(sig_a: String, sig_b: String) -> float:
+	var set_a: Dictionary = {}
+	var set_b: Dictionary = {}
+	for s in sig_a.split(","):
+		if s.is_empty():
 			continue
-		out.append(_faction_assignment_hues[k] as float)
+		set_a[int(s)] = true
+	for s in sig_b.split(","):
+		if s.is_empty():
+			continue
+		set_b[int(s)] = true
+	var inter: int = 0
+	for k in set_a.keys():
+		if set_b.has(k):
+			inter += 1
+	var uni: int = set_a.size() + set_b.size() - inter
+	if uni == 0:
+		return 0.0
+	return float(inter) / float(uni)
+
+
+func _existing_cluster_hues() -> Array[float]:
+	var out: Array[float] = []
+	for c in _faction_color_by_member_signature.values():
+		var col: Color = c as Color
+		out.append(col.h)
 	return out
 
 
-func _pick_new_faction_hue(exclude_fid: int) -> float:
-	var taken: Array[float] = _existing_assignment_hues_excluding(exclude_fid)
+func _pick_new_cluster_hue() -> float:
+	var taken: Array[float] = _existing_cluster_hues()
 	for _attempt in FACTION_HUE_MAX_ATTEMPTS:
 		var h: float = randf()
 		var ok: bool = true
@@ -923,26 +1030,19 @@ func _pick_new_faction_hue(exclude_fid: int) -> float:
 	return randf()
 
 
-func _ensure_faction_color_assigned(fid: int) -> void:
-	if _faction_color_assignments.has(fid):
-		return
-	var h: float = _pick_new_faction_hue(fid)
-	var c: Color = Color.from_hsv(h, FACTION_HSV_S, FACTION_HSV_V, 1.0)
-	_faction_color_assignments[fid] = c
-	_faction_assignment_hues[fid] = h
-
-
-func _prune_faction_color_assignments(active_faction_ids: Array) -> void:
-	var active: Dictionary = {}
-	for x in active_faction_ids:
-		active[x as int] = true
-	for k in _faction_color_assignments.keys():
-		if not active.has(k):
-			_faction_color_assignments.erase(k)
-			_faction_assignment_hues.erase(k)
+func _generate_new_cluster_color() -> Color:
+	var h: float = _pick_new_cluster_hue()
+	return Color.from_hsv(h, FACTION_HSV_S, FACTION_HSV_V, 1.0)
 
 
 func _recompute_factions() -> void:
+	var prev_faction: Dictionary = {}
+	var prev_color: Dictionary = {}
+	for id in agents.keys():
+		var ad0: AgentData = agents[id]
+		if ad0.is_alive:
+			prev_faction[id] = ad0.faction_id
+			prev_color[id] = _faction_colors.get(id, FACTION_LONER_COLOR)
 	_faction_colors.clear()
 	var ids: Array = []
 	for id in agents.keys():
@@ -950,7 +1050,7 @@ func _recompute_factions() -> void:
 		if ad.is_alive:
 			ids.append(id)
 	if ids.is_empty():
-		_prune_faction_color_assignments([])
+		_faction_color_by_member_signature.clear()
 		return
 	var parent: Dictionary = {}
 	for id in ids:
@@ -972,25 +1072,65 @@ func _recompute_factions() -> void:
 		groups[r].append(id)
 	var roots: Array = groups.keys()
 	roots.sort()
-	var active_fids: Array = []
-	for root in roots:
-		var members: Array = groups[root]
-		if members.size() >= 2:
-			active_fids.append(root as int)
-	_prune_faction_color_assignments(active_fids)
+	var cluster_list: Array = []
 	for root in roots:
 		var members: Array = groups[root]
 		if members.size() < 2:
 			for mid in members:
 				_faction_colors[mid] = FACTION_LONER_COLOR
 				agents[mid].faction_id = -1
+			continue
+		var member_ids: Array = []
+		for mid in members:
+			member_ids.append(int(mid))
+		member_ids.sort()
+		cluster_list.append(member_ids)
+	cluster_list.sort_custom(func(a, b): return int(a[0]) < int(b[0]))
+	var active_signatures: Dictionary = {}
+	for member_ids in cluster_list:
+		var fid: int = int(member_ids[0])
+		var sig_new: String = _member_ids_to_signature(member_ids)
+		var best_key: String = ""
+		var best_j: float = -1.0
+		var keys_scan: Array = _faction_color_by_member_signature.keys()
+		for old_key in keys_scan:
+			if not _faction_color_by_member_signature.has(old_key):
+				continue
+			var j: float = _jaccard_from_signatures(sig_new, str(old_key))
+			if j >= 0.5 and j > best_j:
+				best_j = j
+				best_key = str(old_key)
+		var c: Color
+		var match_lbl: String
+		if best_key != "":
+			c = _faction_color_by_member_signature[best_key] as Color
+			_faction_color_by_member_signature.erase(best_key)
+			match_lbl = "jaccard≥0.5 from [%s] (j=%.2f)" % [best_key, best_j]
 		else:
-			var fid: int = root
-			_ensure_faction_color_assigned(fid)
-			var c: Color = _faction_color_assignments[fid] as Color
-			for mid in members:
-				_faction_colors[mid] = c
-				agents[mid].faction_id = fid
+			c = _generate_new_cluster_color()
+			match_lbl = "new_color"
+		_faction_color_by_member_signature[sig_new] = c
+		active_signatures[sig_new] = true
+		log_debug_event(
+			"faction",
+			"clique fid=%d members=%s color=%s %s" % [fid, str(member_ids), _faction_color_hex(c), match_lbl]
+		)
+		for mid in member_ids:
+			_faction_colors[mid] = c
+			agents[mid].faction_id = fid
+	for k in _faction_color_by_member_signature.keys().duplicate():
+		if not active_signatures.has(str(k)):
+			_faction_color_by_member_signature.erase(k)
+	for id2 in agents.keys():
+		var ad2: AgentData = agents[id2]
+		if not ad2.is_alive:
+			continue
+		var pf2: int = int(prev_faction.get(id2, -1))
+		var nf2: int = ad2.faction_id
+		var pc2: Color = prev_color.get(id2, FACTION_LONER_COLOR)
+		var nc2: Color = get_faction_color(id2)
+		if pf2 != nf2 or _faction_color_hex(pc2) != _faction_color_hex(nc2):
+			log_debug_event("color", "%s: faction %s→%s %s→%s" % [ad2.agent_name, str(pf2), str(nf2), _faction_color_hex(pc2), _faction_color_hex(nc2)])
 
 
 func get_faction_color(agent_id: int) -> Color:
@@ -998,8 +1138,15 @@ func get_faction_color(agent_id: int) -> Color:
 
 
 func get_faction_assignment_color_for_overlay(faction_id: int) -> Color:
-	var c: Color = _faction_color_assignments.get(faction_id, FACTION_LONER_COLOR) as Color
-	return Color(c.r, c.g, c.b, 0.4)
+	if faction_id < 0:
+		var c0: Color = FACTION_LONER_COLOR
+		return Color(c0.r, c0.g, c0.b, 0.4)
+	for a in agents.values():
+		var ad: AgentData = a as AgentData
+		if ad.is_alive and ad.faction_id == faction_id:
+			var c: Color = get_faction_color(ad.id)
+			return Color(c.r, c.g, c.b, 0.4)
+	return Color(FACTION_LONER_COLOR.r, FACTION_LONER_COLOR.g, FACTION_LONER_COLOR.b, 0.4)
 
 
 func get_territory_overlay_rings() -> Array:
@@ -1256,6 +1403,9 @@ func contribute_wood_to_build_site(site_id: int, agent_id: int) -> void:
 	s.wood_contributed += 1
 	if not agent_id in s.contributors:
 		s.contributors.append(agent_id)
+	var contrib_agent: AgentData = agents.get(agent_id)
+	if contrib_agent != null:
+		log_debug_event("build", "%s contributed wood (%d/%d) site=%d" % [contrib_agent.agent_name, s.wood_contributed, s.wood_needed, site_id])
 	var node_bs: Node = s.node
 	if node_bs != null and node_bs.has_method("set_opacity"):
 		var frac: float = clampf(float(s.wood_contributed) / float(s.wood_needed), 0.0, 1.0)
@@ -1273,6 +1423,7 @@ func contribute_wood_to_build_site(site_id: int, agent_id: int) -> void:
 					owner_f = cd.faction_id
 		s["owner_faction_id"] = owner_f
 		print("Shelter ", s.id, " completed by ", ", ".join(names))
+		log_debug_event("build", "Shelter complete site=%d: %s" % [site_id, ", ".join(names)])
 		for c_id in s.contributors:
 			if agents.has(c_id):
 				(agents[c_id] as AgentData).home_site_id = s.id
@@ -1331,6 +1482,8 @@ func apply_melee_attack(attacker_id: int, victim_id: int) -> void:
 	att.last_melee_strike_sim_time = _sim_time_total
 	const DMG: float = 28.0
 	vic.health -= DMG
+	if SimAuditLog.level >= SimAuditLog.Level.FULL:
+		SimAuditLog.log_combat_melee(attacker_id, victim_id, DMG, vic.health)
 	combat_attacks_total += 1
 	_register_attack_witnesses(attacker_id, victim_id)
 	_territory_violation_on_attack(att, vic)
@@ -1338,6 +1491,7 @@ func apply_melee_attack(attacker_id: int, victim_id: int) -> void:
 	vic.modify_affection(attacker_id, -25.0)
 	att.record_memory("Attacked " + vic.agent_name)
 	vic.record_memory("Attack from " + att.agent_name)
+	log_debug_event("combat", "%s melee %s (%.0f HP)" % [att.agent_name, vic.agent_name, vic.health])
 	if vic.health <= 0.0:
 		vic.health = 0.0
 		start_agent_death(victim_id, false)
@@ -1356,12 +1510,16 @@ func _leader_fallen_memories(dead_leader_id: int, faction_id: int) -> void:
 			a.record_memory("Leader " + n + " has fallen")
 
 
-func start_agent_death(agent_id: int, natural_death: bool) -> void:
+func start_agent_death(agent_id: int, natural_death: bool, natural_cause: String = "old_age") -> void:
 	var d: AgentData = agents.get(agent_id)
 	if d == null or not d.is_alive:
 		return
 	if natural_death:
-		_natural_death_neighbor_memories(d)
+		log_debug_event("death", "%s died (%s)" % [d.agent_name, natural_cause])
+	else:
+		log_debug_event("death", "%s died (combat)" % d.agent_name)
+	if natural_death:
+		_natural_death_neighbor_memories(d, natural_cause)
 	var fid: int = d.faction_id
 	if fid >= 0 and get_faction_leader_id(fid) == agent_id:
 		_leader_fallen_memories(agent_id, fid)

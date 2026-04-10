@@ -1,0 +1,3316 @@
+WARNING: res://main.tscn:11 - ext_resource, invalid UID: uid://cq7c384kwm3q2 - using text path instead: res://scripts/fly_camera.gd
+     at: load (scene/resources/resource_format_text.cpp:500)
+WARNING: res://main.tscn:12 - ext_resource, invalid UID: uid://biu6hl1fnwyoe - using text path instead: res://scripts/nav_region_bake.gd
+     at: load (scene/resources/resource_format_text.cpp:500)
+SimDebugLog: headless — mirror_to_console=true, buffer=2000000, export on exit: user://headless_sim_debug_log.json
+[sim 2.6] [gather] Dex gathered wood
+[sim 2.6] [social] Aro ↔ Esra socialize
+[sim 2.7] [social] Veda ↔ Pell socialize
+[sim 2.8] [gather] Pell gathered wood
+[sim 4.2] [gather] Veda gathered food
+[sim 4.6] [eat] Veda ate food
+[sim 5.0] [gather] Esra gathered food
+========== SIM DIAGNOSTIC (sim_time=5.02s wall_clock=0.3s frames=300) ==========
+[agents] data_entries=10 alive=10
+[actions] wander=1 gather=6 eat=1 rest=0 socialize=2 build=0 attack=0 attack_wall=0 other=0
+[combat] melee_hits=0 deaths_combat=0 deaths_natural=0 shelters_completed=0
+[reproduction] births_this_interval=0 total_births=0 population=10
+[aging] elderly_count=0 natural_deaths_this_interval=0 total_natural_deaths=0
+[territory] factions_with_territory=0 total_radius_sum=0.0
+[walls] total_walls=0 destroyed_this_interval=0 total_destroyed=0
+[gossip] reputation_entries_total=0
+[leaders] factions_with_leader=0 leader_changes_this_interval=0
+[factions] cliques(size>=2)=0 largest_member_count=0
+[relationships] directed_edges=4 max_affection=7.68
+[resources] available=14 depleted=4 total=18
+[build_sites] count=0
+[critical_needs] none
+========== END DIAGNOSTIC ==========
+[sim 5.1] [social] Dex ↔ Toma socialize
+[sim 5.1] [gather] Rook gathered food
+[sim 5.2] [eat] Esra ate food
+[sim 5.2] [eat] Rook ate food
+[sim 6.5] [gather] Bram gathered food
+[sim 6.7] [social] Cael ↔ Dex socialize
+[sim 6.7] [eat] Bram ate food
+[sim 6.9] [social] Wen ↔ Bram socialize
+[sim 8.3] [social] Aro ↔ Esra socialize
+[sim 8.3] [social] Esra ↔ Aro socialize
+[sim 9.4] [gather] Toma gathered food
+[sim 9.4] [gather] Bram gathered wood
+[sim 9.8] [social] Rook ↔ Wen socialize
+[sim 9.8] [eat] Toma ate food
+========== SIM DIAGNOSTIC (sim_time=10.03s wall_clock=0.4s frames=601) ==========
+[agents] data_entries=10 alive=10
+[actions] wander=2 gather=4 eat=1 rest=0 socialize=3 build=0 attack=0 attack_wall=0 other=0
+[combat] melee_hits=0 deaths_combat=0 deaths_natural=0 shelters_completed=0
+[reproduction] births_this_interval=0 total_births=0 population=10
+[aging] elderly_count=0 natural_deaths_this_interval=0 total_natural_deaths=0
+[territory] factions_with_territory=0 total_radius_sum=0.0
+[walls] total_walls=0 destroyed_this_interval=0 total_destroyed=0
+[gossip] reputation_entries_total=0
+[leaders] factions_with_leader=0 leader_changes_this_interval=0
+[factions] cliques(size>=2)=0 largest_member_count=0
+[relationships] directed_edges=12 max_affection=22.88
+[resources] available=10 depleted=8 total=18
+[build_sites] count=0
+[critical_needs] none
+========== END DIAGNOSTIC ==========
+[sim 11.1] [gather] Wen gathered food
+[sim 11.4] [social] Pell ↔ Bram socialize
+[sim 11.4] [eat] Wen ate food
+[sim 11.4] [social] Bram ↔ Pell socialize
+[sim 11.6] [social] Toma ↔ Aro socialize
+[sim 14.5] [gather] Cael gathered food
+[sim 14.5] [eat] Cael ate food
+========== SIM DIAGNOSTIC (sim_time=15.05s wall_clock=0.4s frames=902) ==========
+[agents] data_entries=10 alive=10
+[actions] wander=1 gather=5 eat=0 rest=2 socialize=2 build=0 attack=0 attack_wall=0 other=0
+[combat] melee_hits=0 deaths_combat=0 deaths_natural=0 shelters_completed=0
+[reproduction] births_this_interval=0 total_births=0 population=10
+[aging] elderly_count=0 natural_deaths_this_interval=0 total_natural_deaths=0
+[territory] factions_with_territory=0 total_radius_sum=0.0
+[walls] total_walls=0 destroyed_this_interval=0 total_destroyed=0
+[gossip] reputation_entries_total=0
+[leaders] factions_with_leader=0 leader_changes_this_interval=0
+[factions] cliques(size>=2)=0 largest_member_count=0
+[relationships] directed_edges=22 max_affection=22.65
+[resources] available=8 depleted=10 total=18
+[build_sites] count=0
+[critical_needs] none
+========== END DIAGNOSTIC ==========
+[sim 15.1] [social] Dex ↔ Cael socialize
+[sim 15.8] [build] Dex contributed wood (1/8) site=29
+[sim 16.5] [gather] Dex gathered wood
+[sim 16.6] [build] Dex contributed wood (2/8) site=29
+[sim 20.0] [gather] Rook gathered food
+========== SIM DIAGNOSTIC (sim_time=20.07s wall_clock=0.5s frames=1203) ==========
+[agents] data_entries=10 alive=10
+[actions] wander=0 gather=8 eat=0 rest=0 socialize=0 build=2 attack=0 attack_wall=0 other=0
+[combat] melee_hits=0 deaths_combat=0 deaths_natural=0 shelters_completed=0
+[reproduction] births_this_interval=0 total_births=0 population=10
+[aging] elderly_count=0 natural_deaths_this_interval=0 total_natural_deaths=0
+[territory] factions_with_territory=0 total_radius_sum=0.0
+[walls] total_walls=0 destroyed_this_interval=0 total_destroyed=0
+[gossip] reputation_entries_total=0
+[leaders] factions_with_leader=0 leader_changes_this_interval=0
+[factions] cliques(size>=2)=0 largest_member_count=0
+[relationships] directed_edges=24 max_affection=22.20
+[resources] available=6 depleted=12 total=18
+[build_sites] count=1
+  site id=29 wood=2/8 complete=false contributors=Dex
+[critical_needs] none
+========== END DIAGNOSTIC ==========
+[sim 20.2] [eat] Rook ate food
+[sim 21.7] [gather] Dex gathered wood
+[sim 22.4] [gather] Veda gathered food
+[sim 22.7] [eat] Veda ate food
+[sim 23.2] [build] Pell contributed wood (3/8) site=29
+[sim 23.6] [social] Rook ↔ Aro socialize
+[sim 23.7] [build] Bram contributed wood (4/8) site=29
+[sim 23.8] [social] Veda ↔ Aro socialize
+[sim 23.9] [gather] Esra gathered food
+[sim 24.3] [eat] Esra ate food
+========== SIM DIAGNOSTIC (sim_time=25.08s wall_clock=0.6s frames=1504) ==========
+[agents] data_entries=10 alive=10
+[actions] wander=0 gather=6 eat=0 rest=2 socialize=1 build=1 attack=0 attack_wall=0 other=0
+[combat] melee_hits=0 deaths_combat=0 deaths_natural=0 shelters_completed=0
+[reproduction] births_this_interval=0 total_births=0 population=10
+[aging] elderly_count=0 natural_deaths_this_interval=0 total_natural_deaths=0
+[territory] factions_with_territory=0 total_radius_sum=0.0
+[walls] total_walls=0 destroyed_this_interval=0 total_destroyed=0
+[gossip] reputation_entries_total=0
+[leaders] factions_with_leader=0 leader_changes_this_interval=0
+[factions] cliques(size>=2)=0 largest_member_count=0
+[relationships] directed_edges=36 max_affection=29.43
+[resources] available=3 depleted=15 total=18
+[build_sites] count=1
+  site id=29 wood=4/8 complete=false contributors=Dex, Pell, Bram
+[critical_needs] none
+========== END DIAGNOSTIC ==========
+[sim 26.0] [gather] Aro gathered food
+[sim 26.2] [build] Dex contributed wood (5/8) site=29
+[sim 26.3] [eat] Aro ate food
+[sim 27.1] [social] Rook ↔ Veda socialize
+========== SIM DIAGNOSTIC (sim_time=30.10s wall_clock=0.7s frames=1805) ==========
+[agents] data_entries=10 alive=10
+[actions] wander=0 gather=9 eat=0 rest=0 socialize=1 build=0 attack=0 attack_wall=0 other=0
+[combat] melee_hits=0 deaths_combat=0 deaths_natural=0 shelters_completed=0
+[reproduction] births_this_interval=0 total_births=0 population=10
+[aging] elderly_count=0 natural_deaths_this_interval=0 total_natural_deaths=0
+[territory] factions_with_territory=0 total_radius_sum=0.0
+[walls] total_walls=0 destroyed_this_interval=0 total_destroyed=0
+[gossip] reputation_entries_total=0
+[leaders] factions_with_leader=0 leader_changes_this_interval=0
+[factions] cliques(size>=2)=0 largest_member_count=0
+[relationships] directed_edges=40 max_affection=29.13
+[resources] available=2 depleted=16 total=18
+[build_sites] count=1
+  site id=29 wood=5/8 complete=false contributors=Dex, Pell, Bram
+[critical_needs] none
+========== END DIAGNOSTIC ==========
+[sim 33.0] [gather] Bram gathered wood
+========== SIM DIAGNOSTIC (sim_time=35.12s wall_clock=0.8s frames=2106) ==========
+[agents] data_entries=10 alive=10
+[actions] wander=0 gather=8 eat=0 rest=0 socialize=1 build=1 attack=0 attack_wall=0 other=0
+[combat] melee_hits=0 deaths_combat=0 deaths_natural=0 shelters_completed=0
+[reproduction] births_this_interval=0 total_births=0 population=10
+[aging] elderly_count=0 natural_deaths_this_interval=0 total_natural_deaths=0
+[territory] factions_with_territory=0 total_radius_sum=0.0
+[walls] total_walls=0 destroyed_this_interval=0 total_destroyed=0
+[gossip] reputation_entries_total=0
+[leaders] factions_with_leader=0 leader_changes_this_interval=0
+[factions] cliques(size>=2)=0 largest_member_count=0
+[relationships] directed_edges=40 max_affection=28.55
+[resources] available=5 depleted=13 total=18
+[build_sites] count=1
+  site id=29 wood=5/8 complete=false contributors=Dex, Pell, Bram
+[critical_needs] none
+========== END DIAGNOSTIC ==========
+[sim 35.1] [gather] Pell gathered food
+[sim 35.6] [eat] Pell ate food
+[sim 36.6] [social] Aro ↔ Esra socialize
+[sim 36.7] [gather] Cael gathered food
+[sim 37.2] [eat] Cael ate food
+[sim 37.6] [gather] Wen gathered food
+[sim 37.7] [eat] Wen ate food
+[sim 38.2] [social] Veda ↔ Rook socialize
+[sim 38.4] [social] Wen ↔ Rook socialize
+[sim 38.6] [social] Aro ↔ Esra socialize
+[sim 39.2] [faction] clique fid=19 members=[19, 24] color=0052d9 inherit=new
+[sim 39.2] [color] Aro: faction -1→19 d1d1db→0052d9
+[sim 39.2] [color] Esra: faction -1→19 d1d1db→0052d9
+[sim 39.7] [social] Cael ↔ Esra socialize
+========== SIM DIAGNOSTIC (sim_time=40.13s wall_clock=0.9s frames=2407) ==========
+[agents] data_entries=10 alive=10
+[actions] wander=0 gather=5 eat=0 rest=3 socialize=1 build=1 attack=0 attack_wall=0 other=0
+[combat] melee_hits=0 deaths_combat=0 deaths_natural=0 shelters_completed=0
+[reproduction] births_this_interval=0 total_births=0 population=10
+[aging] elderly_count=0 natural_deaths_this_interval=0 total_natural_deaths=0
+[territory] factions_with_territory=0 total_radius_sum=0.0
+[walls] total_walls=0 destroyed_this_interval=0 total_destroyed=0
+[gossip] reputation_entries_total=0
+[leaders] factions_with_leader=1 leader_changes_this_interval=1
+[factions] cliques(size>=2)=1 largest_member_count=2
+[relationships] directed_edges=44 max_affection=45.77
+[resources] available=6 depleted=12 total=18
+[build_sites] count=1
+  site id=29 wood=5/8 complete=false contributors=Dex, Pell, Bram
+[critical_needs] none
+========== END DIAGNOSTIC ==========
+[sim 40.6] [gather] Dex gathered food
+[sim 40.8] [eat] Dex ate food
+[sim 42.0] [build] Bram contributed wood (6/8) site=29
+[sim 42.3] [gather] Pell gathered wood
+[sim 43.2] [gather] Toma gathered food
+[sim 43.4] [eat] Toma ate food
+[sim 44.4] [social] Wen ↔ Cael socialize
+[sim 44.7] [social] Dex ↔ Toma socialize
+========== SIM DIAGNOSTIC (sim_time=45.15s wall_clock=1.0s frames=2708) ==========
+[agents] data_entries=10 alive=10
+[actions] wander=0 gather=6 eat=0 rest=3 socialize=0 build=1 attack=0 attack_wall=0 other=0
+[combat] melee_hits=0 deaths_combat=0 deaths_natural=0 shelters_completed=0
+[reproduction] births_this_interval=0 total_births=0 population=10
+[aging] elderly_count=0 natural_deaths_this_interval=0 total_natural_deaths=0
+[territory] factions_with_territory=0 total_radius_sum=0.0
+[walls] total_walls=0 destroyed_this_interval=0 total_destroyed=0
+[gossip] reputation_entries_total=0
+[leaders] factions_with_leader=1 leader_changes_this_interval=0
+[factions] cliques(size>=2)=1 largest_member_count=2
+[relationships] directed_edges=46 max_affection=61.27
+[resources] available=5 depleted=13 total=18
+[build_sites] count=1
+  site id=29 wood=6/8 complete=false contributors=Dex, Pell, Bram
+[critical_needs] none
+========== END DIAGNOSTIC ==========
+[sim 45.6] [gather] Veda gathered food
+[sim 46.0] [eat] Veda ate food
+[sim 46.9] [social] Wen ↔ Aro socialize
+[sim 48.4] [gather] Bram gathered wood
+[sim 48.9] [build] Pell contributed wood (7/8) site=29
+[sim 49.1] [social] Toma ↔ Wen socialize
+[sim 49.6] [gather] Pell gathered wood
+[sim 49.6] [build] Pell contributed wood (8/8) site=29
+Shelter 29 completed by Dex, Pell, Bram
+[sim 49.6] [build] Shelter complete site=29: Dex, Pell, Bram
+[sim 50.1] [build] Bram contributed wood (1/8) site=30
+========== SIM DIAGNOSTIC (sim_time=50.17s wall_clock=1.0s frames=3009) ==========
+[agents] data_entries=10 alive=10
+[actions] wander=0 gather=5 eat=0 rest=3 socialize=2 build=0 attack=0 attack_wall=0 other=0
+[combat] melee_hits=0 deaths_combat=0 deaths_natural=0 shelters_completed=1
+[reproduction] births_this_interval=0 total_births=0 population=10
+[aging] elderly_count=0 natural_deaths_this_interval=0 total_natural_deaths=0
+[territory] factions_with_territory=0 total_radius_sum=0.0
+[walls] total_walls=0 destroyed_this_interval=0 total_destroyed=0
+[gossip] reputation_entries_total=0
+[leaders] factions_with_leader=1 leader_changes_this_interval=0
+[factions] cliques(size>=2)=1 largest_member_count=2
+[relationships] directed_edges=48 max_affection=61.27
+[resources] available=4 depleted=14 total=18
+[build_sites] count=2
+  site id=29 wood=8/8 complete=true contributors=Dex, Pell, Bram
+  site id=30 wood=1/8 complete=false contributors=Bram
+[critical_needs] none
+========== END DIAGNOSTIC ==========
+[sim 50.8] [gather] Rook gathered food
+[sim 51.1] [social] Veda ↔ Esra socialize
+[sim 51.1] [eat] Rook ate food
+[sim 51.3] [faction] clique fid=21 members=[21, 28] color=d97c00 inherit=new
+[sim 51.3] [color] Pell: faction -1→21 d1d1db→d97c00
+[sim 51.3] [color] Bram: faction -1→21 d1d1db→d97c00
+[sim 52.5] [social] Toma ↔ Wen socialize
+[sim 54.5] [social] Dex ↔ Pell socialize
+========== SIM DIAGNOSTIC (sim_time=55.18s wall_clock=1.1s frames=3310) ==========
+[agents] data_entries=10 alive=10
+[actions] wander=0 gather=6 eat=0 rest=4 socialize=0 build=0 attack=0 attack_wall=0 other=0
+[combat] melee_hits=0 deaths_combat=0 deaths_natural=0 shelters_completed=1
+[reproduction] births_this_interval=0 total_births=0 population=10
+[aging] elderly_count=0 natural_deaths_this_interval=0 total_natural_deaths=0
+[territory] factions_with_territory=1 total_radius_sum=20.0
+[walls] total_walls=0 destroyed_this_interval=0 total_destroyed=0
+[gossip] reputation_entries_total=0
+[leaders] factions_with_leader=2 leader_changes_this_interval=1
+[factions] cliques(size>=2)=2 largest_member_count=2
+[relationships] directed_edges=50 max_affection=61.27
+[resources] available=6 depleted=12 total=18
+[build_sites] count=2
+  site id=29 wood=8/8 complete=true contributors=Dex, Pell, Bram
+  site id=30 wood=1/8 complete=false contributors=Bram
+[critical_needs] none
+========== END DIAGNOSTIC ==========
+[sim 55.3] [gather] Esra gathered food
+[sim 55.6] [gather] Bram gathered wood
+[sim 55.8] [eat] Esra ate food
+[sim 56.3] [social] Pell ↔ Dex socialize
+[sim 56.3] [social] Veda ↔ Rook socialize
+[sim 56.5] [social] Rook ↔ Veda socialize
+[sim 56.5] [gather] Wen gathered food
+[sim 56.8] [eat] Wen ate food
+[sim 57.3] [faction] clique fid=20 members=[20, 21, 28] color=d97c00 inherit=21
+[sim 57.3] [faction] clique fid=25 members=[25, 27] color=d90050 inherit=new
+[sim 57.3] [color] Dex: faction -1→20 d1d1db→d97c00
+[sim 57.3] [color] Pell: faction 21→20 d97c00→d97c00
+[sim 57.3] [color] Veda: faction -1→25 d1d1db→d90050
+[sim 57.3] [color] Rook: faction -1→25 d1d1db→d90050
+[sim 57.3] [color] Bram: faction 21→20 d97c00→d97c00
+[sim 60.1] [gather] Toma gathered food
+========== SIM DIAGNOSTIC (sim_time=60.20s wall_clock=1.2s frames=3611) ==========
+[agents] data_entries=10 alive=10
+[actions] wander=0 gather=8 eat=0 rest=1 socialize=1 build=0 attack=0 attack_wall=0 other=0
+[combat] melee_hits=0 deaths_combat=0 deaths_natural=0 shelters_completed=1
+[reproduction] births_this_interval=0 total_births=0 population=10
+[aging] elderly_count=0 natural_deaths_this_interval=0 total_natural_deaths=0
+[territory] factions_with_territory=1 total_radius_sum=20.0
+[walls] total_walls=8 destroyed_this_interval=0 total_destroyed=0
+[gossip] reputation_entries_total=0
+[leaders] factions_with_leader=3 leader_changes_this_interval=3
+[factions] cliques(size>=2)=3 largest_member_count=3
+[relationships] directed_edges=50 max_affection=61.27
+[resources] available=3 depleted=15 total=18
+[build_sites] count=2
+  site id=29 wood=8/8 complete=true contributors=Dex, Pell, Bram
+  site id=30 wood=1/8 complete=false contributors=Bram
+[critical_needs] Bram[hunger]
+========== END DIAGNOSTIC ==========
+[sim 60.4] [eat] Toma ate food
+[sim 60.6] [social] Wen ↔ Toma socialize
+[sim 63.3] [faction] clique fid=23 members=[23, 26] color=00d95d inherit=new
+[sim 63.3] [color] Toma: faction -1→23 d1d1db→00d95d
+[sim 63.3] [color] Wen: faction -1→23 d1d1db→00d95d
+[sim 63.4] [social] Bram ↔ Esra socialize
+[sim 64.1] [gather] Dex gathered food
+[sim 64.6] [eat] Dex ate food
+========== SIM DIAGNOSTIC (sim_time=65.22s wall_clock=1.3s frames=3912) ==========
+[agents] data_entries=10 alive=10
+[actions] wander=0 gather=4 eat=0 rest=2 socialize=4 build=0 attack=0 attack_wall=0 other=0
+[combat] melee_hits=0 deaths_combat=0 deaths_natural=0 shelters_completed=1
+[reproduction] births_this_interval=0 total_births=0 population=10
+[aging] elderly_count=0 natural_deaths_this_interval=0 total_natural_deaths=0
+[territory] factions_with_territory=1 total_radius_sum=20.0
+[walls] total_walls=8 destroyed_this_interval=0 total_destroyed=0
+[gossip] reputation_entries_total=0
+[leaders] factions_with_leader=4 leader_changes_this_interval=1
+[factions] cliques(size>=2)=4 largest_member_count=3
+[relationships] directed_edges=52 max_affection=61.27
+[resources] available=4 depleted=14 total=18
+[build_sites] count=2
+  site id=29 wood=8/8 complete=true contributors=Dex, Pell, Bram
+  site id=30 wood=1/8 complete=false contributors=Bram
+[critical_needs] Bram[hunger]
+========== END DIAGNOSTIC ==========
+[sim 66.3] [gather] Pell gathered food
+[sim 66.5] [social] Dex ↔ Aro socialize
+[sim 66.6] [eat] Pell ate food
+[sim 67.1] [social] Bram ↔ Esra socialize
+[sim 69.0] [social] Dex ↔ Pell socialize
+[sim 69.1] [social] Pell ↔ Dex socialize
+========== SIM DIAGNOSTIC (sim_time=70.23s wall_clock=1.4s frames=4213) ==========
+[agents] data_entries=10 alive=10
+[actions] wander=0 gather=7 eat=0 rest=3 socialize=0 build=0 attack=0 attack_wall=0 other=0
+[combat] melee_hits=0 deaths_combat=0 deaths_natural=0 shelters_completed=1
+[reproduction] births_this_interval=0 total_births=0 population=10
+[aging] elderly_count=0 natural_deaths_this_interval=0 total_natural_deaths=0
+[territory] factions_with_territory=1 total_radius_sum=20.0
+[walls] total_walls=8 destroyed_this_interval=0 total_destroyed=0
+[gossip] reputation_entries_total=0
+[leaders] factions_with_leader=4 leader_changes_this_interval=0
+[factions] cliques(size>=2)=4 largest_member_count=3
+[relationships] directed_edges=54 max_affection=90.78
+[resources] available=5 depleted=13 total=18
+[build_sites] count=2
+  site id=29 wood=8/8 complete=true contributors=Dex, Pell, Bram
+  site id=30 wood=1/8 complete=false contributors=Bram
+[critical_needs] Bram[hunger]
+========== END DIAGNOSTIC ==========
+[sim 70.6] [birth] Child Mira (parents Dex + Pell) faction_id=20
+[sim 71.1] [social] Mira ↔ Pell socialize
+[sim 72.4] [color] Mira: faction 20→-1 d1d1db→d1d1db
+[sim 73.6] [gather] Esra gathered food
+[sim 73.9] [eat] Esra ate food
+[sim 74.8] [gather] Aro gathered food
+[sim 74.9] [eat] Aro ate food
+========== SIM DIAGNOSTIC (sim_time=75.25s wall_clock=1.5s frames=4514) ==========
+[agents] data_entries=11 alive=11
+[actions] wander=0 gather=8 eat=1 rest=1 socialize=1 build=0 attack=0 attack_wall=0 other=0
+[combat] melee_hits=0 deaths_combat=0 deaths_natural=0 shelters_completed=1
+[reproduction] births_this_interval=1 total_births=1 population=11
+[aging] elderly_count=0 natural_deaths_this_interval=0 total_natural_deaths=0
+[territory] factions_with_territory=1 total_radius_sum=20.0
+[walls] total_walls=8 destroyed_this_interval=0 total_destroyed=0
+[gossip] reputation_entries_total=0
+[leaders] factions_with_leader=4 leader_changes_this_interval=0
+[factions] cliques(size>=2)=4 largest_member_count=3
+[relationships] directed_edges=56 max_affection=100.00
+[resources] available=6 depleted=12 total=18
+[build_sites] count=2
+  site id=29 wood=8/8 complete=true contributors=Dex, Pell, Bram
+  site id=30 wood=1/8 complete=false contributors=Bram
+[critical_needs] Bram[hunger, social]
+========== END DIAGNOSTIC ==========
+[sim 75.7] [social] Bram ↔ Toma socialize
+[sim 78.0] [social] Esra ↔ Bram socialize
+[sim 78.0] [social] Bram ↔ Esra socialize
+[sim 78.2] [social] Aro ↔ Esra socialize
+[sim 78.4] [gather] Cael gathered food
+[sim 78.5] [eat] Cael ate food
+========== SIM DIAGNOSTIC (sim_time=80.27s wall_clock=1.6s frames=4815) ==========
+[agents] data_entries=11 alive=11
+[actions] wander=0 gather=6 eat=0 rest=5 socialize=0 build=0 attack=0 attack_wall=0 other=0
+[combat] melee_hits=0 deaths_combat=0 deaths_natural=0 shelters_completed=1
+[reproduction] births_this_interval=0 total_births=1 population=11
+[aging] elderly_count=0 natural_deaths_this_interval=0 total_natural_deaths=0
+[territory] factions_with_territory=1 total_radius_sum=20.0
+[walls] total_walls=8 destroyed_this_interval=0 total_destroyed=0
+[gossip] reputation_entries_total=0
+[leaders] factions_with_leader=4 leader_changes_this_interval=0
+[factions] cliques(size>=2)=4 largest_member_count=3
+[relationships] directed_edges=60 max_affection=100.00
+[resources] available=8 depleted=10 total=18
+[build_sites] count=2
+  site id=29 wood=8/8 complete=true contributors=Dex, Pell, Bram
+  site id=30 wood=1/8 complete=false contributors=Bram
+[critical_needs] Bram[hunger]
+========== END DIAGNOSTIC ==========
+[sim 80.3] [gather] Toma gathered food
+[sim 80.6] [eat] Toma ate food
+[sim 80.7] [birth] Child Joren (parents Aro + Esra) faction_id=19
+[sim 81.4] [color] Joren: faction 19→-1 d1d1db→d1d1db
+[sim 82.5] [social] Toma ↔ Dex socialize
+[sim 83.1] [gather] Rook gathered food
+[sim 83.2] [eat] Rook ate food
+[sim 84.6] [social] Cael ↔ Toma socialize
+========== SIM DIAGNOSTIC (sim_time=85.28s wall_clock=1.7s frames=5116) ==========
+[agents] data_entries=12 alive=12
+[actions] wander=0 gather=6 eat=0 rest=3 socialize=2 build=1 attack=0 attack_wall=0 other=0
+[combat] melee_hits=0 deaths_combat=0 deaths_natural=0 shelters_completed=1
+[reproduction] births_this_interval=1 total_births=2 population=12
+[aging] elderly_count=0 natural_deaths_this_interval=0 total_natural_deaths=0
+[territory] factions_with_territory=1 total_radius_sum=20.0
+[walls] total_walls=8 destroyed_this_interval=0 total_destroyed=0
+[gossip] reputation_entries_total=0
+[leaders] factions_with_leader=4 leader_changes_this_interval=0
+[factions] cliques(size>=2)=4 largest_member_count=3
+[relationships] directed_edges=68 max_affection=100.00
+[resources] available=7 depleted=11 total=18
+[build_sites] count=2
+  site id=29 wood=8/8 complete=true contributors=Dex, Pell, Bram
+  site id=30 wood=1/8 complete=false contributors=Bram
+[critical_needs] Bram[hunger]
+========== END DIAGNOSTIC ==========
+[sim 85.7] [social] Esra ↔ Aro socialize
+[sim 87.5] [faction] clique fid=22 members=[22, 23, 26] color=00d95d inherit=23
+[sim 87.5] [color] Cael: faction -1→22 d1d1db→00d95d
+[sim 87.5] [color] Toma: faction 23→22 00d95d→00d95d
+[sim 87.5] [color] Wen: faction 23→22 00d95d→00d95d
+[sim 88.4] [gather] Wen gathered food
+[sim 88.8] [social] Rook ↔ Cael socialize
+[sim 88.9] [eat] Wen ate food
+========== SIM DIAGNOSTIC (sim_time=90.30s wall_clock=1.8s frames=5417) ==========
+[agents] data_entries=12 alive=12
+[actions] wander=0 gather=7 eat=0 rest=2 socialize=2 build=1 attack=0 attack_wall=0 other=0
+[combat] melee_hits=0 deaths_combat=0 deaths_natural=0 shelters_completed=1
+[reproduction] births_this_interval=0 total_births=2 population=12
+[aging] elderly_count=0 natural_deaths_this_interval=0 total_natural_deaths=0
+[territory] factions_with_territory=1 total_radius_sum=20.0
+[walls] total_walls=16 destroyed_this_interval=0 total_destroyed=0
+[gossip] reputation_entries_total=0
+[leaders] factions_with_leader=4 leader_changes_this_interval=2
+[factions] cliques(size>=2)=4 largest_member_count=3
+[relationships] directed_edges=68 max_affection=100.00
+[resources] available=10 depleted=8 total=18
+[build_sites] count=2
+  site id=29 wood=8/8 complete=true contributors=Dex, Pell, Bram
+  site id=30 wood=1/8 complete=false contributors=Bram
+[critical_needs] Bram[hunger]
+========== END DIAGNOSTIC ==========
+[sim 90.4] [build] Bram contributed wood (2/8) site=30
+[sim 90.4] [social] Joren ↔ Esra socialize
+[sim 90.9] [social] Rook ↔ Cael socialize
+[sim 91.2] [gather] Wen gathered wood
+[sim 91.2] [death] Bram died (starvation)
+[sim 91.6] [gather] Aro gathered food
+[sim 91.9] [gather] Veda gathered food
+[sim 92.0] [eat] Aro ate food
+[sim 92.0] [eat] Veda ate food
+[sim 92.4] [social] Joren ↔ Esra socialize
+[sim 92.6] [social] Aro ↔ Esra socialize
+[sim 92.9] [social] Veda ↔ Mira socialize
+[sim 93.7] [build] Wen contributed wood (3/8) site=30
+[sim 95.0] [social] Rook ↔ Toma socialize
+========== SIM DIAGNOSTIC (sim_time=95.32s wall_clock=1.9s frames=5718) ==========
+[agents] data_entries=12 alive=11
+[actions] wander=0 gather=8 eat=0 rest=0 socialize=3 build=0 attack=0 attack_wall=0 other=0
+[combat] melee_hits=0 deaths_combat=0 deaths_natural=1 shelters_completed=1
+[reproduction] births_this_interval=0 total_births=2 population=11
+[aging] elderly_count=0 natural_deaths_this_interval=1 total_natural_deaths=1
+[territory] factions_with_territory=1 total_radius_sum=20.0
+[walls] total_walls=16 destroyed_this_interval=0 total_destroyed=0
+[gossip] reputation_entries_total=0
+[leaders] factions_with_leader=4 leader_changes_this_interval=1
+[factions] cliques(size>=2)=4 largest_member_count=3
+[relationships] directed_edges=64 max_affection=100.00
+[resources] available=8 depleted=10 total=18
+[build_sites] count=2
+  site id=29 wood=8/8 complete=true contributors=Dex, Pell, Bram
+  site id=30 wood=3/8 complete=false contributors=Bram, Wen
+[critical_needs] none
+========== END DIAGNOSTIC ==========
+[sim 95.8] [gather] Wen gathered wood
+[sim 97.6] [build] Wen contributed wood (4/8) site=30
+[sim 97.6] [social] Aro ↔ Esra socialize
+[sim 98.4] [social] Veda ↔ Wen socialize
+========== SIM DIAGNOSTIC (sim_time=100.33s wall_clock=2.0s frames=6019) ==========
+[agents] data_entries=12 alive=11
+[actions] wander=0 gather=8 eat=0 rest=0 socialize=3 build=0 attack=0 attack_wall=0 other=0
+[combat] melee_hits=0 deaths_combat=0 deaths_natural=1 shelters_completed=1
+[reproduction] births_this_interval=0 total_births=2 population=11
+[aging] elderly_count=0 natural_deaths_this_interval=0 total_natural_deaths=1
+[territory] factions_with_territory=1 total_radius_sum=20.0
+[walls] total_walls=16 destroyed_this_interval=0 total_destroyed=0
+[gossip] reputation_entries_total=0
+[leaders] factions_with_leader=4 leader_changes_this_interval=0
+[factions] cliques(size>=2)=4 largest_member_count=3
+[relationships] directed_edges=64 max_affection=100.00
+[resources] available=8 depleted=10 total=18
+[build_sites] count=2
+  site id=29 wood=8/8 complete=true contributors=Dex, Pell, Bram
+  site id=30 wood=4/8 complete=false contributors=Bram, Wen
+[critical_needs] none
+========== END DIAGNOSTIC ==========
+[sim 100.8] [birth] Child Lyse (parents Dex + Pell) faction_id=20
+[sim 101.2] [gather] Cael gathered food
+[sim 101.3] [eat] Cael ate food
+[sim 101.4] [gather] Wen gathered wood
+[sim 102.3] [social] Veda ↔ Wen socialize
+[sim 102.6] [color] Lyse: faction 20→-1 d1d1db→d1d1db
+[sim 102.6] [social] Rook ↔ Toma socialize
+[sim 103.8] [social] Cael ↔ Rook socialize
+[sim 104.2] [gather] Toma gathered food
+[sim 104.4] [eat] Toma ate food
+[sim 104.4] [social] Aro ↔ Joren socialize
+[sim 104.5] [gather] Pell gathered food
+[sim 104.9] [eat] Pell ate food
+========== SIM DIAGNOSTIC (sim_time=105.35s wall_clock=2.1s frames=6320) ==========
+[agents] data_entries=12 alive=12
+[actions] wander=0 gather=5 eat=1 rest=2 socialize=3 build=1 attack=0 attack_wall=0 other=0
+[combat] melee_hits=0 deaths_combat=0 deaths_natural=1 shelters_completed=1
+[reproduction] births_this_interval=1 total_births=3 population=12
+[aging] elderly_count=0 natural_deaths_this_interval=0 total_natural_deaths=1
+[territory] factions_with_territory=1 total_radius_sum=20.0
+[walls] total_walls=16 destroyed_this_interval=0 total_destroyed=0
+[gossip] reputation_entries_total=0
+[leaders] factions_with_leader=4 leader_changes_this_interval=0
+[factions] cliques(size>=2)=4 largest_member_count=3
+[relationships] directed_edges=58 max_affection=100.00
+[resources] available=6 depleted=12 total=18
+[build_sites] count=2
+  site id=29 wood=8/8 complete=true contributors=Dex, Pell, #28
+  site id=30 wood=4/8 complete=false contributors=#28, Wen
+[critical_needs] none
+========== END DIAGNOSTIC ==========
+[sim 105.6] [color] Veda: faction 25→22 d90050→00d95d
+[sim 105.6] [color] Rook: faction 25→22 d90050→00d95d
+[sim 105.8] [build] Wen contributed wood (5/8) site=30
+[sim 106.0] [gather] Joren gathered food
+[sim 106.3] [social] Pell ↔ Dex socialize
+[sim 106.3] [gather] Mira gathered food
+[sim 106.5] [eat] Joren ate food
+[sim 106.7] [eat] Mira ate food
+[sim 106.9] [social] Veda ↔ Wen socialize
+[sim 107.3] [gather] Esra gathered food
+[sim 107.4] [social] Aro ↔ Joren socialize
+[sim 107.5] [eat] Esra ate food
+[sim 108.3] [social] Pell ↔ Dex socialize
+[sim 108.3] [social] Lyse ↔ Aro socialize
+[sim 108.6] [color] Joren: faction -1→19 d1d1db→0052d9
+========== SIM DIAGNOSTIC (sim_time=110.37s wall_clock=2.2s frames=6621) ==========
+[agents] data_entries=12 alive=12
+[actions] wander=0 gather=8 eat=0 rest=3 socialize=1 build=0 attack=0 attack_wall=0 other=0
+[combat] melee_hits=0 deaths_combat=0 deaths_natural=1 shelters_completed=1
+[reproduction] births_this_interval=0 total_births=3 population=12
+[aging] elderly_count=0 natural_deaths_this_interval=0 total_natural_deaths=1
+[territory] factions_with_territory=1 total_radius_sum=20.0
+[walls] total_walls=16 destroyed_this_interval=0 total_destroyed=0
+[gossip] reputation_entries_total=0
+[leaders] factions_with_leader=3 leader_changes_this_interval=2
+[factions] cliques(size>=2)=3 largest_member_count=5
+[relationships] directed_edges=63 max_affection=100.00
+[resources] available=5 depleted=13 total=18
+[build_sites] count=2
+  site id=29 wood=8/8 complete=true contributors=Dex, Pell, #28
+  site id=30 wood=5/8 complete=false contributors=#28, Wen
+[critical_needs] Dex[hunger]
+========== END DIAGNOSTIC ==========
+[sim 110.9] [birth] Child Sora (parents Aro + Esra) faction_id=19
+[sim 111.6] [gather] Lyse gathered food
+[sim 111.6] [color] Sora: faction 19→-1 d1d1db→d1d1db
+[sim 111.7] [eat] Lyse ate food
+[sim 113.3] [social] Mira ↔ Dex socialize
+[sim 113.6] [social] Veda ↔ Rook socialize
+[sim 113.8] [gather] Rook gathered food
+[sim 114.2] [eat] Rook ate food
+[sim 115.3] [social] Lyse ↔ Toma socialize
+========== SIM DIAGNOSTIC (sim_time=115.38s wall_clock=2.3s frames=6922) ==========
+[agents] data_entries=13 alive=13
+[actions] wander=0 gather=4 eat=0 rest=6 socialize=3 build=0 attack=0 attack_wall=0 other=0
+[combat] melee_hits=0 deaths_combat=0 deaths_natural=1 shelters_completed=1
+[reproduction] births_this_interval=1 total_births=4 population=13
+[aging] elderly_count=0 natural_deaths_this_interval=0 total_natural_deaths=1
+[territory] factions_with_territory=1 total_radius_sum=20.0
+[walls] total_walls=16 destroyed_this_interval=0 total_destroyed=0
+[gossip] reputation_entries_total=0
+[leaders] factions_with_leader=3 leader_changes_this_interval=0
+[factions] cliques(size>=2)=3 largest_member_count=5
+[relationships] directed_edges=71 max_affection=100.00
+[resources] available=4 depleted=14 total=18
+[build_sites] count=2
+  site id=29 wood=8/8 complete=true contributors=Dex, Pell, #28
+  site id=30 wood=5/8 complete=false contributors=#28, Wen
+[critical_needs] Dex[hunger]
+========== END DIAGNOSTIC ==========
+[sim 116.0] [social] Rook ↔ Veda socialize
+[sim 116.2] [social] Toma ↔ Lyse socialize
+[sim 116.6] [social] Sora ↔ Wen socialize
+[sim 116.7] [social] Cael ↔ Veda socialize
+[sim 117.0] [birth] Child Kell (parents Veda + Rook) faction_id=22
+[sim 117.1] [gather] Joren gathered food
+[sim 117.6] [color] Kell: faction 22→-1 d1d1db→d1d1db
+[sim 117.8] [social] Mira ↔ Pell socialize
+[sim 117.8] [eat] Joren ate food
+[sim 118.4] [social] Wen ↔ Sora socialize
+[sim 119.8] [social] Toma ↔ Dex socialize
+========== SIM DIAGNOSTIC (sim_time=120.40s wall_clock=2.4s frames=7223) ==========
+[agents] data_entries=14 alive=14
+[actions] wander=1 gather=10 eat=0 rest=0 socialize=3 build=0 attack=0 attack_wall=0 other=0
+[combat] melee_hits=0 deaths_combat=0 deaths_natural=1 shelters_completed=1
+[reproduction] births_this_interval=1 total_births=5 population=14
+[aging] elderly_count=0 natural_deaths_this_interval=0 total_natural_deaths=1
+[territory] factions_with_territory=1 total_radius_sum=20.0
+[walls] total_walls=16 destroyed_this_interval=0 total_destroyed=0
+[gossip] reputation_entries_total=0
+[leaders] factions_with_leader=3 leader_changes_this_interval=0
+[factions] cliques(size>=2)=3 largest_member_count=5
+[relationships] directed_edges=77 max_affection=100.00
+[resources] available=4 depleted=14 total=18
+[build_sites] count=2
+  site id=29 wood=8/8 complete=true contributors=Dex, Pell, #28
+  site id=30 wood=5/8 complete=false contributors=#28, Wen
+[critical_needs] Dex[hunger]
+========== END DIAGNOSTIC ==========
+[sim 120.7] [color] Cael: faction 22→20 00d95d→d97c00
+[sim 120.7] [color] Toma: faction 22→20 00d95d→d97c00
+[sim 120.7] [color] Veda: faction 22→20 00d95d→d97c00
+[sim 120.7] [color] Wen: faction 22→20 00d95d→d97c00
+[sim 120.7] [color] Rook: faction 22→20 00d95d→d97c00
+[sim 120.7] [color] Mira: faction -1→20 d1d1db→d97c00
+[sim 123.7] [social] Kell ↔ Pell socialize
+[sim 123.9] [gather] Veda gathered food
+[sim 124.0] [eat] Veda ate food
+========== SIM DIAGNOSTIC (sim_time=125.42s wall_clock=2.5s frames=7524) ==========
+[agents] data_entries=14 alive=14
+[actions] wander=0 gather=12 eat=0 rest=2 socialize=0 build=0 attack=0 attack_wall=0 other=0
+[combat] melee_hits=0 deaths_combat=0 deaths_natural=1 shelters_completed=1
+[reproduction] births_this_interval=0 total_births=5 population=14
+[aging] elderly_count=0 natural_deaths_this_interval=0 total_natural_deaths=1
+[territory] factions_with_territory=1 total_radius_sum=20.0
+[walls] total_walls=24 destroyed_this_interval=0 total_destroyed=0
+[gossip] reputation_entries_total=0
+[leaders] factions_with_leader=2 leader_changes_this_interval=2
+[factions] cliques(size>=2)=2 largest_member_count=8
+[relationships] directed_edges=79 max_affection=100.00
+[resources] available=6 depleted=12 total=18
+[build_sites] count=2
+  site id=29 wood=8/8 complete=true contributors=Dex, Pell, #28
+  site id=30 wood=5/8 complete=false contributors=#28, Wen
+[critical_needs] Dex[hunger]
+========== END DIAGNOSTIC ==========
+[sim 127.1] [gather] Aro gathered food
+[sim 127.6] [eat] Aro ate food
+[sim 128.4] [gather] Wen gathered food
+[sim 128.6] [eat] Wen ate food
+[sim 129.1] [social] Esra ↔ Cael socialize
+[sim 129.1] [social] Joren ↔ Wen socialize
+[sim 129.1] [social] Aro ↔ Cael socialize
+[sim 129.7] [color] Dex: faction 20→19 d97c00→0052d9
+[sim 129.7] [color] Pell: faction 20→19 d97c00→0052d9
+[sim 129.7] [color] Cael: faction 20→19 d97c00→0052d9
+[sim 129.7] [color] Toma: faction 20→19 d97c00→0052d9
+[sim 129.7] [color] Veda: faction 20→19 d97c00→0052d9
+[sim 129.7] [color] Wen: faction 20→19 d97c00→0052d9
+[sim 129.7] [color] Rook: faction 20→19 d97c00→0052d9
+[sim 129.7] [color] Mira: faction 20→19 d97c00→0052d9
+========== SIM DIAGNOSTIC (sim_time=130.43s wall_clock=2.6s frames=7825) ==========
+[agents] data_entries=14 alive=14
+[actions] wander=0 gather=0 eat=0 rest=14 socialize=0 build=0 attack=0 attack_wall=0 other=0
+[combat] melee_hits=0 deaths_combat=0 deaths_natural=1 shelters_completed=1
+[reproduction] births_this_interval=0 total_births=5 population=14
+[aging] elderly_count=0 natural_deaths_this_interval=0 total_natural_deaths=1
+[territory] factions_with_territory=1 total_radius_sum=20.0
+[walls] total_walls=32 destroyed_this_interval=0 total_destroyed=0
+[gossip] reputation_entries_total=0
+[leaders] factions_with_leader=1 leader_changes_this_interval=2
+[factions] cliques(size>=2)=1 largest_member_count=11
+[relationships] directed_edges=87 max_affection=100.00
+[resources] available=5 depleted=13 total=18
+[build_sites] count=2
+  site id=29 wood=8/8 complete=true contributors=Dex, Pell, #28
+  site id=30 wood=5/8 complete=false contributors=#28, Wen
+[critical_needs] Dex[hunger]
+========== END DIAGNOSTIC ==========
+[sim 131.1] [birth] Child Nim (parents Dex + Pell) faction_id=19
+[sim 131.2] [social] Mira ↔ Pell socialize
+[sim 132.7] [color] Nim: faction 19→-1 d1d1db→d1d1db
+[sim 133.7] [social] Aro ↔ Cael socialize
+[sim 134.4] [gather] Nim gathered wood
+========== SIM DIAGNOSTIC (sim_time=135.45s wall_clock=2.7s frames=8126) ==========
+[agents] data_entries=15 alive=15
+[actions] wander=0 gather=13 eat=0 rest=0 socialize=1 build=1 attack=0 attack_wall=0 other=0
+[combat] melee_hits=0 deaths_combat=0 deaths_natural=1 shelters_completed=1
+[reproduction] births_this_interval=1 total_births=6 population=15
+[aging] elderly_count=2 natural_deaths_this_interval=0 total_natural_deaths=1
+[territory] factions_with_territory=1 total_radius_sum=20.0
+[walls] total_walls=32 destroyed_this_interval=0 total_destroyed=0
+[gossip] reputation_entries_total=0
+[leaders] factions_with_leader=1 leader_changes_this_interval=0
+[factions] cliques(size>=2)=1 largest_member_count=11
+[relationships] directed_edges=89 max_affection=100.00
+[resources] available=8 depleted=10 total=18
+[build_sites] count=2
+  site id=29 wood=8/8 complete=true contributors=Dex, Pell, #28
+  site id=30 wood=5/8 complete=false contributors=#28, Wen
+[critical_needs] Dex[hunger]
+========== END DIAGNOSTIC ==========
+[sim 137.0] [build] Nim contributed wood (6/8) site=30
+[sim 138.6] [gather] Joren gathered food
+[sim 139.0] [eat] Joren ate food
+[sim 139.1] [gather] Nim gathered wood
+========== SIM DIAGNOSTIC (sim_time=140.47s wall_clock=2.8s frames=8427) ==========
+[agents] data_entries=15 alive=15
+[actions] wander=0 gather=12 eat=0 rest=0 socialize=2 build=1 attack=0 attack_wall=0 other=0
+[combat] melee_hits=0 deaths_combat=0 deaths_natural=1 shelters_completed=1
+[reproduction] births_this_interval=0 total_births=6 population=15
+[aging] elderly_count=3 natural_deaths_this_interval=0 total_natural_deaths=1
+[territory] factions_with_territory=1 total_radius_sum=20.0
+[walls] total_walls=32 destroyed_this_interval=0 total_destroyed=0
+[gossip] reputation_entries_total=0
+[leaders] factions_with_leader=1 leader_changes_this_interval=0
+[factions] cliques(size>=2)=1 largest_member_count=11
+[relationships] directed_edges=92 max_affection=100.00
+[resources] available=9 depleted=9 total=18
+[build_sites] count=2
+  site id=29 wood=8/8 complete=true contributors=Dex, Pell, #28
+  site id=30 wood=6/8 complete=false contributors=#28, Wen, Nim
+[critical_needs] Dex[hunger], Pell[hunger]
+========== END DIAGNOSTIC ==========
+[sim 140.8] [build] Nim contributed wood (7/8) site=30
+[sim 140.9] [gather] Wen gathered wood
+[sim 141.1] [social] Joren ↔ Mira socialize
+[sim 141.2] [birth] Child Joren-0 (parents Aro + Esra) faction_id=19
+[sim 141.8] [color] Joren-0: faction 19→-1 d1d1db→d1d1db
+[sim 142.0] [gather] Sora gathered food
+[sim 142.4] [gather] Cael gathered food
+[sim 142.4] [eat] Sora ate food
+[sim 142.6] [eat] Cael ate food
+[sim 143.0] [social] Veda ↔ Rook socialize
+[sim 143.3] [social] Wen ↔ Sora socialize
+[sim 144.5] [death] Dex died (starvation)
+[sim 144.7] [gather] Nim gathered wood
+[sim 144.8] [faction] clique fid=21 members=[21, 39] color=0052d9 inherit=19
+[sim 144.8] [color] Pell: faction 19→21 0052d9→0052d9
+[sim 144.8] [color] Mira: faction 19→21 0052d9→0052d9
+[sim 145.0] [social] Joren-0 ↔ Aro socialize
+[sim 145.4] [gather] Aro gathered food
+========== SIM DIAGNOSTIC (sim_time=145.48s wall_clock=2.9s frames=8728) ==========
+[agents] data_entries=16 alive=15
+[actions] wander=0 gather=11 eat=0 rest=2 socialize=0 build=2 attack=0 attack_wall=0 other=0
+[combat] melee_hits=0 deaths_combat=0 deaths_natural=2 shelters_completed=1
+[reproduction] births_this_interval=1 total_births=7 population=15
+[aging] elderly_count=4 natural_deaths_this_interval=1 total_natural_deaths=2
+[territory] factions_with_territory=1 total_radius_sum=20.0
+[walls] total_walls=32 destroyed_this_interval=0 total_destroyed=0
+[gossip] reputation_entries_total=0
+[leaders] factions_with_leader=2 leader_changes_this_interval=1
+[factions] cliques(size>=2)=2 largest_member_count=8
+[relationships] directed_edges=90 max_affection=100.00
+[resources] available=6 depleted=12 total=18
+[build_sites] count=2
+  site id=29 wood=8/8 complete=true contributors=Dex, Pell, #28
+  site id=30 wood=7/8 complete=false contributors=#28, Wen, Nim
+[critical_needs] Pell[hunger]
+========== END DIAGNOSTIC ==========
+[sim 145.7] [eat] Aro ate food
+[sim 147.2] [birth] Child Aro-0 (parents Veda + Rook) faction_id=19
+[sim 147.2] [gather] Lyse gathered food
+[sim 147.3] [eat] Lyse ate food
+[sim 147.8] [color] Aro-0: faction 19→-1 d1d1db→d1d1db
+[sim 147.8] [social] Aro ↔ Cael socialize
+[sim 148.3] [build] Nim contributed wood (8/8) site=30
+Shelter 30 completed by Wen, Nim
+[sim 148.3] [build] Shelter complete site=30: Wen, Nim
+[sim 148.7] [social] Sora ↔ Joren-0 socialize
+[sim 149.3] [social] Lyse ↔ Joren socialize
+[sim 149.8] [gather] Rook gathered food
+[sim 150.4] [eat] Rook ate food
+========== SIM DIAGNOSTIC (sim_time=150.50s wall_clock=3.1s frames=9029) ==========
+[agents] data_entries=17 alive=16
+[actions] wander=0 gather=9 eat=1 rest=2 socialize=3 build=1 attack=0 attack_wall=0 other=0
+[combat] melee_hits=0 deaths_combat=0 deaths_natural=2 shelters_completed=2
+[reproduction] births_this_interval=1 total_births=8 population=16
+[aging] elderly_count=4 natural_deaths_this_interval=0 total_natural_deaths=2
+[territory] factions_with_territory=1 total_radius_sum=20.0
+[walls] total_walls=32 destroyed_this_interval=0 total_destroyed=0
+[gossip] reputation_entries_total=0
+[leaders] factions_with_leader=2 leader_changes_this_interval=0
+[factions] cliques(size>=2)=2 largest_member_count=8
+[relationships] directed_edges=98 max_affection=100.00
+[resources] available=5 depleted=13 total=18
+[build_sites] count=3
+  site id=29 wood=8/8 complete=true contributors=Dex, Pell, #28
+  site id=30 wood=8/8 complete=true contributors=#28, Wen, Nim
+  site id=71 wood=0/8 complete=false contributors=
+[critical_needs] Pell[hunger]
+========== END DIAGNOSTIC ==========
+[sim 150.8] [build] Wen contributed wood (1/8) site=71
+[sim 151.0] [gather] Kell gathered food
+[sim 151.1] [social] Rook ↔ Mira socialize
+[sim 151.1] [eat] Kell ate food
+[sim 151.4] [gather] Joren-0 gathered food
+[sim 151.5] [eat] Joren-0 ate food
+[sim 151.9] [social] Lyse ↔ Esra socialize
+[sim 152.4] [social] Aro ↔ Sora socialize
+[sim 152.9] [social] Aro-0 ↔ Lyse socialize
+[sim 153.1] [social] Kell ↔ Pell socialize
+[sim 153.2] [gather] Mira gathered food
+[sim 153.2] [eat] Mira ate food
+[sim 154.4] [social] Joren-0 ↔ Cael socialize
+========== SIM DIAGNOSTIC (sim_time=155.52s wall_clock=3.2s frames=9330) ==========
+[agents] data_entries=16 alive=16
+[actions] wander=0 gather=13 eat=0 rest=1 socialize=2 build=0 attack=0 attack_wall=0 other=0
+[combat] melee_hits=0 deaths_combat=0 deaths_natural=2 shelters_completed=2
+[reproduction] births_this_interval=0 total_births=8 population=16
+[aging] elderly_count=6 natural_deaths_this_interval=0 total_natural_deaths=2
+[territory] factions_with_territory=2 total_radius_sum=40.0
+[walls] total_walls=32 destroyed_this_interval=0 total_destroyed=0
+[gossip] reputation_entries_total=0
+[leaders] factions_with_leader=2 leader_changes_this_interval=0
+[factions] cliques(size>=2)=2 largest_member_count=8
+[relationships] directed_edges=100 max_affection=100.00
+[resources] available=3 depleted=15 total=18
+[build_sites] count=3
+  site id=29 wood=8/8 complete=true contributors=#20, Pell, #28
+  site id=30 wood=8/8 complete=true contributors=#28, Wen, Nim
+  site id=71 wood=1/8 complete=false contributors=Wen
+[critical_needs] Pell[hunger], Toma[hunger], Esra[hunger]
+========== END DIAGNOSTIC ==========
+[sim 157.7] [social] Kell ↔ Veda socialize
+[sim 158.1] [gather] Wen gathered wood
+[sim 158.4] [gather] Nim gathered food
+[sim 158.5] [eat] Nim ate food
+[sim 160.0] [social] Nim ↔ Sora socialize
+[sim 160.2] [social] Kell ↔ Pell socialize
+========== SIM DIAGNOSTIC (sim_time=160.53s wall_clock=3.3s frames=9631) ==========
+[agents] data_entries=16 alive=16
+[actions] wander=0 gather=13 eat=0 rest=1 socialize=2 build=0 attack=0 attack_wall=0 other=0
+[combat] melee_hits=0 deaths_combat=0 deaths_natural=2 shelters_completed=2
+[reproduction] births_this_interval=0 total_births=8 population=16
+[aging] elderly_count=7 natural_deaths_this_interval=0 total_natural_deaths=2
+[territory] factions_with_territory=2 total_radius_sum=40.0
+[walls] total_walls=40 destroyed_this_interval=0 total_destroyed=0
+[gossip] reputation_entries_total=0
+[leaders] factions_with_leader=2 leader_changes_this_interval=0
+[factions] cliques(size>=2)=2 largest_member_count=8
+[relationships] directed_edges=104 max_affection=100.00
+[resources] available=3 depleted=15 total=18
+[build_sites] count=3
+  site id=29 wood=8/8 complete=true contributors=#20, Pell, #28
+  site id=30 wood=8/8 complete=true contributors=#28, Wen, Nim
+  site id=71 wood=1/8 complete=false contributors=Wen
+[critical_needs] Pell[hunger], Toma[hunger], Esra[hunger], Veda[hunger]
+========== END DIAGNOSTIC ==========
+[sim 162.9] [color] Kell: faction -1→21 d1d1db→0052d9
+[sim 163.0] [gather] Sora gathered food
+[sim 163.1] [eat] Sora ate food
+[sim 163.6] [social] Nim ↔ Joren-0 socialize
+[sim 164.6] [social] Mira ↔ Kell socialize
+========== SIM DIAGNOSTIC (sim_time=165.55s wall_clock=3.4s frames=9932) ==========
+[agents] data_entries=16 alive=16
+[actions] wander=0 gather=10 eat=0 rest=2 socialize=4 build=0 attack=0 attack_wall=0 other=0
+[combat] melee_hits=0 deaths_combat=0 deaths_natural=2 shelters_completed=2
+[reproduction] births_this_interval=0 total_births=8 population=16
+[aging] elderly_count=7 natural_deaths_this_interval=0 total_natural_deaths=2
+[territory] factions_with_territory=2 total_radius_sum=40.0
+[walls] total_walls=48 destroyed_this_interval=0 total_destroyed=0
+[gossip] reputation_entries_total=0
+[leaders] factions_with_leader=2 leader_changes_this_interval=0
+[factions] cliques(size>=2)=2 largest_member_count=8
+[relationships] directed_edges=110 max_affection=100.00
+[resources] available=3 depleted=15 total=18
+[build_sites] count=3
+  site id=29 wood=8/8 complete=true contributors=#20, Pell, #28
+  site id=30 wood=8/8 complete=true contributors=#28, Wen, Nim
+  site id=71 wood=1/8 complete=false contributors=Wen
+[critical_needs] Pell[hunger], Toma[hunger], Esra[hunger], Veda[hunger]
+========== END DIAGNOSTIC ==========
+[sim 168.3] [social] Sora ↔ Nim socialize
+[sim 168.3] [social] Nim ↔ Sora socialize
+[sim 168.9] [social] Wen ↔ Mira socialize
+========== SIM DIAGNOSTIC (sim_time=170.57s wall_clock=3.5s frames=10233) ==========
+[agents] data_entries=16 alive=16
+[actions] wander=0 gather=14 eat=0 rest=0 socialize=2 build=0 attack=0 attack_wall=0 other=0
+[combat] melee_hits=0 deaths_combat=0 deaths_natural=2 shelters_completed=2
+[reproduction] births_this_interval=0 total_births=8 population=16
+[aging] elderly_count=8 natural_deaths_this_interval=0 total_natural_deaths=2
+[territory] factions_with_territory=2 total_radius_sum=40.0
+[walls] total_walls=48 destroyed_this_interval=0 total_destroyed=0
+[gossip] reputation_entries_total=0
+[leaders] factions_with_leader=2 leader_changes_this_interval=0
+[factions] cliques(size>=2)=2 largest_member_count=8
+[relationships] directed_edges=112 max_affection=100.00
+[resources] available=5 depleted=13 total=18
+[build_sites] count=3
+  site id=29 wood=8/8 complete=true contributors=#20, Pell, #28
+  site id=30 wood=8/8 complete=true contributors=#28, Wen, Nim
+  site id=71 wood=1/8 complete=false contributors=Wen
+[critical_needs] Pell[hunger], Toma[hunger], Esra[hunger, social], Veda[hunger], Wen[hunger]
+========== END DIAGNOSTIC ==========
+[sim 171.4] [birth] Child Toma-0 (parents Aro + Esra) faction_id=19
+[sim 171.9] [social] Wen ↔ Pell socialize
+[sim 172.0] [color] Toma-0: faction 19→-1 d1d1db→d1d1db
+[sim 173.3] [gather] Kell gathered food
+[sim 173.8] [eat] Kell ate food
+[sim 174.0] [social] Veda ↔ Pell socialize
+[sim 174.3] [social] Mira ↔ Kell socialize
+[sim 174.5] [gather] Veda gathered food
+[sim 174.5] [death] Pell died (starvation)
+[sim 174.6] [eat] Veda ate food
+[sim 174.8] [gather] Lyse gathered food
+[sim 174.9] [social] Wen ↔ Esra socialize
+[sim 175.0] [color] Mira: faction 21→-1 0052d9→d1d1db
+[sim 175.0] [color] Kell: faction 21→-1 0052d9→d1d1db
+[sim 175.2] [eat] Lyse ate food
+[sim 175.3] [gather] Joren-0 gathered food
+[sim 175.5] [social] Sora ↔ Toma-0 socialize
+[sim 175.5] [social] Toma-0 ↔ Sora socialize
+========== SIM DIAGNOSTIC (sim_time=175.58s wall_clock=3.7s frames=10534) ==========
+[agents] data_entries=17 alive=16
+[actions] wander=0 gather=10 eat=1 rest=2 socialize=3 build=0 attack=0 attack_wall=0 other=0
+[combat] melee_hits=0 deaths_combat=0 deaths_natural=3 shelters_completed=2
+[reproduction] births_this_interval=1 total_births=9 population=16
+[aging] elderly_count=7 natural_deaths_this_interval=1 total_natural_deaths=3
+[territory] factions_with_territory=1 total_radius_sum=20.0
+[walls] total_walls=48 destroyed_this_interval=0 total_destroyed=0
+[gossip] reputation_entries_total=0
+[leaders] factions_with_leader=1 leader_changes_this_interval=1
+[factions] cliques(size>=2)=1 largest_member_count=8
+[relationships] directed_edges=114 max_affection=100.00
+[resources] available=6 depleted=12 total=18
+[build_sites] count=3
+  site id=29 wood=8/8 complete=true contributors=#20, Pell, #28
+  site id=30 wood=8/8 complete=true contributors=#28, Wen, Nim
+  site id=71 wood=1/8 complete=false contributors=Wen
+[critical_needs] Toma[hunger], Esra[hunger], Wen[hunger]
+========== END DIAGNOSTIC ==========
+[sim 175.8] [eat] Joren-0 ate food
+[sim 176.6] [social] Lyse ↔ Kell socialize
+[sim 176.7] [social] Kell ↔ Lyse socialize
+[sim 177.5] [birth] Child Lyse-0 (parents Veda + Rook) faction_id=19
+[sim 178.0] [color] Lyse-0: faction 19→-1 d1d1db→d1d1db
+[sim 178.1] [gather] Nim gathered food
+[sim 178.1] [eat] Nim ate food
+[sim 180.1] [social] Veda ↔ Aro socialize
+========== SIM DIAGNOSTIC (sim_time=180.60s wall_clock=3.8s frames=10835) ==========
+[agents] data_entries=18 alive=17
+[actions] wander=0 gather=11 eat=0 rest=1 socialize=5 build=0 attack=0 attack_wall=0 other=0
+[combat] melee_hits=0 deaths_combat=0 deaths_natural=3 shelters_completed=2
+[reproduction] births_this_interval=1 total_births=10 population=17
+[aging] elderly_count=7 natural_deaths_this_interval=0 total_natural_deaths=3
+[territory] factions_with_territory=1 total_radius_sum=20.0
+[walls] total_walls=48 destroyed_this_interval=0 total_destroyed=0
+[gossip] reputation_entries_total=0
+[leaders] factions_with_leader=1 leader_changes_this_interval=0
+[factions] cliques(size>=2)=1 largest_member_count=8
+[relationships] directed_edges=118 max_affection=100.00
+[resources] available=7 depleted=11 total=18
+[build_sites] count=3
+  site id=29 wood=8/8 complete=true contributors=#20, Pell, #28
+  site id=30 wood=8/8 complete=true contributors=#28, Wen, Nim
+  site id=71 wood=1/8 complete=false contributors=Wen
+[critical_needs] Cael[hunger], Toma[hunger], Esra[hunger, social], Wen[hunger]
+========== END DIAGNOSTIC ==========
+[sim 181.0] [social] Lyse-0 ↔ Aro socialize
+[sim 181.1] [social] Nim ↔ Sora socialize
+[sim 181.2] [social] Lyse ↔ Kell socialize
+[sim 183.4] [gather] Mira gathered food
+[sim 183.7] [social] Nim ↔ Rook socialize
+[sim 183.7] [eat] Mira ate food
+[sim 184.0] [gather] Lyse-0 gathered food
+[sim 184.0] [faction] clique fid=49 members=[49, 51] color=00d96a inherit=new
+[sim 184.0] [color] Lyse: faction -1→49 d1d1db→00d96a
+[sim 184.0] [color] Kell: faction -1→49 d1d1db→00d96a
+[sim 184.2] [eat] Lyse-0 ate food
+[sim 184.2] [build] Wen contributed wood (2/8) site=71
+[sim 185.0] [social] Lyse ↔ Kell socialize
+========== SIM DIAGNOSTIC (sim_time=185.62s wall_clock=3.9s frames=11136) ==========
+[agents] data_entries=17 alive=17
+[actions] wander=0 gather=11 eat=0 rest=2 socialize=4 build=0 attack=0 attack_wall=0 other=0
+[combat] melee_hits=0 deaths_combat=0 deaths_natural=3 shelters_completed=2
+[reproduction] births_this_interval=0 total_births=10 population=17
+[aging] elderly_count=7 natural_deaths_this_interval=0 total_natural_deaths=3
+[territory] factions_with_territory=1 total_radius_sum=20.0
+[walls] total_walls=48 destroyed_this_interval=0 total_destroyed=0
+[gossip] reputation_entries_total=0
+[leaders] factions_with_leader=2 leader_changes_this_interval=2
+[factions] cliques(size>=2)=2 largest_member_count=8
+[relationships] directed_edges=116 max_affection=100.00
+[resources] available=8 depleted=10 total=18
+[build_sites] count=3
+  site id=29 wood=8/8 complete=true contributors=#20, #21, #28
+  site id=30 wood=8/8 complete=true contributors=#28, Wen, Nim
+  site id=71 wood=2/8 complete=false contributors=Wen
+[critical_needs] Cael[hunger], Toma[hunger], Esra[hunger, social], Wen[hunger]
+========== END DIAGNOSTIC ==========
+[sim 185.8] [social] Joren-0 ↔ Lyse-0 socialize
+[sim 186.1] [gather] Wen gathered wood
+[sim 186.3] [social] Nim ↔ Rook socialize
+[sim 187.0] [gather] Toma-0 gathered food
+[sim 187.2] [social] Mira ↔ Toma socialize
+[sim 187.4] [eat] Toma-0 ate food
+[sim 187.8] [death] Cael died (old_age)
+[sim 187.8] [social] Veda ↔ Aro socialize
+[sim 188.0] [gather] Sora gathered food
+[sim 188.4] [death] Esra died (starvation)
+[sim 188.4] [eat] Sora ate food
+[sim 188.5] [social] Aro-0 ↔ Veda socialize
+[sim 188.9] [death] Toma died (starvation)
+[sim 190.2] [social] Joren-0 ↔ Lyse-0 socialize
+========== SIM DIAGNOSTIC (sim_time=190.63s wall_clock=4.0s frames=11437) ==========
+[agents] data_entries=17 alive=14
+[actions] wander=0 gather=6 eat=0 rest=6 socialize=2 build=0 attack=0 attack_wall=0 other=0
+[combat] melee_hits=0 deaths_combat=0 deaths_natural=6 shelters_completed=2
+[reproduction] births_this_interval=0 total_births=10 population=14
+[aging] elderly_count=4 natural_deaths_this_interval=3 total_natural_deaths=6
+[territory] factions_with_territory=1 total_radius_sum=20.0
+[walls] total_walls=56 destroyed_this_interval=0 total_destroyed=0
+[gossip] reputation_entries_total=0
+[leaders] factions_with_leader=2 leader_changes_this_interval=1
+[factions] cliques(size>=2)=2 largest_member_count=5
+[relationships] directed_edges=102 max_affection=100.00
+[resources] available=7 depleted=11 total=18
+[build_sites] count=3
+  site id=29 wood=8/8 complete=true contributors=#20, #21, #28
+  site id=30 wood=8/8 complete=true contributors=#28, Wen, Nim
+  site id=71 wood=2/8 complete=false contributors=Wen
+[critical_needs] Wen[hunger], Rook[hunger, social], Joren[hunger]
+========== END DIAGNOSTIC ==========
+[sim 191.0] [social] Mira ↔ Aro socialize
+[sim 191.5] [social] Toma-0 ↔ Sora socialize
+[sim 191.8] [gather] Nim gathered food
+[sim 192.0] [eat] Nim ate food
+[sim 193.1] [faction] clique fid=50 members=[50, 88] color=b900d9 inherit=new
+[sim 193.1] [color] Sora: faction -1→50 d1d1db→b900d9
+[sim 193.1] [color] Toma-0: faction -1→50 d1d1db→b900d9
+[sim 193.6] [gather] Lyse-0 gathered food
+[sim 194.0] [eat] Lyse-0 ate food
+[sim 194.1] [social] Joren-0 ↔ Lyse-0 socialize
+[sim 194.6] [social] Nim ↔ Sora socialize
+[sim 195.1] [social] Sora ↔ Nim socialize
+========== SIM DIAGNOSTIC (sim_time=195.65s wall_clock=4.1s frames=11738) ==========
+[agents] data_entries=17 alive=14
+[actions] wander=0 gather=9 eat=0 rest=3 socialize=2 build=0 attack=0 attack_wall=0 other=0
+[combat] melee_hits=0 deaths_combat=0 deaths_natural=6 shelters_completed=2
+[reproduction] births_this_interval=0 total_births=10 population=14
+[aging] elderly_count=4 natural_deaths_this_interval=0 total_natural_deaths=6
+[territory] factions_with_territory=1 total_radius_sum=20.0
+[walls] total_walls=56 destroyed_this_interval=0 total_destroyed=0
+[gossip] reputation_entries_total=0
+[leaders] factions_with_leader=3 leader_changes_this_interval=1
+[factions] cliques(size>=2)=3 largest_member_count=5
+[relationships] directed_edges=110 max_affection=100.00
+[resources] available=6 depleted=12 total=18
+[build_sites] count=3
+  site id=29 wood=8/8 complete=true contributors=#20, #21, #28
+  site id=30 wood=8/8 complete=true contributors=#28, Wen, Nim
+  site id=71 wood=2/8 complete=false contributors=Wen
+[critical_needs] Wen[hunger], Rook[hunger], Joren[hunger]
+========== END DIAGNOSTIC ==========
+[sim 196.0] [social] Mira ↔ Veda socialize
+[sim 196.1] [color] Nim: faction -1→50 d1d1db→b900d9
+[sim 196.1] [social] Wen ↔ Joren-0 socialize
+[sim 197.3] [gather] Lyse-0 gathered wood
+[sim 198.1] [social] Wen ↔ Lyse-0 socialize
+[sim 198.6] [gather] Joren-0 gathered food
+[sim 199.0] [eat] Joren-0 ate food
+[sim 199.6] [social] Kell ↔ Aro-0 socialize
+[sim 200.2] [social] Veda ↔ Aro socialize
+========== SIM DIAGNOSTIC (sim_time=200.67s wall_clock=4.3s frames=12039) ==========
+[agents] data_entries=14 alive=14
+[actions] wander=0 gather=0 eat=0 rest=10 socialize=3 build=1 attack=0 attack_wall=0 other=0
+[combat] melee_hits=0 deaths_combat=0 deaths_natural=6 shelters_completed=2
+[reproduction] births_this_interval=0 total_births=10 population=14
+[aging] elderly_count=4 natural_deaths_this_interval=0 total_natural_deaths=6
+[territory] factions_with_territory=2 total_radius_sum=40.0
+[walls] total_walls=64 destroyed_this_interval=0 total_destroyed=0
+[gossip] reputation_entries_total=0
+[leaders] factions_with_leader=3 leader_changes_this_interval=0
+[factions] cliques(size>=2)=3 largest_member_count=5
+[relationships] directed_edges=96 max_affection=100.00
+[resources] available=4 depleted=14 total=18
+[build_sites] count=3
+  site id=29 wood=8/8 complete=true contributors=#20, #21, #28
+  site id=30 wood=8/8 complete=true contributors=#28, Wen, Nim
+  site id=71 wood=2/8 complete=false contributors=Wen
+[critical_needs] Aro[hunger], Wen[hunger], Rook[hunger], Joren[hunger], Aro-0[hunger]
+========== END DIAGNOSTIC ==========
+[sim 200.7] [social] Toma-0 ↔ Rook socialize
+[sim 201.1] [social] Mira ↔ Joren socialize
+[sim 201.4] [death] Wen died (starvation)
+[sim 202.0] [social] Rook ↔ Toma-0 socialize
+[sim 202.1] [color] Mira: faction -1→19 d1d1db→0052d9
+[sim 202.1] [color] Aro-0: faction -1→49 d1d1db→00d96a
+[sim 202.9] [build] Lyse-0 contributed wood (3/8) site=71
+[sim 203.6] [social] Lyse ↔ Aro-0 socialize
+========== SIM DIAGNOSTIC (sim_time=205.68s wall_clock=4.4s frames=12340) ==========
+[agents] data_entries=14 alive=13
+[actions] wander=0 gather=12 eat=0 rest=0 socialize=1 build=0 attack=0 attack_wall=0 other=0
+[combat] melee_hits=0 deaths_combat=0 deaths_natural=7 shelters_completed=2
+[reproduction] births_this_interval=0 total_births=10 population=13
+[aging] elderly_count=3 natural_deaths_this_interval=1 total_natural_deaths=7
+[territory] factions_with_territory=1 total_radius_sum=20.0
+[walls] total_walls=64 destroyed_this_interval=0 total_destroyed=0
+[gossip] reputation_entries_total=0
+[leaders] factions_with_leader=3 leader_changes_this_interval=0
+[factions] cliques(size>=2)=3 largest_member_count=5
+[relationships] directed_edges=86 max_affection=100.00
+[resources] available=8 depleted=10 total=18
+[build_sites] count=3
+  site id=29 wood=8/8 complete=true contributors=#20, #21, #28
+  site id=30 wood=8/8 complete=true contributors=#28, Wen, Nim
+  site id=71 wood=3/8 complete=false contributors=Wen, Lyse-0
+[critical_needs] Aro[hunger], Veda[hunger], Rook[hunger], Joren[hunger], Aro-0[hunger]
+========== END DIAGNOSTIC ==========
+[sim 206.2] [gather] Mira gathered food
+[sim 206.5] [eat] Mira ate food
+[sim 207.3] [gather] Nim gathered food
+[sim 207.5] [eat] Nim ate food
+[sim 207.7] [birth] Child Joren-1 (parents Veda + Rook) faction_id=19
+[sim 208.2] [color] Joren-1: faction 19→-1 d1d1db→d1d1db
+[sim 208.9] [social] Joren-0 ↔ Aro-0 socialize
+[sim 209.3] [gather] Kell gathered food
+[sim 209.4] [gather] Lyse-0 gathered wood
+[sim 209.4] [eat] Kell ate food
+[sim 209.7] [gather] Nim gathered wood
+[sim 210.4] [gather] Sora gathered food
+[sim 210.6] [eat] Sora ate food
+========== SIM DIAGNOSTIC (sim_time=210.70s wall_clock=4.5s frames=12641) ==========
+[agents] data_entries=15 alive=14
+[actions] wander=1 gather=9 eat=1 rest=1 socialize=0 build=2 attack=0 attack_wall=0 other=0
+[combat] melee_hits=0 deaths_combat=0 deaths_natural=7 shelters_completed=2
+[reproduction] births_this_interval=1 total_births=11 population=14
+[aging] elderly_count=4 natural_deaths_this_interval=0 total_natural_deaths=7
+[territory] factions_with_territory=1 total_radius_sum=20.0
+[walls] total_walls=64 destroyed_this_interval=0 total_destroyed=0
+[gossip] reputation_entries_total=0
+[leaders] factions_with_leader=3 leader_changes_this_interval=0
+[factions] cliques(size>=2)=3 largest_member_count=5
+[relationships] directed_edges=86 max_affection=100.00
+[resources] available=3 depleted=15 total=18
+[build_sites] count=3
+  site id=29 wood=8/8 complete=true contributors=#20, #21, #28
+  site id=30 wood=8/8 complete=true contributors=#28, Wen, Nim
+  site id=71 wood=3/8 complete=false contributors=Wen, Lyse-0
+[critical_needs] Aro[hunger], Veda[hunger], Rook[hunger], Joren[hunger], Aro-0[hunger]
+========== END DIAGNOSTIC ==========
+[sim 211.1] [social] Joren-1 ↔ Joren socialize
+[sim 212.1] [social] Sora ↔ Nim socialize
+[sim 213.9] [social] Joren-0 ↔ Kell socialize
+[sim 215.2] [build] Lyse-0 contributed wood (4/8) site=71
+[sim 215.2] [social] Sora ↔ Joren-1 socialize
+[sim 215.5] [gather] Aro-0 gathered food
+========== SIM DIAGNOSTIC (sim_time=215.72s wall_clock=4.7s frames=12942) ==========
+[agents] data_entries=14 alive=14
+[actions] wander=0 gather=11 eat=0 rest=1 socialize=1 build=1 attack=0 attack_wall=0 other=0
+[combat] melee_hits=0 deaths_combat=0 deaths_natural=7 shelters_completed=2
+[reproduction] births_this_interval=0 total_births=11 population=14
+[aging] elderly_count=4 natural_deaths_this_interval=0 total_natural_deaths=7
+[territory] factions_with_territory=1 total_radius_sum=20.0
+[walls] total_walls=64 destroyed_this_interval=0 total_destroyed=0
+[gossip] reputation_entries_total=0
+[leaders] factions_with_leader=3 leader_changes_this_interval=0
+[factions] cliques(size>=2)=3 largest_member_count=5
+[relationships] directed_edges=86 max_affection=100.00
+[resources] available=4 depleted=14 total=18
+[build_sites] count=3
+  site id=29 wood=8/8 complete=true contributors=#20, #21, #28
+  site id=30 wood=8/8 complete=true contributors=#28, #26, Nim
+  site id=71 wood=4/8 complete=false contributors=#26, Lyse-0
+[critical_needs] Aro[hunger], Veda[hunger], Rook[hunger], Joren[hunger], Aro-0[hunger]
+========== END DIAGNOSTIC ==========
+[sim 215.9] [eat] Aro-0 ate food
+[sim 216.8] [build] Nim contributed wood (5/8) site=71
+[sim 217.0] [gather] Lyse-0 gathered wood
+[sim 218.0] [build] Lyse-0 contributed wood (6/8) site=71
+[sim 218.6] [death] Aro died (old_age)
+[sim 220.2] [faction] clique fid=25 members=[25, 27] color=0052d9 inherit=19
+[sim 220.2] [faction] clique fid=39 members=[39, 40] color=0052d9 inherit=19
+[sim 220.2] [color] Veda: faction 19→25 0052d9→0052d9
+[sim 220.2] [color] Rook: faction 19→25 0052d9→0052d9
+[sim 220.2] [color] Mira: faction 19→39 0052d9→0052d9
+[sim 220.2] [color] Joren: faction 19→39 0052d9→0052d9
+[sim 220.6] [gather] Joren-1 gathered food
+[sim 220.6] [eat] Joren-1 ate food
+========== SIM DIAGNOSTIC (sim_time=220.73s wall_clock=4.8s frames=13243) ==========
+[agents] data_entries=14 alive=13
+[actions] wander=0 gather=10 eat=1 rest=2 socialize=0 build=0 attack=0 attack_wall=0 other=0
+[combat] melee_hits=0 deaths_combat=0 deaths_natural=8 shelters_completed=2
+[reproduction] births_this_interval=0 total_births=11 population=13
+[aging] elderly_count=3 natural_deaths_this_interval=1 total_natural_deaths=8
+[territory] factions_with_territory=1 total_radius_sum=20.0
+[walls] total_walls=64 destroyed_this_interval=0 total_destroyed=0
+[gossip] reputation_entries_total=0
+[leaders] factions_with_leader=4 leader_changes_this_interval=3
+[factions] cliques(size>=2)=4 largest_member_count=3
+[relationships] directed_edges=79 max_affection=100.00
+[resources] available=5 depleted=13 total=18
+[build_sites] count=3
+  site id=29 wood=8/8 complete=true contributors=#20, #21, #28
+  site id=30 wood=8/8 complete=true contributors=#28, #26, Nim
+  site id=71 wood=6/8 complete=false contributors=#26, Lyse-0, Nim
+[critical_needs] Veda[hunger], Rook[hunger], Joren[hunger]
+========== END DIAGNOSTIC ==========
+[sim 221.6] [gather] Joren gathered food
+[sim 221.7] [eat] Joren ate food
+[sim 222.0] [social] Mira ↔ Aro-0 socialize
+[sim 223.9] [gather] Lyse gathered food
+[sim 223.9] [gather] Nim gathered wood
+[sim 224.1] [death] Rook died (old_age)
+[sim 224.3] [social] Joren-1 ↔ Veda socialize
+[sim 224.3] [eat] Lyse ate food
+[sim 224.9] [social] Kell ↔ Joren-0 socialize
+[sim 225.1] [gather] Joren-0 gathered food
+[sim 225.4] [eat] Joren-0 ate food
+========== SIM DIAGNOSTIC (sim_time=225.75s wall_clock=4.9s frames=13544) ==========
+[agents] data_entries=14 alive=12
+[actions] wander=0 gather=8 eat=1 rest=3 socialize=0 build=0 attack=0 attack_wall=0 other=0
+[combat] melee_hits=0 deaths_combat=0 deaths_natural=9 shelters_completed=2
+[reproduction] births_this_interval=0 total_births=11 population=12
+[aging] elderly_count=2 natural_deaths_this_interval=1 total_natural_deaths=9
+[territory] factions_with_territory=1 total_radius_sum=20.0
+[walls] total_walls=64 destroyed_this_interval=0 total_destroyed=0
+[gossip] reputation_entries_total=0
+[leaders] factions_with_leader=4 leader_changes_this_interval=0
+[factions] cliques(size>=2)=3 largest_member_count=3
+[relationships] directed_edges=78 max_affection=100.00
+[resources] available=3 depleted=15 total=18
+[build_sites] count=3
+  site id=29 wood=8/8 complete=true contributors=#20, #21, #28
+  site id=30 wood=8/8 complete=true contributors=#28, #26, Nim
+  site id=71 wood=6/8 complete=false contributors=#26, Lyse-0, Nim
+[critical_needs] Veda[hunger]
+========== END DIAGNOSTIC ==========
+[sim 226.3] [color] Veda: faction 25→-1 0052d9→d1d1db
+[sim 227.3] [gather] Sora gathered food
+[sim 227.7] [eat] Sora ate food
+[sim 227.8] [social] Joren-0 ↔ Lyse socialize
+[sim 228.8] [social] Veda ↔ Kell socialize
+[sim 229.7] [gather] Lyse-0 gathered wood
+========== SIM DIAGNOSTIC (sim_time=230.77s wall_clock=5.1s frames=13845) ==========
+[agents] data_entries=13 alive=12
+[actions] wander=0 gather=6 eat=0 rest=3 socialize=2 build=1 attack=0 attack_wall=0 other=0
+[combat] melee_hits=0 deaths_combat=0 deaths_natural=9 shelters_completed=2
+[reproduction] births_this_interval=0 total_births=11 population=12
+[aging] elderly_count=2 natural_deaths_this_interval=0 total_natural_deaths=9
+[territory] factions_with_territory=1 total_radius_sum=20.0
+[walls] total_walls=72 destroyed_this_interval=0 total_destroyed=0
+[gossip] reputation_entries_total=0
+[leaders] factions_with_leader=3 leader_changes_this_interval=1
+[factions] cliques(size>=2)=3 largest_member_count=3
+[relationships] directed_edges=71 max_affection=100.00
+[resources] available=3 depleted=15 total=18
+[build_sites] count=3
+  site id=29 wood=8/8 complete=true contributors=#20, #21, #28
+  site id=30 wood=8/8 complete=true contributors=#28, #26, Nim
+  site id=71 wood=6/8 complete=false contributors=#26, Lyse-0, Nim
+[critical_needs] Veda[hunger]
+========== END DIAGNOSTIC ==========
+[sim 231.3] [social] Sora ↔ Joren-0 socialize
+[sim 231.4] [gather] Aro-0 gathered food
+[sim 231.9] [eat] Aro-0 ate food
+[sim 232.7] [social] Lyse-0 ↔ Nim socialize
+[sim 232.9] [social] Nim ↔ Lyse-0 socialize
+[sim 233.0] [social] Joren-0 ↔ Sora socialize
+[sim 234.9] [social] Aro-0 ↔ Mira socialize
+[sim 235.3] [color] Joren-0: faction -1→50 d1d1db→b900d9
+========== SIM DIAGNOSTIC (sim_time=235.78s wall_clock=5.2s frames=14146) ==========
+[agents] data_entries=12 alive=12
+[actions] wander=0 gather=8 eat=0 rest=0 socialize=2 build=2 attack=0 attack_wall=0 other=0
+[combat] melee_hits=0 deaths_combat=0 deaths_natural=9 shelters_completed=2
+[reproduction] births_this_interval=0 total_births=11 population=12
+[aging] elderly_count=2 natural_deaths_this_interval=0 total_natural_deaths=9
+[territory] factions_with_territory=1 total_radius_sum=20.0
+[walls] total_walls=72 destroyed_this_interval=0 total_destroyed=0
+[gossip] reputation_entries_total=0
+[leaders] factions_with_leader=3 leader_changes_this_interval=0
+[factions] cliques(size>=2)=3 largest_member_count=4
+[relationships] directed_edges=63 max_affection=67.34
+[resources] available=2 depleted=16 total=18
+[build_sites] count=3
+  site id=29 wood=8/8 complete=true contributors=#20, #21, #28
+  site id=30 wood=8/8 complete=true contributors=#28, #26, Nim
+  site id=71 wood=6/8 complete=false contributors=#26, Lyse-0, Nim
+[critical_needs] Veda[hunger]
+========== END DIAGNOSTIC ==========
+[sim 236.0] [gather] Toma-0 gathered food
+[sim 236.0] [eat] Toma-0 ate food
+[sim 236.4] [build] Nim contributed wood (7/8) site=71
+[sim 237.9] [social] Toma-0 ↔ Aro-0 socialize
+[sim 238.0] [social] Aro-0 ↔ Mira socialize
+[sim 238.2] [death] Veda died (old_age)
+[sim 238.3] [color] Lyse-0: faction -1→50 d1d1db→b900d9
+[sim 239.5] [gather] Joren-0 gathered food
+[sim 239.7] [gather] Joren-1 gathered food
+[sim 239.8] [eat] Joren-0 ate food
+[sim 240.0] [build] Lyse-0 contributed wood (8/8) site=71
+Shelter 71 completed by Lyse-0, Nim
+[sim 240.0] [build] Shelter complete site=71: Lyse-0, Nim
+[sim 240.3] [eat] Joren-1 ate food
+========== SIM DIAGNOSTIC (sim_time=240.80s wall_clock=5.3s frames=14447) ==========
+[agents] data_entries=12 alive=11
+[actions] wander=0 gather=7 eat=0 rest=2 socialize=2 build=0 attack=0 attack_wall=0 other=0
+[combat] melee_hits=0 deaths_combat=0 deaths_natural=10 shelters_completed=3
+[reproduction] births_this_interval=0 total_births=11 population=11
+[aging] elderly_count=2 natural_deaths_this_interval=1 total_natural_deaths=10
+[territory] factions_with_territory=1 total_radius_sum=20.0
+[walls] total_walls=72 destroyed_this_interval=0 total_destroyed=0
+[gossip] reputation_entries_total=0
+[leaders] factions_with_leader=3 leader_changes_this_interval=0
+[factions] cliques(size>=2)=3 largest_member_count=5
+[relationships] directed_edges=63 max_affection=67.34
+[resources] available=5 depleted=13 total=18
+[build_sites] count=3
+  site id=29 wood=8/8 complete=true contributors=#20, #21, #28
+  site id=30 wood=8/8 complete=true contributors=#28, #26, Nim
+  site id=71 wood=8/8 complete=true contributors=#26, Lyse-0, Nim
+[critical_needs] none
+========== END DIAGNOSTIC ==========
+[sim 241.3] [social] Joren-1 ↔ Lyse-0 socialize
+[sim 244.1] [gather] Sora gathered food
+[sim 244.2] [eat] Sora ate food
+========== SIM DIAGNOSTIC (sim_time=245.82s wall_clock=5.4s frames=14748) ==========
+[agents] data_entries=12 alive=11
+[actions] wander=0 gather=5 eat=0 rest=5 socialize=1 build=0 attack=0 attack_wall=0 other=0
+[combat] melee_hits=0 deaths_combat=0 deaths_natural=10 shelters_completed=3
+[reproduction] births_this_interval=0 total_births=11 population=11
+[aging] elderly_count=2 natural_deaths_this_interval=0 total_natural_deaths=10
+[territory] factions_with_territory=1 total_radius_sum=20.0
+[walls] total_walls=72 destroyed_this_interval=0 total_destroyed=0
+[gossip] reputation_entries_total=0
+[leaders] factions_with_leader=3 leader_changes_this_interval=0
+[factions] cliques(size>=2)=3 largest_member_count=5
+[relationships] directed_edges=67 max_affection=67.34
+[resources] available=5 depleted=13 total=18
+[build_sites] count=3
+  site id=29 wood=8/8 complete=true contributors=#20, #21, #28
+  site id=30 wood=8/8 complete=true contributors=#28, #26, Nim
+  site id=71 wood=8/8 complete=true contributors=#26, Lyse-0, Nim
+[critical_needs] Mira[hunger], Lyse-0[hunger]
+========== END DIAGNOSTIC ==========
+[sim 245.9] [gather] Kell gathered food
+[sim 246.1] [eat] Kell ate food
+[sim 246.8] [social] Toma-0 ↔ Joren-1 socialize
+[sim 246.9] [social] Joren-1 ↔ Toma-0 socialize
+[sim 247.5] [social] Nim ↔ Mira socialize
+[sim 248.3] [gather] Aro-0 gathered food
+[sim 248.3] [social] Sora ↔ Joren-0 socialize
+[sim 248.5] [eat] Aro-0 ate food
+[sim 249.9] [social] Toma-0 ↔ Joren-1 socialize
+[sim 250.6] [social] Nim ↔ Lyse-0 socialize
+========== SIM DIAGNOSTIC (sim_time=250.83s wall_clock=5.5s frames=15049) ==========
+[agents] data_entries=11 alive=11
+[actions] wander=1 gather=3 eat=0 rest=3 socialize=4 build=0 attack=0 attack_wall=0 other=0
+[combat] melee_hits=0 deaths_combat=0 deaths_natural=10 shelters_completed=3
+[reproduction] births_this_interval=0 total_births=11 population=11
+[aging] elderly_count=3 natural_deaths_this_interval=0 total_natural_deaths=10
+[territory] factions_with_territory=1 total_radius_sum=20.0
+[walls] total_walls=72 destroyed_this_interval=0 total_destroyed=0
+[gossip] reputation_entries_total=0
+[leaders] factions_with_leader=3 leader_changes_this_interval=0
+[factions] cliques(size>=2)=3 largest_member_count=5
+[relationships] directed_edges=65 max_affection=67.34
+[resources] available=5 depleted=13 total=18
+[build_sites] count=3
+  site id=29 wood=8/8 complete=true contributors=#20, #21, #28
+  site id=30 wood=8/8 complete=true contributors=#28, #26, Nim
+  site id=71 wood=8/8 complete=true contributors=#26, Lyse-0, Nim
+[critical_needs] Mira[hunger], Lyse-0[hunger]
+========== END DIAGNOSTIC ==========
+[sim 251.3] [social] Kell ↔ Sora socialize
+[sim 253.0] [social] Aro-0 ↔ Mira socialize
+[sim 255.1] [social] Aro-0 ↔ Mira socialize
+[sim 255.7] [gather] Joren-0 gathered food
+========== SIM DIAGNOSTIC (sim_time=255.85s wall_clock=5.6s frames=15350) ==========
+[agents] data_entries=11 alive=11
+[actions] wander=0 gather=9 eat=0 rest=0 socialize=2 build=0 attack=0 attack_wall=0 other=0
+[combat] melee_hits=0 deaths_combat=0 deaths_natural=10 shelters_completed=3
+[reproduction] births_this_interval=0 total_births=11 population=11
+[aging] elderly_count=3 natural_deaths_this_interval=0 total_natural_deaths=10
+[territory] factions_with_territory=1 total_radius_sum=20.0
+[walls] total_walls=72 destroyed_this_interval=0 total_destroyed=0
+[gossip] reputation_entries_total=0
+[leaders] factions_with_leader=3 leader_changes_this_interval=0
+[factions] cliques(size>=2)=3 largest_member_count=5
+[relationships] directed_edges=67 max_affection=67.34
+[resources] available=8 depleted=10 total=18
+[build_sites] count=3
+  site id=29 wood=8/8 complete=true contributors=#20, #21, #28
+  site id=30 wood=8/8 complete=true contributors=#28, #26, Nim
+  site id=71 wood=8/8 complete=true contributors=#26, Lyse-0, Nim
+[critical_needs] Mira[hunger], Joren[hunger], Lyse[hunger], Lyse-0[hunger]
+========== END DIAGNOSTIC ==========
+[sim 255.9] [eat] Joren-0 ate food
+[sim 256.4] [color] Lyse: faction 49→39 00d96a→0052d9
+[sim 256.4] [color] Kell: faction 49→39 00d96a→0052d9
+[sim 256.4] [color] Aro-0: faction 49→39 00d96a→0052d9
+[sim 259.0] [gather] Sora gathered food
+[sim 259.2] [eat] Sora ate food
+[sim 259.3] [social] Aro-0 ↔ Mira socialize
+[sim 259.8] [gather] Lyse-0 gathered food
+[sim 260.1] [eat] Lyse-0 ate food
+[sim 260.4] [social] Joren ↔ Toma-0 socialize
+========== SIM DIAGNOSTIC (sim_time=260.87s wall_clock=5.8s frames=15651) ==========
+[agents] data_entries=11 alive=11
+[actions] wander=0 gather=3 eat=0 rest=3 socialize=5 build=0 attack=0 attack_wall=0 other=0
+[combat] melee_hits=0 deaths_combat=0 deaths_natural=10 shelters_completed=3
+[reproduction] births_this_interval=0 total_births=11 population=11
+[aging] elderly_count=3 natural_deaths_this_interval=0 total_natural_deaths=10
+[territory] factions_with_territory=1 total_radius_sum=20.0
+[walls] total_walls=80 destroyed_this_interval=0 total_destroyed=0
+[gossip] reputation_entries_total=0
+[leaders] factions_with_leader=2 leader_changes_this_interval=3
+[factions] cliques(size>=2)=2 largest_member_count=5
+[relationships] directed_edges=69 max_affection=71.59
+[resources] available=8 depleted=10 total=18
+[build_sites] count=3
+  site id=29 wood=8/8 complete=true contributors=#20, #21, #28
+  site id=30 wood=8/8 complete=true contributors=#28, #26, Nim
+  site id=71 wood=8/8 complete=true contributors=#26, Lyse-0, Nim
+[critical_needs] Mira[hunger], Joren[hunger], Lyse[hunger], Nim[hunger]
+========== END DIAGNOSTIC ==========
+[sim 261.0] [social] Lyse-0 ↔ Joren-1 socialize
+[sim 261.1] [social] Kell ↔ Lyse socialize
+[sim 261.8] [gather] Joren-1 gathered food
+[sim 261.9] [social] Aro-0 ↔ Joren socialize
+[sim 262.0] [eat] Joren-1 ate food
+[sim 262.2] [birth] Child Cael-1 (parents Lyse + Kell) faction_id=39
+[sim 262.5] [color] Sora: faction 50→39 b900d9→0052d9
+[sim 262.5] [color] Nim: faction 50→39 b900d9→0052d9
+[sim 262.5] [color] Joren-0: faction 50→39 b900d9→0052d9
+[sim 262.5] [color] Toma-0: faction 50→39 b900d9→0052d9
+[sim 262.5] [color] Lyse-0: faction 50→39 b900d9→0052d9
+[sim 262.5] [color] Joren-1: faction -1→39 d1d1db→0052d9
+[sim 262.5] [color] Cael-1: faction 39→-1 d1d1db→d1d1db
+[sim 262.6] [social] Joren-0 ↔ Aro-0 socialize
+========== SIM DIAGNOSTIC (sim_time=265.88s wall_clock=5.9s frames=15952) ==========
+[agents] data_entries=12 alive=12
+[actions] wander=0 gather=12 eat=0 rest=0 socialize=0 build=0 attack=0 attack_wall=0 other=0
+[combat] melee_hits=0 deaths_combat=0 deaths_natural=10 shelters_completed=3
+[reproduction] births_this_interval=1 total_births=12 population=12
+[aging] elderly_count=4 natural_deaths_this_interval=0 total_natural_deaths=10
+[territory] factions_with_territory=1 total_radius_sum=20.0
+[walls] total_walls=88 destroyed_this_interval=0 total_destroyed=0
+[gossip] reputation_entries_total=0
+[leaders] factions_with_leader=1 leader_changes_this_interval=2
+[factions] cliques(size>=2)=1 largest_member_count=11
+[relationships] directed_edges=73 max_affection=85.09
+[resources] available=8 depleted=10 total=18
+[build_sites] count=3
+  site id=29 wood=8/8 complete=true contributors=#20, #21, #28
+  site id=30 wood=8/8 complete=true contributors=#28, #26, Nim
+  site id=71 wood=8/8 complete=true contributors=#26, Lyse-0, Nim
+[critical_needs] Mira[hunger], Joren[hunger], Lyse[hunger], Nim[hunger]
+========== END DIAGNOSTIC ==========
+[sim 266.1] [death] Mira died (old_age)
+[sim 268.5] [faction] clique fid=49 members=[49, 50, 51, 68, 69, 70, 88, 89, 106] color=0052d9 inherit=39
+[sim 268.5] [color] Joren: faction 39→-1 0052d9→d1d1db
+[sim 268.5] [color] Lyse: faction 39→49 0052d9→0052d9
+[sim 268.5] [color] Sora: faction 39→49 0052d9→0052d9
+[sim 268.5] [color] Kell: faction 39→49 0052d9→0052d9
+[sim 268.5] [color] Nim: faction 39→49 0052d9→0052d9
+[sim 268.5] [color] Joren-0: faction 39→49 0052d9→0052d9
+[sim 268.5] [color] Aro-0: faction 39→49 0052d9→0052d9
+[sim 268.5] [color] Toma-0: faction 39→49 0052d9→0052d9
+[sim 268.5] [color] Lyse-0: faction 39→49 0052d9→0052d9
+[sim 268.5] [color] Joren-1: faction 39→49 0052d9→0052d9
+[sim 268.9] [social] Cael-1 ↔ Lyse-0 socialize
+[sim 270.5] [gather] Aro-0 gathered food
+[sim 270.7] [eat] Aro-0 ate food
+========== SIM DIAGNOSTIC (sim_time=270.90s wall_clock=6.0s frames=16253) ==========
+[agents] data_entries=12 alive=11
+[actions] wander=0 gather=9 eat=1 rest=1 socialize=0 build=0 attack=0 attack_wall=0 other=0
+[combat] melee_hits=0 deaths_combat=0 deaths_natural=11 shelters_completed=3
+[reproduction] births_this_interval=0 total_births=12 population=11
+[aging] elderly_count=4 natural_deaths_this_interval=1 total_natural_deaths=11
+[territory] factions_with_territory=1 total_radius_sum=20.0
+[walls] total_walls=96 destroyed_this_interval=0 total_destroyed=0
+[gossip] reputation_entries_total=0
+[leaders] factions_with_leader=1 leader_changes_this_interval=2
+[factions] cliques(size>=2)=1 largest_member_count=9
+[relationships] directed_edges=68 max_affection=85.09
+[resources] available=10 depleted=8 total=18
+[build_sites] count=3
+  site id=29 wood=8/8 complete=true contributors=#20, #21, #28
+  site id=30 wood=8/8 complete=true contributors=#28, #26, Nim
+  site id=71 wood=8/8 complete=true contributors=#26, Lyse-0, Nim
+[critical_needs] Joren[hunger], Lyse[hunger], Nim[hunger], Toma-0[hunger]
+========== END DIAGNOSTIC ==========
+[sim 272.9] [gather] Toma-0 gathered food
+[sim 273.2] [eat] Toma-0 ate food
+[sim 273.8] [social] Joren ↔ Cael-1 socialize
+========== SIM DIAGNOSTIC (sim_time=275.92s wall_clock=6.1s frames=16554) ==========
+[agents] data_entries=12 alive=11
+[actions] wander=0 gather=9 eat=0 rest=0 socialize=2 build=0 attack=0 attack_wall=0 other=0
+[combat] melee_hits=0 deaths_combat=0 deaths_natural=11 shelters_completed=3
+[reproduction] births_this_interval=0 total_births=12 population=11
+[aging] elderly_count=4 natural_deaths_this_interval=0 total_natural_deaths=11
+[territory] factions_with_territory=1 total_radius_sum=20.0
+[walls] total_walls=96 destroyed_this_interval=0 total_destroyed=0
+[gossip] reputation_entries_total=0
+[leaders] factions_with_leader=1 leader_changes_this_interval=0
+[factions] cliques(size>=2)=1 largest_member_count=9
+[relationships] directed_edges=70 max_affection=85.09
+[resources] available=10 depleted=8 total=18
+[build_sites] count=3
+  site id=29 wood=8/8 complete=true contributors=#20, #21, #28
+  site id=30 wood=8/8 complete=true contributors=#28, #26, Nim
+  site id=71 wood=8/8 complete=true contributors=#26, Lyse-0, Nim
+[critical_needs] Joren[hunger], Lyse[hunger], Nim[hunger]
+========== END DIAGNOSTIC ==========
+[sim 276.8] [social] Aro-0 ↔ Kell socialize
+[sim 278.8] [social] Toma-0 ↔ Cael-1 socialize
+[sim 279.4] [social] Aro-0 ↔ Lyse-0 socialize
+[sim 279.6] [social] Joren-0 ↔ Lyse socialize
+[sim 279.9] [social] Joren-1 ↔ Kell socialize
+========== SIM DIAGNOSTIC (sim_time=280.93s wall_clock=6.3s frames=16855) ==========
+[agents] data_entries=11 alive=11
+[actions] wander=0 gather=11 eat=0 rest=0 socialize=0 build=0 attack=0 attack_wall=0 other=0
+[combat] melee_hits=0 deaths_combat=0 deaths_natural=11 shelters_completed=3
+[reproduction] births_this_interval=0 total_births=12 population=11
+[aging] elderly_count=7 natural_deaths_this_interval=0 total_natural_deaths=11
+[territory] factions_with_territory=1 total_radius_sum=20.0
+[walls] total_walls=96 destroyed_this_interval=0 total_destroyed=0
+[gossip] reputation_entries_total=0
+[leaders] factions_with_leader=1 leader_changes_this_interval=0
+[factions] cliques(size>=2)=1 largest_member_count=9
+[relationships] directed_edges=73 max_affection=85.09
+[resources] available=12 depleted=6 total=18
+[build_sites] count=3
+  site id=29 wood=8/8 complete=true contributors=#20, #21, #28
+  site id=30 wood=8/8 complete=true contributors=#28, #26, Nim
+  site id=71 wood=8/8 complete=true contributors=#26, Lyse-0, Nim
+[critical_needs] Joren[hunger], Lyse[hunger], Nim[hunger]
+========== END DIAGNOSTIC ==========
+[sim 280.9] [gather] Joren-0 gathered food
+[sim 281.2] [gather] Cael-1 gathered food
+[sim 281.2] [eat] Joren-0 ate food
+[sim 281.3] [eat] Cael-1 ate food
+[sim 283.9] [gather] Toma-0 gathered food
+[sim 284.0] [eat] Toma-0 ate food
+[sim 284.2] [gather] Lyse-0 gathered food
+[sim 284.4] [eat] Lyse-0 ate food
+[sim 285.0] [social] Aro-0 ↔ Joren-0 socialize
+========== SIM DIAGNOSTIC (sim_time=285.95s wall_clock=6.4s frames=17156) ==========
+[agents] data_entries=11 alive=11
+[actions] wander=0 gather=7 eat=0 rest=2 socialize=2 build=0 attack=0 attack_wall=0 other=0
+[combat] melee_hits=0 deaths_combat=0 deaths_natural=11 shelters_completed=3
+[reproduction] births_this_interval=0 total_births=12 population=11
+[aging] elderly_count=7 natural_deaths_this_interval=0 total_natural_deaths=11
+[territory] factions_with_territory=1 total_radius_sum=20.0
+[walls] total_walls=96 destroyed_this_interval=0 total_destroyed=0
+[gossip] reputation_entries_total=0
+[leaders] factions_with_leader=1 leader_changes_this_interval=0
+[factions] cliques(size>=2)=1 largest_member_count=9
+[relationships] directed_edges=77 max_affection=85.09
+[resources] available=9 depleted=9 total=18
+[build_sites] count=3
+  site id=29 wood=8/8 complete=true contributors=#20, #21, #28
+  site id=30 wood=8/8 complete=true contributors=#28, #26, Nim
+  site id=71 wood=8/8 complete=true contributors=#26, Lyse-0, Nim
+[critical_needs] Joren[hunger], Lyse[hunger], Kell[hunger], Nim[hunger]
+========== END DIAGNOSTIC ==========
+[sim 286.2] [death] Joren died (starvation)
+[sim 286.8] [social] Lyse-0 ↔ Kell socialize
+[sim 288.5] [social] Cael-1 ↔ Nim socialize
+[sim 288.8] [death] Lyse died (starvation)
+[sim 289.4] [gather] Sora gathered food
+[sim 289.6] [faction] clique fid=50 members=[50, 51, 68, 69, 70, 88, 89, 106] color=0052d9 inherit=49
+[sim 289.6] [color] Sora: faction 49→50 0052d9→0052d9
+[sim 289.6] [color] Kell: faction 49→50 0052d9→0052d9
+[sim 289.6] [color] Nim: faction 49→50 0052d9→0052d9
+[sim 289.6] [color] Joren-0: faction 49→50 0052d9→0052d9
+[sim 289.6] [color] Aro-0: faction 49→50 0052d9→0052d9
+[sim 289.6] [color] Toma-0: faction 49→50 0052d9→0052d9
+[sim 289.6] [color] Lyse-0: faction 49→50 0052d9→0052d9
+[sim 289.6] [color] Joren-1: faction 49→50 0052d9→0052d9
+[sim 289.7] [eat] Sora ate food
+========== SIM DIAGNOSTIC (sim_time=290.97s wall_clock=6.5s frames=17457) ==========
+[agents] data_entries=11 alive=9
+[actions] wander=0 gather=1 eat=0 rest=8 socialize=0 build=0 attack=0 attack_wall=0 other=0
+[combat] melee_hits=0 deaths_combat=0 deaths_natural=13 shelters_completed=3
+[reproduction] births_this_interval=0 total_births=12 population=9
+[aging] elderly_count=5 natural_deaths_this_interval=2 total_natural_deaths=13
+[territory] factions_with_territory=1 total_radius_sum=20.0
+[walls] total_walls=104 destroyed_this_interval=0 total_destroyed=0
+[gossip] reputation_entries_total=0
+[leaders] factions_with_leader=1 leader_changes_this_interval=2
+[factions] cliques(size>=2)=1 largest_member_count=8
+[relationships] directed_edges=64 max_affection=85.09
+[resources] available=10 depleted=8 total=18
+[build_sites] count=3
+  site id=29 wood=8/8 complete=true contributors=#20, #21, #28
+  site id=30 wood=8/8 complete=true contributors=#28, #26, Nim
+  site id=71 wood=8/8 complete=true contributors=#26, Lyse-0, Nim
+[critical_needs] Kell[hunger], Nim[hunger]
+========== END DIAGNOSTIC ==========
+[sim 292.1] [death] Nim died (starvation)
+[sim 292.6] [color] Lyse-0: faction 50→-1 0052d9→d1d1db
+[sim 293.0] [social] Joren-0 ↔ Aro-0 socialize
+[sim 293.3] [social] Sora ↔ Toma-0 socialize
+[sim 293.3] [social] Toma-0 ↔ Sora socialize
+[sim 294.4] [birth] Child Mira-0 (parents Sora + Toma-0) faction_id=50
+[sim 294.7] [social] Lyse-0 ↔ Kell socialize
+[sim 295.5] [social] Mira-0 ↔ Toma-0 socialize
+[sim 295.6] [color] Mira-0: faction 50→-1 d1d1db→d1d1db
+========== SIM DIAGNOSTIC (sim_time=295.98s wall_clock=6.6s frames=17758) ==========
+[agents] data_entries=12 alive=9
+[actions] wander=1 gather=4 eat=0 rest=2 socialize=2 build=0 attack=0 attack_wall=0 other=0
+[combat] melee_hits=0 deaths_combat=0 deaths_natural=14 shelters_completed=3
+[reproduction] births_this_interval=1 total_births=13 population=9
+[aging] elderly_count=4 natural_deaths_this_interval=1 total_natural_deaths=14
+[territory] factions_with_territory=0 total_radius_sum=0.0
+[walls] total_walls=104 destroyed_this_interval=0 total_destroyed=0
+[gossip] reputation_entries_total=0
+[leaders] factions_with_leader=1 leader_changes_this_interval=0
+[factions] cliques(size>=2)=1 largest_member_count=6
+[relationships] directed_edges=60 max_affection=85.09
+[resources] available=11 depleted=7 total=18
+[build_sites] count=3
+  site id=29 wood=8/8 complete=true contributors=#20, #21, #28
+  site id=30 wood=8/8 complete=true contributors=#28, #26, Nim
+  site id=71 wood=8/8 complete=true contributors=#26, Lyse-0, Nim
+[critical_needs] Kell[hunger]
+========== END DIAGNOSTIC ==========
+[sim 296.5] [birth] Child Bram-0 (parents Joren-0 + Aro-0) faction_id=50
+[sim 297.0] [social] Bram-0 ↔ Joren-0 socialize
+[sim 297.3] [gather] Cael-1 gathered food
+[sim 297.8] [social] Lyse-0 ↔ Joren-0 socialize
+[sim 297.8] [eat] Cael-1 ate food
+[sim 298.4] [social] Sora ↔ Toma-0 socialize
+[sim 298.5] [social] Toma-0 ↔ Mira-0 socialize
+[sim 298.7] [color] Lyse-0: faction -1→50 d1d1db→0052d9
+[sim 298.7] [color] Mira-0: faction -1→50 d1d1db→0052d9
+[sim 298.7] [color] Bram-0: faction 50→-1 d1d1db→d1d1db
+========== SIM DIAGNOSTIC (sim_time=301.00s wall_clock=6.7s frames=18059) ==========
+[agents] data_entries=11 alive=10
+[actions] wander=0 gather=9 eat=0 rest=0 socialize=1 build=0 attack=0 attack_wall=0 other=0
+[combat] melee_hits=0 deaths_combat=0 deaths_natural=14 shelters_completed=3
+[reproduction] births_this_interval=1 total_births=14 population=10
+[aging] elderly_count=4 natural_deaths_this_interval=0 total_natural_deaths=14
+[territory] factions_with_territory=1 total_radius_sum=20.0
+[walls] total_walls=104 destroyed_this_interval=0 total_destroyed=0
+[gossip] reputation_entries_total=0
+[leaders] factions_with_leader=1 leader_changes_this_interval=0
+[factions] cliques(size>=2)=1 largest_member_count=8
+[relationships] directed_edges=52 max_affection=100.00
+[resources] available=11 depleted=7 total=18
+[build_sites] count=3
+  site id=29 wood=8/8 complete=true contributors=#20, #21, #28
+  site id=30 wood=8/8 complete=true contributors=#28, #26, Nim
+  site id=71 wood=8/8 complete=true contributors=#26, Lyse-0, Nim
+[critical_needs] Kell[hunger]
+========== END DIAGNOSTIC ==========
+[sim 303.8] [gather] Toma-0 gathered food
+[sim 303.9] [gather] Mira-0 gathered food
+[sim 304.2] [eat] Toma-0 ate food
+[sim 304.2] [eat] Mira-0 ate food
+[sim 305.7] [social] Bram-0 ↔ Mira-0 socialize
+========== SIM DIAGNOSTIC (sim_time=306.02s wall_clock=6.8s frames=18360) ==========
+[agents] data_entries=10 alive=10
+[actions] wander=0 gather=8 eat=0 rest=0 socialize=2 build=0 attack=0 attack_wall=0 other=0
+[combat] melee_hits=0 deaths_combat=0 deaths_natural=14 shelters_completed=3
+[reproduction] births_this_interval=0 total_births=14 population=10
+[aging] elderly_count=4 natural_deaths_this_interval=0 total_natural_deaths=14
+[territory] factions_with_territory=1 total_radius_sum=20.0
+[walls] total_walls=104 destroyed_this_interval=0 total_destroyed=0
+[gossip] reputation_entries_total=0
+[leaders] factions_with_leader=1 leader_changes_this_interval=0
+[factions] cliques(size>=2)=1 largest_member_count=8
+[relationships] directed_edges=49 max_affection=100.00
+[resources] available=10 depleted=8 total=18
+[build_sites] count=3
+  site id=29 wood=8/8 complete=true contributors=#20, #21, #28
+  site id=30 wood=8/8 complete=true contributors=#28, #26, #68
+  site id=71 wood=8/8 complete=true contributors=#26, Lyse-0, #68
+[critical_needs] Kell[hunger]
+========== END DIAGNOSTIC ==========
+[sim 310.2] [gather] Lyse-0 gathered food
+[sim 310.8] [eat] Lyse-0 ate food
+========== SIM DIAGNOSTIC (sim_time=311.03s wall_clock=6.9s frames=18661) ==========
+[agents] data_entries=10 alive=10
+[actions] wander=0 gather=8 eat=1 rest=0 socialize=1 build=0 attack=0 attack_wall=0 other=0
+[combat] melee_hits=0 deaths_combat=0 deaths_natural=14 shelters_completed=3
+[reproduction] births_this_interval=0 total_births=14 population=10
+[aging] elderly_count=5 natural_deaths_this_interval=0 total_natural_deaths=14
+[territory] factions_with_territory=1 total_radius_sum=20.0
+[walls] total_walls=104 destroyed_this_interval=0 total_destroyed=0
+[gossip] reputation_entries_total=0
+[leaders] factions_with_leader=1 leader_changes_this_interval=0
+[factions] cliques(size>=2)=1 largest_member_count=8
+[relationships] directed_edges=49 max_affection=100.00
+[resources] available=10 depleted=8 total=18
+[build_sites] count=3
+  site id=29 wood=8/8 complete=true contributors=#20, #21, #28
+  site id=30 wood=8/8 complete=true contributors=#28, #26, #68
+  site id=71 wood=8/8 complete=true contributors=#26, Lyse-0, #68
+[critical_needs] Kell[hunger]
+========== END DIAGNOSTIC ==========
+[sim 311.2] [social] Cael-1 ↔ Toma-0 socialize
+[sim 312.2] [social] Lyse-0 ↔ Aro-0 socialize
+[sim 313.2] [social] Cael-1 ↔ Toma-0 socialize
+[sim 313.5] [gather] Sora gathered food
+[sim 314.0] [eat] Sora ate food
+[sim 314.2] [social] Lyse-0 ↔ Mira-0 socialize
+[sim 314.4] [gather] Joren-1 gathered food
+[sim 314.7] [eat] Joren-1 ate food
+[sim 316.0] [gather] Bram-0 gathered food
+========== SIM DIAGNOSTIC (sim_time=316.05s wall_clock=7.0s frames=18962) ==========
+[agents] data_entries=10 alive=10
+[actions] wander=0 gather=3 eat=0 rest=7 socialize=0 build=0 attack=0 attack_wall=0 other=0
+[combat] melee_hits=0 deaths_combat=0 deaths_natural=14 shelters_completed=3
+[reproduction] births_this_interval=0 total_births=14 population=10
+[aging] elderly_count=5 natural_deaths_this_interval=0 total_natural_deaths=14
+[territory] factions_with_territory=1 total_radius_sum=20.0
+[walls] total_walls=104 destroyed_this_interval=0 total_destroyed=0
+[gossip] reputation_entries_total=0
+[leaders] factions_with_leader=1 leader_changes_this_interval=0
+[factions] cliques(size>=2)=1 largest_member_count=8
+[relationships] directed_edges=53 max_affection=100.00
+[resources] available=10 depleted=8 total=18
+[build_sites] count=3
+  site id=29 wood=8/8 complete=true contributors=#20, #21, #28
+  site id=30 wood=8/8 complete=true contributors=#28, #26, #68
+  site id=71 wood=8/8 complete=true contributors=#26, Lyse-0, #68
+[critical_needs] Kell[hunger]
+========== END DIAGNOSTIC ==========
+[sim 316.1] [eat] Bram-0 ate food
+[sim 316.8] [social] Cael-1 ↔ Lyse-0 socialize
+[sim 317.1] [social] Joren-1 ↔ Joren-0 socialize
+[sim 317.3] [social] Kell ↔ Sora socialize
+[sim 317.7] [social] Bram-0 ↔ Joren-1 socialize
+[sim 318.3] [death] Kell died (starvation)
+[sim 318.5] [social] Sora ↔ Joren-0 socialize
+[sim 319.8] [faction] clique fid=89 members=[89, 123] color=0052d9 inherit=50
+[sim 319.8] [color] Lyse-0: faction 50→89 0052d9→0052d9
+[sim 319.8] [color] Cael-1: faction -1→89 d1d1db→0052d9
+========== SIM DIAGNOSTIC (sim_time=321.07s wall_clock=7.1s frames=19263) ==========
+[agents] data_entries=10 alive=9
+[actions] wander=0 gather=6 eat=0 rest=1 socialize=2 build=0 attack=0 attack_wall=0 other=0
+[combat] melee_hits=0 deaths_combat=0 deaths_natural=15 shelters_completed=3
+[reproduction] births_this_interval=0 total_births=14 population=9
+[aging] elderly_count=4 natural_deaths_this_interval=1 total_natural_deaths=15
+[territory] factions_with_territory=1 total_radius_sum=20.0
+[walls] total_walls=104 destroyed_this_interval=0 total_destroyed=0
+[gossip] reputation_entries_total=0
+[leaders] factions_with_leader=2 leader_changes_this_interval=1
+[factions] cliques(size>=2)=2 largest_member_count=6
+[relationships] directed_edges=50 max_affection=100.00
+[resources] available=11 depleted=7 total=18
+[build_sites] count=3
+  site id=29 wood=8/8 complete=true contributors=#20, #21, #28
+  site id=30 wood=8/8 complete=true contributors=#28, #26, #68
+  site id=71 wood=8/8 complete=true contributors=#26, Lyse-0, #68
+[critical_needs] Aro-0[hunger]
+========== END DIAGNOSTIC ==========
+[sim 322.8] [color] Bram-0: faction -1→50 d1d1db→0052d9
+[sim 324.7] [gather] Aro-0 gathered food
+[sim 324.7] [birth] Child Cael-0 (parents Sora + Toma-0) faction_id=50
+[sim 324.9] [eat] Aro-0 ate food
+[sim 325.8] [color] Cael-0: faction 50→-1 d1d1db→d1d1db
+[sim 325.9] [gather] Cael-1 gathered food
+========== SIM DIAGNOSTIC (sim_time=326.08s wall_clock=7.2s frames=19564) ==========
+[agents] data_entries=11 alive=10
+[actions] wander=0 gather=9 eat=0 rest=1 socialize=0 build=0 attack=0 attack_wall=0 other=0
+[combat] melee_hits=0 deaths_combat=0 deaths_natural=15 shelters_completed=3
+[reproduction] births_this_interval=1 total_births=15 population=10
+[aging] elderly_count=5 natural_deaths_this_interval=0 total_natural_deaths=15
+[territory] factions_with_territory=1 total_radius_sum=20.0
+[walls] total_walls=104 destroyed_this_interval=0 total_destroyed=0
+[gossip] reputation_entries_total=0
+[leaders] factions_with_leader=2 leader_changes_this_interval=0
+[factions] cliques(size>=2)=2 largest_member_count=7
+[relationships] directed_edges=50 max_affection=100.00
+[resources] available=9 depleted=9 total=18
+[build_sites] count=3
+  site id=29 wood=8/8 complete=true contributors=#20, #21, #28
+  site id=30 wood=8/8 complete=true contributors=#28, #26, #68
+  site id=71 wood=8/8 complete=true contributors=#26, Lyse-0, #68
+[critical_needs] none
+========== END DIAGNOSTIC ==========
+[sim 326.2] [eat] Cael-1 ate food
+[sim 326.6] [death] Sora died (old_age)
+[sim 326.7] [birth] Child Veda-0 (parents Joren-0 + Aro-0) faction_id=50
+[sim 328.6] [social] Cael-1 ↔ Aro-0 socialize
+[sim 328.8] [faction] clique fid=69 members=[69, 70, 88, 106, 148, 149] color=0052d9 inherit=50
+[sim 328.8] [color] Joren-0: faction 50→69 0052d9→0052d9
+[sim 328.8] [color] Aro-0: faction 50→69 0052d9→0052d9
+[sim 328.8] [color] Toma-0: faction 50→69 0052d9→0052d9
+[sim 328.8] [color] Joren-1: faction 50→69 0052d9→0052d9
+[sim 328.8] [color] Mira-0: faction 50→69 0052d9→0052d9
+[sim 328.8] [color] Bram-0: faction 50→69 0052d9→0052d9
+[sim 328.8] [color] Veda-0: faction 50→-1 d1d1db→d1d1db
+[sim 330.8] [gather] Mira-0 gathered food
+========== SIM DIAGNOSTIC (sim_time=331.10s wall_clock=7.3s frames=19865) ==========
+[agents] data_entries=11 alive=10
+[actions] wander=0 gather=7 eat=0 rest=0 socialize=3 build=0 attack=0 attack_wall=0 other=0
+[combat] melee_hits=0 deaths_combat=0 deaths_natural=16 shelters_completed=3
+[reproduction] births_this_interval=1 total_births=16 population=10
+[aging] elderly_count=4 natural_deaths_this_interval=1 total_natural_deaths=16
+[territory] factions_with_territory=1 total_radius_sum=20.0
+[walls] total_walls=104 destroyed_this_interval=0 total_destroyed=0
+[gossip] reputation_entries_total=0
+[leaders] factions_with_leader=2 leader_changes_this_interval=2
+[factions] cliques(size>=2)=2 largest_member_count=6
+[relationships] directed_edges=41 max_affection=100.00
+[resources] available=9 depleted=9 total=18
+[build_sites] count=3
+  site id=29 wood=8/8 complete=true contributors=#20, #21, #28
+  site id=30 wood=8/8 complete=true contributors=#28, #26, #68
+  site id=71 wood=8/8 complete=true contributors=#26, Lyse-0, #68
+[critical_needs] none
+========== END DIAGNOSTIC ==========
+[sim 331.1] [eat] Mira-0 ate food
+[sim 331.7] [social] Cael-1 ↔ Aro-0 socialize
+[sim 332.5] [social] Veda-0 ↔ Cael-1 socialize
+[sim 332.6] [social] Mira-0 ↔ Joren-0 socialize
+[sim 332.8] [social] Cael-0 ↔ Toma-0 socialize
+[sim 334.8] [death] Joren-0 died (old_age)
+[sim 334.9] [faction] clique fid=88 members=[88, 106, 148, 149] color=0052d9 inherit=69
+[sim 334.9] [color] Aro-0: faction 69→-1 0052d9→d1d1db
+[sim 334.9] [color] Toma-0: faction 69→88 0052d9→0052d9
+[sim 334.9] [color] Joren-1: faction 69→88 0052d9→0052d9
+[sim 334.9] [color] Mira-0: faction 69→88 0052d9→0052d9
+[sim 334.9] [color] Bram-0: faction 69→88 0052d9→0052d9
+[sim 335.6] [gather] Cael-0 gathered food
+[sim 336.0] [eat] Cael-0 ate food
+[sim 336.1] [gather] Joren-1 gathered food
+[sim 336.1] [death] Aro-0 died (old_age)
+========== SIM DIAGNOSTIC (sim_time=336.12s wall_clock=7.4s frames=20166) ==========
+[agents] data_entries=11 alive=8
+[actions] wander=0 gather=7 eat=1 rest=0 socialize=0 build=0 attack=0 attack_wall=0 other=0
+[combat] melee_hits=0 deaths_combat=0 deaths_natural=18 shelters_completed=3
+[reproduction] births_this_interval=0 total_births=16 population=8
+[aging] elderly_count=2 natural_deaths_this_interval=2 total_natural_deaths=18
+[territory] factions_with_territory=1 total_radius_sum=20.0
+[walls] total_walls=104 destroyed_this_interval=0 total_destroyed=0
+[gossip] reputation_entries_total=0
+[leaders] factions_with_leader=2 leader_changes_this_interval=2
+[factions] cliques(size>=2)=2 largest_member_count=4
+[relationships] directed_edges=38 max_affection=100.00
+[resources] available=9 depleted=9 total=18
+[build_sites] count=3
+  site id=29 wood=8/8 complete=true contributors=#20, #21, #28
+  site id=30 wood=8/8 complete=true contributors=#28, #26, #68
+  site id=71 wood=8/8 complete=true contributors=#26, Lyse-0, #68
+[critical_needs] none
+========== END DIAGNOSTIC ==========
+[sim 336.4] [eat] Joren-1 ate food
+[sim 339.4] [social] Joren-1 ↔ Cael-1 socialize
+[sim 340.7] [gather] Bram-0 gathered food
+[sim 340.9] [eat] Bram-0 ate food
+========== SIM DIAGNOSTIC (sim_time=341.13s wall_clock=7.5s frames=20467) ==========
+[agents] data_entries=10 alive=8
+[actions] wander=0 gather=5 eat=1 rest=0 socialize=2 build=0 attack=0 attack_wall=0 other=0
+[combat] melee_hits=0 deaths_combat=0 deaths_natural=18 shelters_completed=3
+[reproduction] births_this_interval=0 total_births=16 population=8
+[aging] elderly_count=2 natural_deaths_this_interval=0 total_natural_deaths=18
+[territory] factions_with_territory=1 total_radius_sum=20.0
+[walls] total_walls=104 destroyed_this_interval=0 total_destroyed=0
+[gossip] reputation_entries_total=0
+[leaders] factions_with_leader=2 leader_changes_this_interval=0
+[factions] cliques(size>=2)=2 largest_member_count=4
+[relationships] directed_edges=38 max_affection=61.19
+[resources] available=9 depleted=9 total=18
+[build_sites] count=3
+  site id=29 wood=8/8 complete=true contributors=#20, #21, #28
+  site id=30 wood=8/8 complete=true contributors=#28, #26, #68
+  site id=71 wood=8/8 complete=true contributors=#26, Lyse-0, #68
+[critical_needs] none
+========== END DIAGNOSTIC ==========
+[sim 343.3] [social] Joren-1 ↔ Cael-1 socialize
+[sim 344.0] [social] Bram-0 ↔ Cael-1 socialize
+[sim 344.0] [social] Cael-0 ↔ Joren-1 socialize
+[sim 344.8] [gather] Lyse-0 gathered food
+[sim 344.9] [eat] Lyse-0 ate food
+[sim 345.5] [gather] Toma-0 gathered food
+[sim 346.0] [eat] Toma-0 ate food
+========== SIM DIAGNOSTIC (sim_time=346.15s wall_clock=7.6s frames=20768) ==========
+[agents] data_entries=8 alive=8
+[actions] wander=0 gather=4 eat=1 rest=1 socialize=2 build=0 attack=0 attack_wall=0 other=0
+[combat] melee_hits=0 deaths_combat=0 deaths_natural=18 shelters_completed=3
+[reproduction] births_this_interval=0 total_births=16 population=8
+[aging] elderly_count=2 natural_deaths_this_interval=0 total_natural_deaths=18
+[territory] factions_with_territory=1 total_radius_sum=20.0
+[walls] total_walls=104 destroyed_this_interval=0 total_destroyed=0
+[gossip] reputation_entries_total=0
+[leaders] factions_with_leader=2 leader_changes_this_interval=0
+[factions] cliques(size>=2)=2 largest_member_count=4
+[relationships] directed_edges=35 max_affection=61.19
+[resources] available=10 depleted=8 total=18
+[build_sites] count=3
+  site id=29 wood=8/8 complete=true contributors=#20, #21, #28
+  site id=30 wood=8/8 complete=true contributors=#28, #26, #68
+  site id=71 wood=8/8 complete=true contributors=#26, Lyse-0, #68
+[critical_needs] none
+========== END DIAGNOSTIC ==========
+[sim 347.0] [social] Toma-0 ↔ Veda-0 socialize
+[sim 348.0] [social] Bram-0 ↔ Joren-1 socialize
+========== SIM DIAGNOSTIC (sim_time=351.17s wall_clock=7.7s frames=21069) ==========
+[agents] data_entries=8 alive=8
+[actions] wander=0 gather=1 eat=0 rest=4 socialize=3 build=0 attack=0 attack_wall=0 other=0
+[combat] melee_hits=0 deaths_combat=0 deaths_natural=18 shelters_completed=3
+[reproduction] births_this_interval=0 total_births=16 population=8
+[aging] elderly_count=2 natural_deaths_this_interval=0 total_natural_deaths=18
+[territory] factions_with_territory=1 total_radius_sum=20.0
+[walls] total_walls=104 destroyed_this_interval=0 total_destroyed=0
+[gossip] reputation_entries_total=0
+[leaders] factions_with_leader=2 leader_changes_this_interval=0
+[factions] cliques(size>=2)=2 largest_member_count=4
+[relationships] directed_edges=39 max_affection=80.69
+[resources] available=10 depleted=8 total=18
+[build_sites] count=3
+  site id=29 wood=8/8 complete=true contributors=#20, #21, #28
+  site id=30 wood=8/8 complete=true contributors=#28, #26, #68
+  site id=71 wood=8/8 complete=true contributors=#26, Lyse-0, #68
+[critical_needs] none
+========== END DIAGNOSTIC ==========
+[sim 351.8] [social] Cael-1 ↔ Veda-0 socialize
+[sim 352.1] [social] Bram-0 ↔ Joren-1 socialize
+[sim 352.9] [social] Cael-0 ↔ Cael-1 socialize
+[sim 354.9] [birth] Child Veda-2 (parents Toma-0 + Mira-0) faction_id=88
+[sim 355.5] [social] Veda-2 ↔ Toma-0 socialize
+[sim 355.5] [social] Toma-0 ↔ Veda-2 socialize
+[sim 356.0] [color] Veda-2: faction 88→-1 d1d1db→d1d1db
+========== SIM DIAGNOSTIC (sim_time=356.18s wall_clock=7.8s frames=21370) ==========
+[agents] data_entries=9 alive=9
+[actions] wander=0 gather=3 eat=0 rest=5 socialize=1 build=0 attack=0 attack_wall=0 other=0
+[combat] melee_hits=0 deaths_combat=0 deaths_natural=18 shelters_completed=3
+[reproduction] births_this_interval=1 total_births=17 population=9
+[aging] elderly_count=3 natural_deaths_this_interval=0 total_natural_deaths=18
+[territory] factions_with_territory=1 total_radius_sum=20.0
+[walls] total_walls=104 destroyed_this_interval=0 total_destroyed=0
+[gossip] reputation_entries_total=0
+[leaders] factions_with_leader=2 leader_changes_this_interval=0
+[factions] cliques(size>=2)=2 largest_member_count=4
+[relationships] directed_edges=41 max_affection=90.69
+[resources] available=12 depleted=6 total=18
+[build_sites] count=3
+  site id=29 wood=8/8 complete=true contributors=#20, #21, #28
+  site id=30 wood=8/8 complete=true contributors=#28, #26, #68
+  site id=71 wood=8/8 complete=true contributors=#26, Lyse-0, #68
+[critical_needs] none
+========== END DIAGNOSTIC ==========
+[sim 360.4] [gather] Veda-0 gathered food
+[sim 360.8] [eat] Veda-0 ate food
+========== SIM DIAGNOSTIC (sim_time=361.20s wall_clock=7.9s frames=21671) ==========
+[agents] data_entries=9 alive=9
+[actions] wander=0 gather=6 eat=1 rest=0 socialize=2 build=0 attack=0 attack_wall=0 other=0
+[combat] melee_hits=0 deaths_combat=0 deaths_natural=18 shelters_completed=3
+[reproduction] births_this_interval=0 total_births=17 population=9
+[aging] elderly_count=3 natural_deaths_this_interval=0 total_natural_deaths=18
+[territory] factions_with_territory=1 total_radius_sum=20.0
+[walls] total_walls=104 destroyed_this_interval=0 total_destroyed=0
+[gossip] reputation_entries_total=0
+[leaders] factions_with_leader=2 leader_changes_this_interval=0
+[factions] cliques(size>=2)=2 largest_member_count=4
+[relationships] directed_edges=43 max_affection=90.69
+[resources] available=12 depleted=6 total=18
+[build_sites] count=3
+  site id=29 wood=8/8 complete=true contributors=#20, #21, #28
+  site id=30 wood=8/8 complete=true contributors=#28, #26, #68
+  site id=71 wood=8/8 complete=true contributors=#26, Lyse-0, #68
+[critical_needs] none
+========== END DIAGNOSTIC ==========
+[sim 361.3] [gather] Joren-1 gathered food
+[sim 361.7] [eat] Joren-1 ate food
+[sim 361.9] [gather] Cael-0 gathered food
+[sim 362.4] [eat] Cael-0 ate food
+[sim 363.1] [gather] Cael-1 gathered food
+[sim 363.2] [social] Veda-2 ↔ Toma-0 socialize
+[sim 363.4] [eat] Cael-1 ate food
+[sim 364.5] [death] Toma-0 died (old_age)
+[sim 365.0] [faction] clique fid=106 members=[106, 149] color=0052d9 inherit=88
+[sim 365.0] [color] Joren-1: faction 88→106 0052d9→0052d9
+[sim 365.0] [color] Mira-0: faction 88→-1 0052d9→d1d1db
+[sim 365.0] [color] Bram-0: faction 88→106 0052d9→0052d9
+[sim 365.1] [social] Bram-0 ↔ Joren-1 socialize
+[sim 366.0] [social] Lyse-0 ↔ Veda-2 socialize
+========== SIM DIAGNOSTIC (sim_time=366.22s wall_clock=8.0s frames=21972) ==========
+[agents] data_entries=9 alive=8
+[actions] wander=0 gather=3 eat=0 rest=2 socialize=3 build=0 attack=0 attack_wall=0 other=0
+[combat] melee_hits=0 deaths_combat=0 deaths_natural=19 shelters_completed=3
+[reproduction] births_this_interval=0 total_births=17 population=8
+[aging] elderly_count=2 natural_deaths_this_interval=1 total_natural_deaths=19
+[territory] factions_with_territory=1 total_radius_sum=20.0
+[walls] total_walls=104 destroyed_this_interval=0 total_destroyed=0
+[gossip] reputation_entries_total=0
+[leaders] factions_with_leader=2 leader_changes_this_interval=2
+[factions] cliques(size>=2)=2 largest_member_count=2
+[relationships] directed_edges=38 max_affection=90.69
+[resources] available=11 depleted=7 total=18
+[build_sites] count=3
+  site id=29 wood=8/8 complete=true contributors=#20, #21, #28
+  site id=30 wood=8/8 complete=true contributors=#28, #26, #68
+  site id=71 wood=8/8 complete=true contributors=#26, Lyse-0, #68
+[critical_needs] none
+========== END DIAGNOSTIC ==========
+[sim 366.5] [social] Joren-1 ↔ Bram-0 socialize
+[sim 367.0] [social] Veda-0 ↔ Cael-0 socialize
+[sim 367.0] [birth] Child Dex-0 (parents Joren-1 + Bram-0) faction_id=106
+[sim 367.6] [gather] Veda-2 gathered food
+[sim 367.8] [social] Cael-1 ↔ Cael-0 socialize
+[sim 367.8] [eat] Veda-2 ate food
+[sim 368.0] [color] Cael-0: faction -1→89 d1d1db→0052d9
+[sim 368.0] [color] Dex-0: faction 106→-1 d1d1db→d1d1db
+[sim 369.7] [social] Lyse-0 ↔ Veda-2 socialize
+[sim 370.2] [gather] Bram-0 gathered food
+[sim 370.3] [eat] Bram-0 ate food
+========== SIM DIAGNOSTIC (sim_time=371.23s wall_clock=8.2s frames=22273) ==========
+[agents] data_entries=10 alive=9
+[actions] wander=0 gather=6 eat=0 rest=0 socialize=3 build=0 attack=0 attack_wall=0 other=0
+[combat] melee_hits=0 deaths_combat=0 deaths_natural=19 shelters_completed=3
+[reproduction] births_this_interval=1 total_births=18 population=9
+[aging] elderly_count=2 natural_deaths_this_interval=0 total_natural_deaths=19
+[territory] factions_with_territory=1 total_radius_sum=20.0
+[walls] total_walls=112 destroyed_this_interval=0 total_destroyed=0
+[gossip] reputation_entries_total=0
+[leaders] factions_with_leader=2 leader_changes_this_interval=1
+[factions] cliques(size>=2)=2 largest_member_count=3
+[relationships] directed_edges=40 max_affection=93.35
+[resources] available=10 depleted=8 total=18
+[build_sites] count=3
+  site id=29 wood=8/8 complete=true contributors=#20, #21, #28
+  site id=30 wood=8/8 complete=true contributors=#28, #26, #68
+  site id=71 wood=8/8 complete=true contributors=#26, Lyse-0, #68
+[critical_needs] none
+========== END DIAGNOSTIC ==========
+[sim 372.0] [social] Dex-0 ↔ Joren-1 socialize
+[sim 373.5] [gather] Mira-0 gathered food
+[sim 373.8] [social] Bram-0 ↔ Veda-2 socialize
+[sim 374.0] [eat] Mira-0 ate food
+[sim 374.1] [color] Mira-0: faction -1→106 d1d1db→0052d9
+[sim 375.2] [gather] Dex-0 gathered food
+[sim 375.3] [eat] Dex-0 ate food
+========== SIM DIAGNOSTIC (sim_time=376.25s wall_clock=8.3s frames=22574) ==========
+[agents] data_entries=9 alive=9
+[actions] wander=0 gather=5 eat=0 rest=1 socialize=3 build=0 attack=0 attack_wall=0 other=0
+[combat] melee_hits=0 deaths_combat=0 deaths_natural=19 shelters_completed=3
+[reproduction] births_this_interval=0 total_births=18 population=9
+[aging] elderly_count=2 natural_deaths_this_interval=0 total_natural_deaths=19
+[territory] factions_with_territory=1 total_radius_sum=20.0
+[walls] total_walls=112 destroyed_this_interval=0 total_destroyed=0
+[gossip] reputation_entries_total=0
+[leaders] factions_with_leader=2 leader_changes_this_interval=1
+[factions] cliques(size>=2)=2 largest_member_count=3
+[relationships] directed_edges=35 max_affection=93.35
+[resources] available=10 depleted=8 total=18
+[build_sites] count=3
+  site id=29 wood=8/8 complete=true contributors=#20, #21, #28
+  site id=30 wood=8/8 complete=true contributors=#28, #26, #68
+  site id=71 wood=8/8 complete=true contributors=#26, Lyse-0, #68
+[critical_needs] none
+========== END DIAGNOSTIC ==========
+[sim 376.2] [social] Joren-1 ↔ Dex-0 socialize
+[sim 377.6] [gather] Cael-1 gathered food
+[sim 377.9] [eat] Cael-1 ate food
+[sim 378.6] [social] Bram-0 ↔ Lyse-0 socialize
+[sim 380.2] [social] Mira-0 ↔ Bram-0 socialize
+========== SIM DIAGNOSTIC (sim_time=381.27s wall_clock=8.4s frames=22875) ==========
+[agents] data_entries=9 alive=9
+[actions] wander=0 gather=8 eat=0 rest=1 socialize=0 build=0 attack=0 attack_wall=0 other=0
+[combat] melee_hits=0 deaths_combat=0 deaths_natural=19 shelters_completed=3
+[reproduction] births_this_interval=0 total_births=18 population=9
+[aging] elderly_count=2 natural_deaths_this_interval=0 total_natural_deaths=19
+[territory] factions_with_territory=1 total_radius_sum=20.0
+[walls] total_walls=112 destroyed_this_interval=0 total_destroyed=0
+[gossip] reputation_entries_total=0
+[leaders] factions_with_leader=2 leader_changes_this_interval=0
+[factions] cliques(size>=2)=2 largest_member_count=3
+[relationships] directed_edges=39 max_affection=93.35
+[resources] available=9 depleted=9 total=18
+[build_sites] count=3
+  site id=29 wood=8/8 complete=true contributors=#20, #21, #28
+  site id=30 wood=8/8 complete=true contributors=#28, #26, #68
+  site id=71 wood=8/8 complete=true contributors=#26, Lyse-0, #68
+[critical_needs] Lyse-0[hunger]
+========== END DIAGNOSTIC ==========
+[sim 385.4] [social] Cael-0 ↔ Joren-1 socialize
+========== SIM DIAGNOSTIC (sim_time=386.28s wall_clock=8.5s frames=23176) ==========
+[agents] data_entries=9 alive=9
+[actions] wander=0 gather=6 eat=0 rest=0 socialize=3 build=0 attack=0 attack_wall=0 other=0
+[combat] melee_hits=0 deaths_combat=0 deaths_natural=19 shelters_completed=3
+[reproduction] births_this_interval=0 total_births=18 population=9
+[aging] elderly_count=2 natural_deaths_this_interval=0 total_natural_deaths=19
+[territory] factions_with_territory=1 total_radius_sum=20.0
+[walls] total_walls=112 destroyed_this_interval=0 total_destroyed=0
+[gossip] reputation_entries_total=0
+[leaders] factions_with_leader=2 leader_changes_this_interval=0
+[factions] cliques(size>=2)=2 largest_member_count=3
+[relationships] directed_edges=39 max_affection=93.35
+[resources] available=9 depleted=9 total=18
+[build_sites] count=3
+  site id=29 wood=8/8 complete=true contributors=#20, #21, #28
+  site id=30 wood=8/8 complete=true contributors=#28, #26, #68
+  site id=71 wood=8/8 complete=true contributors=#26, Lyse-0, #68
+[critical_needs] Lyse-0[hunger]
+========== END DIAGNOSTIC ==========
+[sim 386.4] [gather] Veda-2 gathered food
+[sim 386.4] [eat] Veda-2 ate food
+[sim 387.5] [death] Lyse-0 died (old_age)
+[sim 387.6] [gather] Mira-0 gathered food
+[sim 387.9] [social] Veda-2 ↔ Veda-0 socialize
+[sim 387.9] [eat] Mira-0 ate food
+[sim 388.0] [social] Cael-1 ↔ Dex-0 socialize
+[sim 389.1] [faction] clique fid=123 members=[123, 150] color=0052d9 inherit=89
+[sim 389.1] [color] Cael-1: faction 89→123 0052d9→0052d9
+[sim 389.1] [color] Cael-0: faction 89→123 0052d9→0052d9
+[sim 391.2] [gather] Bram-0 gathered food
+========== SIM DIAGNOSTIC (sim_time=391.30s wall_clock=8.6s frames=23477) ==========
+[agents] data_entries=9 alive=8
+[actions] wander=0 gather=5 eat=0 rest=0 socialize=3 build=0 attack=0 attack_wall=0 other=0
+[combat] melee_hits=0 deaths_combat=0 deaths_natural=20 shelters_completed=3
+[reproduction] births_this_interval=0 total_births=18 population=8
+[aging] elderly_count=1 natural_deaths_this_interval=1 total_natural_deaths=20
+[territory] factions_with_territory=0 total_radius_sum=0.0
+[walls] total_walls=112 destroyed_this_interval=0 total_destroyed=0
+[gossip] reputation_entries_total=0
+[leaders] factions_with_leader=2 leader_changes_this_interval=2
+[factions] cliques(size>=2)=2 largest_member_count=3
+[relationships] directed_edges=37 max_affection=93.35
+[resources] available=7 depleted=11 total=18
+[build_sites] count=3
+  site id=29 wood=8/8 complete=true contributors=#20, #21, #28
+  site id=30 wood=8/8 complete=true contributors=#28, #26, #68
+  site id=71 wood=8/8 complete=true contributors=#26, Lyse-0, #68
+[critical_needs] none
+========== END DIAGNOSTIC ==========
+[sim 391.5] [eat] Bram-0 ate food
+[sim 392.0] [social] Mira-0 ↔ Bram-0 socialize
+[sim 392.0] [social] Veda-2 ↔ Veda-0 socialize
+[sim 392.3] [social] Cael-1 ↔ Cael-0 socialize
+[sim 395.7] [social] Veda-2 ↔ Joren-1 socialize
+========== SIM DIAGNOSTIC (sim_time=396.32s wall_clock=8.7s frames=23778) ==========
+[agents] data_entries=9 alive=8
+[actions] wander=0 gather=5 eat=0 rest=2 socialize=1 build=0 attack=0 attack_wall=0 other=0
+[combat] melee_hits=0 deaths_combat=0 deaths_natural=20 shelters_completed=3
+[reproduction] births_this_interval=0 total_births=18 population=8
+[aging] elderly_count=1 natural_deaths_this_interval=0 total_natural_deaths=20
+[territory] factions_with_territory=0 total_radius_sum=0.0
+[walls] total_walls=112 destroyed_this_interval=0 total_destroyed=0
+[gossip] reputation_entries_total=0
+[leaders] factions_with_leader=2 leader_changes_this_interval=0
+[factions] cliques(size>=2)=2 largest_member_count=3
+[relationships] directed_edges=39 max_affection=93.35
+[resources] available=10 depleted=8 total=18
+[build_sites] count=3
+  site id=29 wood=8/8 complete=true contributors=#20, #21, #28
+  site id=30 wood=8/8 complete=true contributors=#28, #26, #68
+  site id=71 wood=8/8 complete=true contributors=#26, Lyse-0, #68
+[critical_needs] none
+========== END DIAGNOSTIC ==========
+[sim 397.3] [birth] Child Dex-1 (parents Joren-1 + Bram-0) faction_id=106
+[sim 397.7] [social] Veda-2 ↔ Joren-1 socialize
+[sim 398.2] [color] Dex-1: faction 106→-1 d1d1db→d1d1db
+[sim 398.3] [social] Dex-0 ↔ Cael-1 socialize
+[sim 399.2] [social] Mira-0 ↔ Bram-0 socialize
+[sim 399.9] [gather] Cael-0 gathered food
+[sim 400.1] [eat] Cael-0 ate food
+[sim 400.5] [gather] Veda-0 gathered food
+[sim 400.6] [eat] Veda-0 ate food
+[sim 400.9] [social] Dex-1 ↔ Bram-0 socialize
+[sim 401.2] [gather] Cael-1 gathered food
+========== SIM DIAGNOSTIC (sim_time=401.33s wall_clock=8.8s frames=24079) ==========
+[agents] data_entries=9 alive=9
+[actions] wander=0 gather=5 eat=0 rest=2 socialize=2 build=0 attack=0 attack_wall=0 other=0
+[combat] melee_hits=0 deaths_combat=0 deaths_natural=20 shelters_completed=3
+[reproduction] births_this_interval=1 total_births=19 population=9
+[aging] elderly_count=1 natural_deaths_this_interval=0 total_natural_deaths=20
+[territory] factions_with_territory=0 total_radius_sum=0.0
+[walls] total_walls=112 destroyed_this_interval=0 total_destroyed=0
+[gossip] reputation_entries_total=0
+[leaders] factions_with_leader=2 leader_changes_this_interval=0
+[factions] cliques(size>=2)=2 largest_member_count=3
+[relationships] directed_edges=36 max_affection=100.00
+[resources] available=9 depleted=9 total=18
+[build_sites] count=3
+  site id=29 wood=8/8 complete=true contributors=#20, #21, #28
+  site id=30 wood=8/8 complete=true contributors=#28, #26, #68
+  site id=71 wood=8/8 complete=true contributors=#26, #89, #68
+[critical_needs] none
+========== END DIAGNOSTIC ==========
+[sim 401.4] [social] Veda-2 ↔ Joren-1 socialize
+[sim 401.6] [eat] Cael-1 ate food
+[sim 402.1] [social] Veda-0 ↔ Joren-1 socialize
+[sim 403.7] [social] Cael-1 ↔ Veda-2 socialize
+========== SIM DIAGNOSTIC (sim_time=406.35s wall_clock=8.9s frames=24380) ==========
+[agents] data_entries=9 alive=9
+[actions] wander=0 gather=6 eat=0 rest=0 socialize=3 build=0 attack=0 attack_wall=0 other=0
+[combat] melee_hits=0 deaths_combat=0 deaths_natural=20 shelters_completed=3
+[reproduction] births_this_interval=0 total_births=19 population=9
+[aging] elderly_count=1 natural_deaths_this_interval=0 total_natural_deaths=20
+[territory] factions_with_territory=0 total_radius_sum=0.0
+[walls] total_walls=112 destroyed_this_interval=0 total_destroyed=0
+[gossip] reputation_entries_total=0
+[leaders] factions_with_leader=2 leader_changes_this_interval=0
+[factions] cliques(size>=2)=2 largest_member_count=3
+[relationships] directed_edges=38 max_affection=100.00
+[resources] available=11 depleted=7 total=18
+[build_sites] count=3
+  site id=29 wood=8/8 complete=true contributors=#20, #21, #28
+  site id=30 wood=8/8 complete=true contributors=#28, #26, #68
+  site id=71 wood=8/8 complete=true contributors=#26, #89, #68
+[critical_needs] Joren-1[hunger]
+========== END DIAGNOSTIC ==========
+[sim 406.7] [social] Veda-0 ↔ Cael-1 socialize
+[sim 406.9] [gather] Veda-2 gathered food
+[sim 407.1] [eat] Veda-2 ate food
+[sim 407.2] [color] Veda-0: faction -1→123 d1d1db→0052d9
+[sim 408.1] [gather] Dex-0 gathered food
+[sim 408.3] [eat] Dex-0 ate food
+[sim 408.6] [social] Cael-0 ↔ Dex-0 socialize
+[sim 409.4] [social] Cael-1 ↔ Mira-0 socialize
+[sim 410.0] [gather] Cael-0 gathered food
+[sim 410.4] [eat] Cael-0 ate food
+========== SIM DIAGNOSTIC (sim_time=411.37s wall_clock=9.0s frames=24681) ==========
+[agents] data_entries=9 alive=9
+[actions] wander=0 gather=6 eat=0 rest=1 socialize=2 build=0 attack=0 attack_wall=0 other=0
+[combat] melee_hits=0 deaths_combat=0 deaths_natural=20 shelters_completed=3
+[reproduction] births_this_interval=0 total_births=19 population=9
+[aging] elderly_count=1 natural_deaths_this_interval=0 total_natural_deaths=20
+[territory] factions_with_territory=0 total_radius_sum=0.0
+[walls] total_walls=112 destroyed_this_interval=0 total_destroyed=0
+[gossip] reputation_entries_total=0
+[leaders] factions_with_leader=2 leader_changes_this_interval=0
+[factions] cliques(size>=2)=2 largest_member_count=3
+[relationships] directed_edges=42 max_affection=100.00
+[resources] available=9 depleted=9 total=18
+[build_sites] count=3
+  site id=29 wood=8/8 complete=true contributors=#20, #21, #28
+  site id=30 wood=8/8 complete=true contributors=#28, #26, #68
+  site id=71 wood=8/8 complete=true contributors=#26, #89, #68
+[critical_needs] Joren-1[hunger]
+========== END DIAGNOSTIC ==========
+[sim 411.9] [gather] Joren-1 gathered food
+[sim 412.1] [social] Veda-2 ↔ Cael-1 socialize
+[sim 412.3] [eat] Joren-1 ate food
+[sim 413.3] [color] Dex-0: faction -1→123 d1d1db→0052d9
+[sim 413.5] [gather] Bram-0 gathered food
+[sim 413.7] [eat] Bram-0 ate food
+[sim 414.4] [gather] Cael-0 gathered food
+[sim 415.2] [social] Veda-2 ↔ Veda-0 socialize
+[sim 416.2] [social] Bram-0 ↔ Mira-0 socialize
+[sim 416.3] [color] Veda-2: faction -1→123 d1d1db→0052d9
+[sim 416.3] [social] Dex-1 ↔ Cael-1 socialize
+========== SIM DIAGNOSTIC (sim_time=416.38s wall_clock=9.1s frames=24982) ==========
+[agents] data_entries=9 alive=9
+[actions] wander=0 gather=0 eat=0 rest=8 socialize=1 build=0 attack=0 attack_wall=0 other=0
+[combat] melee_hits=0 deaths_combat=0 deaths_natural=20 shelters_completed=3
+[reproduction] births_this_interval=0 total_births=19 population=9
+[aging] elderly_count=1 natural_deaths_this_interval=0 total_natural_deaths=20
+[territory] factions_with_territory=0 total_radius_sum=0.0
+[walls] total_walls=112 destroyed_this_interval=0 total_destroyed=0
+[gossip] reputation_entries_total=0
+[leaders] factions_with_leader=2 leader_changes_this_interval=0
+[factions] cliques(size>=2)=2 largest_member_count=5
+[relationships] directed_edges=46 max_affection=100.00
+[resources] available=6 depleted=12 total=18
+[build_sites] count=3
+  site id=29 wood=8/8 complete=true contributors=#20, #21, #28
+  site id=30 wood=8/8 complete=true contributors=#28, #26, #68
+  site id=71 wood=8/8 complete=true contributors=#26, #89, #68
+[critical_needs] none
+========== END DIAGNOSTIC ==========
+[sim 417.1] [social] Cael-0 ↔ Dex-0 socialize
+[sim 417.7] [eat] Cael-0 ate food
+[sim 419.6] [death] Joren-1 died (old_age)
+========== SIM DIAGNOSTIC (sim_time=421.40s wall_clock=9.2s frames=25283) ==========
+[agents] data_entries=9 alive=8
+[actions] wander=0 gather=7 eat=0 rest=0 socialize=1 build=0 attack=0 attack_wall=0 other=0
+[combat] melee_hits=0 deaths_combat=0 deaths_natural=21 shelters_completed=3
+[reproduction] births_this_interval=0 total_births=19 population=8
+[aging] elderly_count=0 natural_deaths_this_interval=1 total_natural_deaths=21
+[territory] factions_with_territory=0 total_radius_sum=0.0
+[walls] total_walls=112 destroyed_this_interval=0 total_destroyed=0
+[gossip] reputation_entries_total=0
+[leaders] factions_with_leader=2 leader_changes_this_interval=0
+[factions] cliques(size>=2)=2 largest_member_count=5
+[relationships] directed_edges=39 max_affection=100.00
+[resources] available=9 depleted=9 total=18
+[build_sites] count=3
+  site id=29 wood=8/8 complete=true contributors=#20, #21, #28
+  site id=30 wood=8/8 complete=true contributors=#28, #26, #68
+  site id=71 wood=8/8 complete=true contributors=#26, #89, #68
+[critical_needs] none
+========== END DIAGNOSTIC ==========
+[sim 422.3] [faction] clique fid=148 members=[148, 149] color=0052d9 inherit=106
+[sim 422.3] [color] Mira-0: faction 106→148 0052d9→0052d9
+[sim 422.3] [color] Bram-0: faction 106→148 0052d9→0052d9
+[sim 424.4] [social] Cael-0 ↔ Dex-0 socialize
+[sim 424.6] [social] Dex-0 ↔ Cael-0 socialize
+[sim 426.0] [gather] Dex-1 gathered food
+[sim 426.2] [eat] Dex-1 ate food
+========== SIM DIAGNOSTIC (sim_time=426.42s wall_clock=9.3s frames=25584) ==========
+[agents] data_entries=9 alive=8
+[actions] wander=0 gather=5 eat=1 rest=1 socialize=1 build=0 attack=0 attack_wall=0 other=0
+[combat] melee_hits=0 deaths_combat=0 deaths_natural=21 shelters_completed=3
+[reproduction] births_this_interval=0 total_births=19 population=8
+[aging] elderly_count=1 natural_deaths_this_interval=0 total_natural_deaths=21
+[territory] factions_with_territory=0 total_radius_sum=0.0
+[walls] total_walls=112 destroyed_this_interval=0 total_destroyed=0
+[gossip] reputation_entries_total=0
+[leaders] factions_with_leader=2 leader_changes_this_interval=3
+[factions] cliques(size>=2)=2 largest_member_count=5
+[relationships] directed_edges=39 max_affection=100.00
+[resources] available=8 depleted=10 total=18
+[build_sites] count=3
+  site id=29 wood=8/8 complete=true contributors=#20, #21, #28
+  site id=30 wood=8/8 complete=true contributors=#28, #26, #68
+  site id=71 wood=8/8 complete=true contributors=#26, #89, #68
+[critical_needs] none
+========== END DIAGNOSTIC ==========
+[sim 427.5] [birth] Child Lyse-1 (parents Cael-0 + Dex-0) faction_id=123
+[sim 428.4] [color] Lyse-1: faction 123→-1 d1d1db→d1d1db
+[sim 429.5] [birth] Child Mira-1 (parents Mira-0 + Bram-0) faction_id=148
+[sim 429.8] [social] Dex-1 ↔ Cael-1 socialize
+[sim 431.4] [color] Mira-1: faction 148→-1 d1d1db→d1d1db
+========== SIM DIAGNOSTIC (sim_time=431.43s wall_clock=9.4s frames=25885) ==========
+[agents] data_entries=10 alive=10
+[actions] wander=0 gather=8 eat=0 rest=0 socialize=2 build=0 attack=0 attack_wall=0 other=0
+[combat] melee_hits=0 deaths_combat=0 deaths_natural=21 shelters_completed=3
+[reproduction] births_this_interval=2 total_births=21 population=10
+[aging] elderly_count=1 natural_deaths_this_interval=0 total_natural_deaths=21
+[territory] factions_with_territory=0 total_radius_sum=0.0
+[walls] total_walls=112 destroyed_this_interval=0 total_destroyed=0
+[gossip] reputation_entries_total=0
+[leaders] factions_with_leader=2 leader_changes_this_interval=0
+[factions] cliques(size>=2)=2 largest_member_count=5
+[relationships] directed_edges=32 max_affection=100.00
+[resources] available=11 depleted=7 total=18
+[build_sites] count=3
+  site id=29 wood=8/8 complete=true contributors=#20, #21, #28
+  site id=30 wood=8/8 complete=true contributors=#28, #26, #68
+  site id=71 wood=8/8 complete=true contributors=#26, #89, #68
+[critical_needs] none
+========== END DIAGNOSTIC ==========
+[sim 432.2] [social] Lyse-1 ↔ Cael-0 socialize
+[sim 432.6] [gather] Cael-0 gathered food
+[sim 432.6] [eat] Cael-0 ate food
+[sim 432.7] [gather] Dex-0 gathered food
+[sim 432.8] [social] Dex-1 ↔ Cael-1 socialize
+[sim 433.1] [eat] Dex-0 ate food
+[sim 434.1] [gather] Bram-0 gathered food
+[sim 434.4] [eat] Bram-0 ate food
+[sim 435.3] [social] Bram-0 ↔ Mira-0 socialize
+[sim 435.7] [social] Mira-1 ↔ Mira-0 socialize
+[sim 435.9] [social] Dex-1 ↔ Cael-1 socialize
+========== SIM DIAGNOSTIC (sim_time=436.45s wall_clock=9.5s frames=26186) ==========
+[agents] data_entries=10 alive=10
+[actions] wander=0 gather=3 eat=0 rest=1 socialize=6 build=0 attack=0 attack_wall=0 other=0
+[combat] melee_hits=0 deaths_combat=0 deaths_natural=21 shelters_completed=3
+[reproduction] births_this_interval=0 total_births=21 population=10
+[aging] elderly_count=1 natural_deaths_this_interval=0 total_natural_deaths=21
+[territory] factions_with_territory=0 total_radius_sum=0.0
+[walls] total_walls=112 destroyed_this_interval=0 total_destroyed=0
+[gossip] reputation_entries_total=0
+[leaders] factions_with_leader=2 leader_changes_this_interval=0
+[factions] cliques(size>=2)=2 largest_member_count=5
+[relationships] directed_edges=36 max_affection=100.00
+[resources] available=8 depleted=10 total=18
+[build_sites] count=3
+  site id=29 wood=8/8 complete=true contributors=#20, #21, #28
+  site id=30 wood=8/8 complete=true contributors=#28, #26, #68
+  site id=71 wood=8/8 complete=true contributors=#26, #89, #68
+[critical_needs] none
+========== END DIAGNOSTIC ==========
+[sim 436.9] [social] Dex-0 ↔ Veda-0 socialize
+[sim 437.1] [social] Veda-0 ↔ Dex-0 socialize
+[sim 438.4] [social] Veda-2 ↔ Dex-0 socialize
+[sim 438.4] [social] Dex-1 ↔ Cael-1 socialize
+[sim 439.3] [gather] Mira-0 gathered food
+[sim 439.6] [eat] Mira-0 ate food
+[sim 439.8] [gather] Veda-0 gathered food
+[sim 439.8] [eat] Veda-0 ate food
+[sim 440.0] [gather] Lyse-1 gathered food
+[sim 440.4] [color] Dex-1: faction -1→123 d1d1db→0052d9
+[sim 440.4] [eat] Lyse-1 ate food
+========== SIM DIAGNOSTIC (sim_time=441.47s wall_clock=9.6s frames=26487) ==========
+[agents] data_entries=10 alive=10
+[actions] wander=0 gather=6 eat=0 rest=3 socialize=1 build=0 attack=0 attack_wall=0 other=0
+[combat] melee_hits=0 deaths_combat=0 deaths_natural=21 shelters_completed=3
+[reproduction] births_this_interval=0 total_births=21 population=10
+[aging] elderly_count=1 natural_deaths_this_interval=0 total_natural_deaths=21
+[territory] factions_with_territory=0 total_radius_sum=0.0
+[walls] total_walls=112 destroyed_this_interval=0 total_destroyed=0
+[gossip] reputation_entries_total=0
+[leaders] factions_with_leader=2 leader_changes_this_interval=1
+[factions] cliques(size>=2)=2 largest_member_count=6
+[relationships] directed_edges=42 max_affection=100.00
+[resources] available=8 depleted=10 total=18
+[build_sites] count=3
+  site id=29 wood=8/8 complete=true contributors=#20, #21, #28
+  site id=30 wood=8/8 complete=true contributors=#28, #26, #68
+  site id=71 wood=8/8 complete=true contributors=#26, #89, #68
+[critical_needs] none
+========== END DIAGNOSTIC ==========
+[sim 443.2] [social] Bram-0 ↔ Dex-1 socialize
+[sim 443.2] [gather] Cael-0 gathered food
+[sim 443.5] [eat] Cael-0 ate food
+[sim 444.5] [social] Lyse-1 ↔ Cael-0 socialize
+[sim 444.5] [social] Cael-0 ↔ Lyse-1 socialize
+[sim 445.4] [gather] Mira-1 gathered food
+[sim 445.5] [gather] Cael-0 gathered food
+[sim 445.5] [eat] Mira-1 ate food
+[sim 446.5] [color] Lyse-1: faction -1→123 d1d1db→0052d9
+========== SIM DIAGNOSTIC (sim_time=446.48s wall_clock=9.7s frames=26788) ==========
+[agents] data_entries=10 alive=10
+[actions] wander=0 gather=8 eat=0 rest=2 socialize=0 build=0 attack=0 attack_wall=0 other=0
+[combat] melee_hits=0 deaths_combat=0 deaths_natural=21 shelters_completed=3
+[reproduction] births_this_interval=0 total_births=21 population=10
+[aging] elderly_count=2 natural_deaths_this_interval=0 total_natural_deaths=21
+[territory] factions_with_territory=0 total_radius_sum=0.0
+[walls] total_walls=112 destroyed_this_interval=0 total_destroyed=0
+[gossip] reputation_entries_total=0
+[leaders] factions_with_leader=2 leader_changes_this_interval=1
+[factions] cliques(size>=2)=2 largest_member_count=7
+[relationships] directed_edges=42 max_affection=100.00
+[resources] available=8 depleted=10 total=18
+[build_sites] count=3
+  site id=29 wood=8/8 complete=true contributors=#20, #21, #28
+  site id=30 wood=8/8 complete=true contributors=#28, #26, #68
+  site id=71 wood=8/8 complete=true contributors=#26, #89, #68
+[critical_needs] none
+========== END DIAGNOSTIC ==========
+[sim 447.1] [eat] Cael-0 ate food
+[sim 448.7] [social] Dex-1 ↔ Bram-0 socialize
+[sim 448.7] [social] Dex-0 ↔ Veda-2 socialize
+[sim 448.9] [gather] Mira-0 gathered food
+[sim 449.1] [social] Mira-1 ↔ Cael-1 socialize
+[sim 449.4] [eat] Mira-0 ate food
+[sim 450.3] [gather] Lyse-1 gathered food
+[sim 450.8] [eat] Lyse-1 ate food
+========== SIM DIAGNOSTIC (sim_time=451.50s wall_clock=9.8s frames=27089) ==========
+[agents] data_entries=10 alive=10
+[actions] wander=2 gather=0 eat=0 rest=7 socialize=1 build=0 attack=0 attack_wall=0 other=0
+[combat] melee_hits=0 deaths_combat=0 deaths_natural=21 shelters_completed=3
+[reproduction] births_this_interval=0 total_births=21 population=10
+[aging] elderly_count=2 natural_deaths_this_interval=0 total_natural_deaths=21
+[territory] factions_with_territory=0 total_radius_sum=0.0
+[walls] total_walls=112 destroyed_this_interval=0 total_destroyed=0
+[gossip] reputation_entries_total=0
+[leaders] factions_with_leader=2 leader_changes_this_interval=0
+[factions] cliques(size>=2)=2 largest_member_count=7
+[relationships] directed_edges=44 max_affection=100.00
+[resources] available=6 depleted=12 total=18
+[build_sites] count=3
+  site id=29 wood=8/8 complete=true contributors=#20, #21, #28
+  site id=30 wood=8/8 complete=true contributors=#28, #26, #68
+  site id=71 wood=8/8 complete=true contributors=#26, #89, #68
+[critical_needs] none
+========== END DIAGNOSTIC ==========
+[sim 451.8] [social] Veda-2 ↔ Dex-0 socialize
+[sim 452.1] [social] Mira-1 ↔ Cael-1 socialize
+[sim 452.2] [social] Veda-0 ↔ Dex-0 socialize
+[sim 452.5] [color] Mira-0: faction 148→123 0052d9→0052d9
+[sim 452.5] [color] Bram-0: faction 148→123 0052d9→0052d9
+[sim 452.8] [social] Cael-0 ↔ Lyse-1 socialize
+[sim 452.8] [social] Lyse-1 ↔ Cael-0 socialize
+[sim 453.3] [social] Dex-1 ↔ Bram-0 socialize
+[sim 454.5] [social] Mira-0 ↔ Mira-1 socialize
+========== SIM DIAGNOSTIC (sim_time=456.52s wall_clock=9.9s frames=27390) ==========
+[agents] data_entries=10 alive=10
+[actions] wander=0 gather=9 eat=0 rest=1 socialize=0 build=0 attack=0 attack_wall=0 other=0
+[combat] melee_hits=0 deaths_combat=0 deaths_natural=21 shelters_completed=3
+[reproduction] births_this_interval=0 total_births=21 population=10
+[aging] elderly_count=3 natural_deaths_this_interval=0 total_natural_deaths=21
+[territory] factions_with_territory=0 total_radius_sum=0.0
+[walls] total_walls=112 destroyed_this_interval=0 total_destroyed=0
+[gossip] reputation_entries_total=0
+[leaders] factions_with_leader=1 leader_changes_this_interval=1
+[factions] cliques(size>=2)=1 largest_member_count=9
+[relationships] directed_edges=44 max_affection=100.00
+[resources] available=7 depleted=11 total=18
+[build_sites] count=3
+  site id=29 wood=8/8 complete=true contributors=#20, #21, #28
+  site id=30 wood=8/8 complete=true contributors=#28, #26, #68
+  site id=71 wood=8/8 complete=true contributors=#26, #89, #68
+[critical_needs] Cael-1[hunger]
+========== END DIAGNOSTIC ==========
+[sim 457.8] [birth] Child Toma-1 (parents Cael-0 + Dex-0) faction_id=123
+[sim 458.5] [color] Toma-1: faction 123→-1 d1d1db→d1d1db
+[sim 459.8] [birth] Child Sora-1 (parents Mira-0 + Bram-0) faction_id=123
+========== SIM DIAGNOSTIC (sim_time=461.53s wall_clock=10.0s frames=27691) ==========
+[agents] data_entries=12 alive=12
+[actions] wander=0 gather=11 eat=0 rest=0 socialize=1 build=0 attack=0 attack_wall=0 other=0
+[combat] melee_hits=0 deaths_combat=0 deaths_natural=21 shelters_completed=3
+[reproduction] births_this_interval=2 total_births=23 population=12
+[aging] elderly_count=4 natural_deaths_this_interval=0 total_natural_deaths=21
+[territory] factions_with_territory=0 total_radius_sum=0.0
+[walls] total_walls=112 destroyed_this_interval=0 total_destroyed=0
+[gossip] reputation_entries_total=0
+[leaders] factions_with_leader=1 leader_changes_this_interval=0
+[factions] cliques(size>=2)=1 largest_member_count=10
+[relationships] directed_edges=44 max_affection=100.00
+[resources] available=7 depleted=11 total=18
+[build_sites] count=3
+  site id=29 wood=8/8 complete=true contributors=#20, #21, #28
+  site id=30 wood=8/8 complete=true contributors=#28, #26, #68
+  site id=71 wood=8/8 complete=true contributors=#26, #89, #68
+[critical_needs] Cael-1[hunger], Veda-2[hunger]
+========== END DIAGNOSTIC ==========
+[sim 461.5] [color] Sora-1: faction 123→-1 d1d1db→d1d1db
+[sim 461.7] [gather] Sora-1 gathered wood
+[sim 462.3] [social] Toma-1 ↔ Lyse-1 socialize
+[sim 465.0] [gather] Lyse-1 gathered food
+[sim 465.0] [gather] Mira-1 gathered food
+[sim 465.2] [eat] Mira-1 ate food
+[sim 465.2] [eat] Lyse-1 ate food
+[sim 466.1] [social] Sora-1 ↔ Cael-1 socialize
+========== SIM DIAGNOSTIC (sim_time=466.55s wall_clock=10.2s frames=27992) ==========
+[agents] data_entries=12 alive=12
+[actions] wander=0 gather=10 eat=0 rest=1 socialize=1 build=0 attack=0 attack_wall=0 other=0
+[combat] melee_hits=0 deaths_combat=0 deaths_natural=21 shelters_completed=3
+[reproduction] births_this_interval=0 total_births=23 population=12
+[aging] elderly_count=5 natural_deaths_this_interval=0 total_natural_deaths=21
+[territory] factions_with_territory=0 total_radius_sum=0.0
+[walls] total_walls=112 destroyed_this_interval=0 total_destroyed=0
+[gossip] reputation_entries_total=0
+[leaders] factions_with_leader=1 leader_changes_this_interval=0
+[factions] cliques(size>=2)=1 largest_member_count=9
+[relationships] directed_edges=52 max_affection=100.00
+[resources] available=7 depleted=11 total=18
+[build_sites] count=3
+  site id=29 wood=8/8 complete=true contributors=#20, #21, #28
+  site id=30 wood=8/8 complete=true contributors=#28, #26, #68
+  site id=71 wood=8/8 complete=true contributors=#26, #89, #68
+[critical_needs] Cael-1[hunger], Veda-2[hunger]
+========== END DIAGNOSTIC ==========
+[sim 466.8] [gather] Toma-1 gathered food
+[sim 467.1] [eat] Toma-1 ate food
+[sim 467.5] [social] Mira-1 ↔ Dex-1 socialize
+[sim 467.9] [social] Toma-1 ↔ Cael-0 socialize
+[sim 470.9] [gather] Veda-0 gathered food
+[sim 471.1] [social] Mira-1 ↔ Sora-1 socialize
+[sim 471.1] [social] Toma-1 ↔ Cael-0 socialize
+[sim 471.3] [eat] Veda-0 ate food
+========== SIM DIAGNOSTIC (sim_time=471.57s wall_clock=10.3s frames=28293) ==========
+[agents] data_entries=12 alive=12
+[actions] wander=1 gather=8 eat=1 rest=2 socialize=0 build=0 attack=0 attack_wall=0 other=0
+[combat] melee_hits=0 deaths_combat=0 deaths_natural=21 shelters_completed=3
+[reproduction] births_this_interval=0 total_births=23 population=12
+[aging] elderly_count=5 natural_deaths_this_interval=0 total_natural_deaths=21
+[territory] factions_with_territory=0 total_radius_sum=0.0
+[walls] total_walls=112 destroyed_this_interval=0 total_destroyed=0
+[gossip] reputation_entries_total=0
+[leaders] factions_with_leader=1 leader_changes_this_interval=0
+[factions] cliques(size>=2)=1 largest_member_count=9
+[relationships] directed_edges=56 max_affection=100.00
+[resources] available=8 depleted=10 total=18
+[build_sites] count=3
+  site id=29 wood=8/8 complete=true contributors=#20, #21, #28
+  site id=30 wood=8/8 complete=true contributors=#28, #26, #68
+  site id=71 wood=8/8 complete=true contributors=#26, #89, #68
+[critical_needs] Cael-1[hunger], Veda-2[hunger]
+========== END DIAGNOSTIC ==========
+[sim 475.0] [social] Lyse-1 ↔ Cael-0 socialize
+[sim 476.3] [social] Sora-1 ↔ Mira-1 socialize
+========== SIM DIAGNOSTIC (sim_time=476.58s wall_clock=10.4s frames=28594) ==========
+[agents] data_entries=12 alive=12
+[actions] wander=0 gather=10 eat=0 rest=0 socialize=2 build=0 attack=0 attack_wall=0 other=0
+[combat] melee_hits=0 deaths_combat=0 deaths_natural=21 shelters_completed=3
+[reproduction] births_this_interval=0 total_births=23 population=12
+[aging] elderly_count=5 natural_deaths_this_interval=0 total_natural_deaths=21
+[territory] factions_with_territory=0 total_radius_sum=0.0
+[walls] total_walls=112 destroyed_this_interval=0 total_destroyed=0
+[gossip] reputation_entries_total=0
+[leaders] factions_with_leader=1 leader_changes_this_interval=0
+[factions] cliques(size>=2)=1 largest_member_count=9
+[relationships] directed_edges=56 max_affection=100.00
+[resources] available=11 depleted=7 total=18
+[build_sites] count=3
+  site id=29 wood=8/8 complete=true contributors=#20, #21, #28
+  site id=30 wood=8/8 complete=true contributors=#28, #26, #68
+  site id=71 wood=8/8 complete=true contributors=#26, #89, #68
+[critical_needs] Cael-1[hunger], Veda-2[hunger], Dex-1[hunger]
+========== END DIAGNOSTIC ==========
+[sim 476.6] [gather] Veda-2 gathered food
+[sim 476.8] [eat] Veda-2 ate food
+[sim 477.0] [social] Veda-0 ↔ Dex-0 socialize
+[sim 477.3] [build] Sora-1 contributed wood (1/8) site=167
+[sim 477.5] [social] Veda-2 ↔ Cael-0 socialize
+[sim 479.8] [gather] Lyse-1 gathered food
+[sim 480.2] [eat] Lyse-1 ate food
+[sim 480.5] [gather] Mira-1 gathered food
+[sim 480.7] [eat] Mira-1 ate food
+========== SIM DIAGNOSTIC (sim_time=481.60s wall_clock=10.5s frames=28895) ==========
+[agents] data_entries=12 alive=12
+[actions] wander=0 gather=10 eat=0 rest=1 socialize=1 build=0 attack=0 attack_wall=0 other=0
+[combat] melee_hits=0 deaths_combat=0 deaths_natural=21 shelters_completed=3
+[reproduction] births_this_interval=0 total_births=23 population=12
+[aging] elderly_count=5 natural_deaths_this_interval=0 total_natural_deaths=21
+[territory] factions_with_territory=0 total_radius_sum=0.0
+[walls] total_walls=112 destroyed_this_interval=0 total_destroyed=0
+[gossip] reputation_entries_total=0
+[leaders] factions_with_leader=1 leader_changes_this_interval=0
+[factions] cliques(size>=2)=1 largest_member_count=9
+[relationships] directed_edges=58 max_affection=100.00
+[resources] available=10 depleted=8 total=18
+[build_sites] count=4
+  site id=29 wood=8/8 complete=true contributors=#20, #21, #28
+  site id=30 wood=8/8 complete=true contributors=#28, #26, #68
+  site id=71 wood=8/8 complete=true contributors=#26, #89, #68
+  site id=167 wood=1/8 complete=false contributors=Sora-1
+[critical_needs] Cael-1[hunger], Dex-1[hunger]
+========== END DIAGNOSTIC ==========
+[sim 482.2] [gather] Sora-1 gathered wood
+[sim 486.2] [death] Cael-1 died (starvation)
+========== SIM DIAGNOSTIC (sim_time=486.62s wall_clock=10.6s frames=29196) ==========
+[agents] data_entries=12 alive=11
+[actions] wander=0 gather=8 eat=0 rest=0 socialize=2 build=1 attack=0 attack_wall=0 other=0
+[combat] melee_hits=0 deaths_combat=0 deaths_natural=22 shelters_completed=3
+[reproduction] births_this_interval=0 total_births=23 population=11
+[aging] elderly_count=4 natural_deaths_this_interval=1 total_natural_deaths=22
+[territory] factions_with_territory=0 total_radius_sum=0.0
+[walls] total_walls=112 destroyed_this_interval=0 total_destroyed=0
+[gossip] reputation_entries_total=0
+[leaders] factions_with_leader=1 leader_changes_this_interval=0
+[factions] cliques(size>=2)=1 largest_member_count=8
+[relationships] directed_edges=51 max_affection=100.00
+[resources] available=9 depleted=9 total=18
+[build_sites] count=4
+  site id=29 wood=8/8 complete=true contributors=#20, #21, #28
+  site id=30 wood=8/8 complete=true contributors=#28, #26, #68
+  site id=71 wood=8/8 complete=true contributors=#26, #89, #68
+  site id=167 wood=1/8 complete=false contributors=Sora-1
+[critical_needs] Bram-0[hunger], Dex-0[hunger], Dex-1[hunger]
+========== END DIAGNOSTIC ==========
+[sim 486.8] [social] Lyse-1 ↔ Cael-0 socialize
+[sim 486.9] [build] Sora-1 contributed wood (2/8) site=167
+[sim 487.5] [social] Mira-1 ↔ Sora-1 socialize
+[sim 488.0] [birth] Child Rook-0 (parents Cael-0 + Dex-0) faction_id=123
+[sim 488.7] [faction] clique fid=148 members=[148, 149, 162] color=0052d9 inherit=123
+[sim 488.7] [faction] clique fid=150 members=[150, 151, 152, 153, 163] color=0052d9 inherit=123
+[sim 488.7] [color] Mira-0: faction 123→148 0052d9→0052d9
+[sim 488.7] [color] Bram-0: faction 123→148 0052d9→0052d9
+[sim 488.7] [color] Cael-0: faction 123→150 0052d9→0052d9
+[sim 488.7] [color] Veda-0: faction 123→150 0052d9→0052d9
+[sim 488.7] [color] Veda-2: faction 123→150 0052d9→0052d9
+[sim 488.7] [color] Dex-0: faction 123→150 0052d9→0052d9
+[sim 488.7] [color] Dex-1: faction 123→148 0052d9→0052d9
+[sim 488.7] [color] Lyse-1: faction 123→150 0052d9→0052d9
+[sim 488.7] [color] Rook-0: faction 123→-1 d1d1db→d1d1db
+[sim 490.0] [birth] Child Sora-0 (parents Mira-0 + Bram-0) faction_id=148
+[sim 491.0] [social] Lyse-1 ↔ Cael-0 socialize
+[sim 491.5] [gather] Dex-0 gathered food
+========== SIM DIAGNOSTIC (sim_time=491.63s wall_clock=10.8s frames=29497) ==========
+[agents] data_entries=14 alive=13
+[actions] wander=0 gather=10 eat=0 rest=0 socialize=3 build=0 attack=0 attack_wall=0 other=0
+[combat] melee_hits=0 deaths_combat=0 deaths_natural=22 shelters_completed=3
+[reproduction] births_this_interval=2 total_births=25 population=13
+[aging] elderly_count=4 natural_deaths_this_interval=0 total_natural_deaths=22
+[territory] factions_with_territory=0 total_radius_sum=0.0
+[walls] total_walls=112 destroyed_this_interval=0 total_destroyed=0
+[gossip] reputation_entries_total=0
+[leaders] factions_with_leader=2 leader_changes_this_interval=3
+[factions] cliques(size>=2)=2 largest_member_count=5
+[relationships] directed_edges=51 max_affection=100.00
+[resources] available=8 depleted=10 total=18
+[build_sites] count=4
+  site id=29 wood=8/8 complete=true contributors=#20, #21, #28
+  site id=30 wood=8/8 complete=true contributors=#28, #26, #68
+  site id=71 wood=8/8 complete=true contributors=#26, #89, #68
+  site id=167 wood=2/8 complete=false contributors=Sora-1
+[critical_needs] Bram-0[hunger], Dex-0[hunger], Dex-1[hunger]
+========== END DIAGNOSTIC ==========
+[sim 491.7] [color] Sora-0: faction 148→-1 d1d1db→d1d1db
+[sim 492.0] [eat] Dex-0 ate food
+[sim 493.0] [social] Veda-2 ↔ Veda-0 socialize
+[sim 493.0] [gather] Sora-1 gathered wood
+[sim 493.1] [social] Dex-0 ↔ Mira-1 socialize
+[sim 493.1] [social] Mira-1 ↔ Dex-0 socialize
+[sim 493.7] [gather] Dex-1 gathered food
+[sim 493.9] [eat] Dex-1 ate food
+[sim 494.1] [social] Sora-0 ↔ Bram-0 socialize
+[sim 495.0] [gather] Toma-1 gathered food
+[sim 495.1] [social] Lyse-1 ↔ Cael-0 socialize
+[sim 495.5] [eat] Toma-1 ate food
+========== SIM DIAGNOSTIC (sim_time=496.65s wall_clock=10.9s frames=29798) ==========
+[agents] data_entries=13 alive=13
+[actions] wander=0 gather=4 eat=0 rest=7 socialize=1 build=1 attack=0 attack_wall=0 other=0
+[combat] melee_hits=0 deaths_combat=0 deaths_natural=22 shelters_completed=3
+[reproduction] births_this_interval=0 total_births=25 population=13
+[aging] elderly_count=4 natural_deaths_this_interval=0 total_natural_deaths=22
+[territory] factions_with_territory=0 total_radius_sum=0.0
+[walls] total_walls=112 destroyed_this_interval=0 total_destroyed=0
+[gossip] reputation_entries_total=0
+[leaders] factions_with_leader=2 leader_changes_this_interval=0
+[factions] cliques(size>=2)=2 largest_member_count=5
+[relationships] directed_edges=48 max_affection=100.00
+[resources] available=8 depleted=10 total=18
+[build_sites] count=4
+  site id=29 wood=8/8 complete=true contributors=#20, #21, #28
+  site id=30 wood=8/8 complete=true contributors=#28, #26, #68
+  site id=71 wood=8/8 complete=true contributors=#26, #89, #68
+  site id=167 wood=2/8 complete=false contributors=Sora-1
+[critical_needs] Bram-0[hunger]
+========== END DIAGNOSTIC ==========
+[sim 496.8] [social] Rook-0 ↔ Lyse-1 socialize
+[sim 497.2] [social] Dex-1 ↔ Lyse-1 socialize
+[sim 497.2] [gather] Bram-0 gathered food
+[sim 497.4] [social] Toma-1 ↔ Cael-0 socialize
+[sim 497.4] [eat] Bram-0 ate food
+[sim 497.5] [build] Sora-1 contributed wood (3/8) site=167
+[sim 498.1] [birth] Child Nim-0 (parents Veda-0 + Veda-2) faction_id=150
+[sim 498.2] [gather] Cael-0 gathered food
+[sim 498.3] [eat] Cael-0 ate food
+[sim 498.4] [social] Mira-0 ↔ Bram-0 socialize
+[sim 498.4] [social] Bram-0 ↔ Mira-0 socialize
+[sim 498.8] [social] Dex-0 ↔ Nim-0 socialize
+[sim 499.1] [social] Nim-0 ↔ Dex-0 socialize
+[sim 500.1] [gather] Mira-1 gathered food
+[sim 500.3] [eat] Mira-1 ate food
+[sim 500.8] [color] Cael-0: faction 150→148 0052d9→0052d9
+[sim 500.8] [color] Veda-0: faction 150→148 0052d9→0052d9
+[sim 500.8] [color] Veda-2: faction 150→148 0052d9→0052d9
+[sim 500.8] [color] Dex-0: faction 150→148 0052d9→0052d9
+[sim 500.8] [color] Lyse-1: faction 150→148 0052d9→0052d9
+[sim 500.8] [color] Toma-1: faction -1→148 d1d1db→0052d9
+[sim 500.8] [color] Nim-0: faction 150→-1 d1d1db→d1d1db
+========== SIM DIAGNOSTIC (sim_time=501.67s wall_clock=11.0s frames=30099) ==========
+[agents] data_entries=14 alive=14
+[actions] wander=1 gather=5 eat=0 rest=8 socialize=0 build=0 attack=0 attack_wall=0 other=0
+[combat] melee_hits=0 deaths_combat=0 deaths_natural=22 shelters_completed=3
+[reproduction] births_this_interval=1 total_births=26 population=14
+[aging] elderly_count=4 natural_deaths_this_interval=0 total_natural_deaths=22
+[territory] factions_with_territory=0 total_radius_sum=0.0
+[walls] total_walls=112 destroyed_this_interval=0 total_destroyed=0
+[gossip] reputation_entries_total=0
+[leaders] factions_with_leader=1 leader_changes_this_interval=2
+[factions] cliques(size>=2)=1 largest_member_count=9
+[relationships] directed_edges=52 max_affection=100.00
+[resources] available=7 depleted=11 total=18
+[build_sites] count=4
+  site id=29 wood=8/8 complete=true contributors=#20, #21, #28
+  site id=30 wood=8/8 complete=true contributors=#28, #26, #68
+  site id=71 wood=8/8 complete=true contributors=#26, #89, #68
+  site id=167 wood=3/8 complete=false contributors=Sora-1
+[critical_needs] Mira-0[hunger], Veda-0[hunger]
+========== END DIAGNOSTIC ==========
+[sim 502.7] [gather] Veda-2 gathered food
+[sim 502.9] [gather] Sora-1 gathered wood
+[sim 503.2] [eat] Veda-2 ate food
+[sim 503.9] [social] Mira-1 ↔ Veda-0 socialize
+[sim 506.0] [social] Veda-2 ↔ Sora-0 socialize
+[sim 506.3] [gather] Nim-0 gathered food
+[sim 506.4] [eat] Nim-0 ate food
+========== SIM DIAGNOSTIC (sim_time=506.68s wall_clock=11.1s frames=30400) ==========
+[agents] data_entries=14 alive=14
+[actions] wander=0 gather=10 eat=1 rest=2 socialize=1 build=0 attack=0 attack_wall=0 other=0
+[combat] melee_hits=0 deaths_combat=0 deaths_natural=22 shelters_completed=3
+[reproduction] births_this_interval=0 total_births=26 population=14
+[aging] elderly_count=4 natural_deaths_this_interval=0 total_natural_deaths=22
+[territory] factions_with_territory=0 total_radius_sum=0.0
+[walls] total_walls=112 destroyed_this_interval=0 total_destroyed=0
+[gossip] reputation_entries_total=0
+[leaders] factions_with_leader=1 leader_changes_this_interval=0
+[factions] cliques(size>=2)=1 largest_member_count=9
+[relationships] directed_edges=60 max_affection=100.00
+[resources] available=5 depleted=13 total=18
+[build_sites] count=4
+  site id=29 wood=8/8 complete=true contributors=#20, #21, #28
+  site id=30 wood=8/8 complete=true contributors=#28, #26, #68
+  site id=71 wood=8/8 complete=true contributors=#26, #89, #68
+  site id=167 wood=3/8 complete=false contributors=Sora-1
+[critical_needs] Mira-0[hunger], Veda-0[hunger]
+========== END DIAGNOSTIC ==========
+[sim 507.6] [social] Mira-1 ↔ Veda-2 socialize
+[sim 508.8] [social] Sora-1 ↔ Nim-0 socialize
+[sim 508.8] [death] Bram-0 died (old_age)
+[sim 509.8] [faction] clique fid=150 members=[150, 151, 152, 153, 162, 163, 165] color=0052d9 inherit=148
+[sim 509.8] [color] Mira-0: faction 148→-1 0052d9→d1d1db
+[sim 509.8] [color] Cael-0: faction 148→150 0052d9→0052d9
+[sim 509.8] [color] Veda-0: faction 148→150 0052d9→0052d9
+[sim 509.8] [color] Veda-2: faction 148→150 0052d9→0052d9
+[sim 509.8] [color] Dex-0: faction 148→150 0052d9→0052d9
+[sim 509.8] [color] Dex-1: faction 148→150 0052d9→0052d9
+[sim 509.8] [color] Lyse-1: faction 148→150 0052d9→0052d9
+[sim 509.8] [color] Toma-1: faction 148→150 0052d9→0052d9
+========== SIM DIAGNOSTIC (sim_time=511.70s wall_clock=11.2s frames=30701) ==========
+[agents] data_entries=14 alive=13
+[actions] wander=0 gather=12 eat=0 rest=1 socialize=0 build=0 attack=0 attack_wall=0 other=0
+[combat] melee_hits=0 deaths_combat=0 deaths_natural=23 shelters_completed=3
+[reproduction] births_this_interval=0 total_births=26 population=13
+[aging] elderly_count=3 natural_deaths_this_interval=1 total_natural_deaths=23
+[territory] factions_with_territory=0 total_radius_sum=0.0
+[walls] total_walls=112 destroyed_this_interval=0 total_destroyed=0
+[gossip] reputation_entries_total=0
+[leaders] factions_with_leader=1 leader_changes_this_interval=2
+[factions] cliques(size>=2)=1 largest_member_count=7
+[relationships] directed_edges=63 max_affection=100.00
+[resources] available=7 depleted=11 total=18
+[build_sites] count=4
+  site id=29 wood=8/8 complete=true contributors=#20, #21, #28
+  site id=30 wood=8/8 complete=true contributors=#28, #26, #68
+  site id=71 wood=8/8 complete=true contributors=#26, #89, #68
+  site id=167 wood=3/8 complete=false contributors=Sora-1
+[critical_needs] Mira-0[hunger], Veda-0[hunger], Sora-1[hunger]
+========== END DIAGNOSTIC ==========
+[sim 512.5] [gather] Rook-0 gathered food
+[sim 512.8] [eat] Rook-0 ate food
+[sim 513.6] [gather] Dex-0 gathered food
+[sim 513.7] [eat] Dex-0 ate food
+[sim 514.0] [gather] Nim-0 gathered food
+[sim 514.1] [eat] Nim-0 ate food
+[sim 515.6] [social] Sora-1 ↔ Nim-0 socialize
+[sim 515.7] [social] Nim-0 ↔ Sora-1 socialize
+[sim 515.9] [gather] Sora-0 gathered food
+[sim 516.4] [eat] Sora-0 ate food
+[sim 516.4] [social] Toma-1 ↔ Dex-1 socialize
+========== SIM DIAGNOSTIC (sim_time=516.72s wall_clock=11.3s frames=31002) ==========
+[agents] data_entries=14 alive=13
+[actions] wander=1 gather=0 eat=1 rest=7 socialize=3 build=1 attack=0 attack_wall=0 other=0
+[combat] melee_hits=0 deaths_combat=0 deaths_natural=23 shelters_completed=3
+[reproduction] births_this_interval=0 total_births=26 population=13
+[aging] elderly_count=3 natural_deaths_this_interval=0 total_natural_deaths=23
+[territory] factions_with_territory=0 total_radius_sum=0.0
+[walls] total_walls=112 destroyed_this_interval=0 total_destroyed=0
+[gossip] reputation_entries_total=0
+[leaders] factions_with_leader=1 leader_changes_this_interval=0
+[factions] cliques(size>=2)=1 largest_member_count=7
+[relationships] directed_edges=65 max_affection=100.00
+[resources] available=4 depleted=14 total=18
+[build_sites] count=4
+  site id=29 wood=8/8 complete=true contributors=#20, #21, #28
+  site id=30 wood=8/8 complete=true contributors=#28, #26, #68
+  site id=71 wood=8/8 complete=true contributors=#26, #89, #68
+  site id=167 wood=3/8 complete=false contributors=Sora-1
+[critical_needs] Mira-0[hunger], Veda-0[hunger], Sora-1[hunger]
+========== END DIAGNOSTIC ==========
+[sim 517.1] [social] Rook-0 ↔ Veda-0 socialize
+[sim 517.5] [social] Mira-0 ↔ Cael-0 socialize
+[sim 517.7] [death] Cael-0 died (old_age)
+[sim 518.3] [social] Lyse-1 ↔ Veda-2 socialize
+[sim 518.3] [social] Sora-0 ↔ Mira-1 socialize
+[sim 518.9] [faction] clique fid=151 members=[151, 152, 153] color=0052d9 inherit=150
+[sim 518.9] [faction] clique fid=162 members=[162, 163, 165] color=0052d9 inherit=150
+[sim 518.9] [color] Veda-0: faction 150→151 0052d9→0052d9
+[sim 518.9] [color] Veda-2: faction 150→151 0052d9→0052d9
+[sim 518.9] [color] Dex-0: faction 150→151 0052d9→0052d9
+[sim 518.9] [color] Dex-1: faction 150→162 0052d9→0052d9
+[sim 518.9] [color] Lyse-1: faction 150→162 0052d9→0052d9
+[sim 518.9] [color] Toma-1: faction 150→162 0052d9→0052d9
+[sim 519.9] [social] Dex-1 ↔ Toma-1 socialize
+[sim 520.2] [social] Dex-0 ↔ Sora-1 socialize
+[sim 520.3] [death] Veda-0 died (old_age)
+[sim 520.7] [death] Mira-0 died (old_age)
+[sim 521.1] [build] Sora-1 contributed wood (4/8) site=167
+[sim 521.2] [social] Rook-0 ↔ Dex-1 socialize
+========== SIM DIAGNOSTIC (sim_time=521.73s wall_clock=11.4s frames=31303) ==========
+[agents] data_entries=13 alive=10
+[actions] wander=1 gather=1 eat=0 rest=6 socialize=2 build=0 attack=0 attack_wall=0 other=0
+[combat] melee_hits=0 deaths_combat=0 deaths_natural=26 shelters_completed=3
+[reproduction] births_this_interval=0 total_births=26 population=10
+[aging] elderly_count=1 natural_deaths_this_interval=3 total_natural_deaths=26
+[territory] factions_with_territory=0 total_radius_sum=0.0
+[walls] total_walls=112 destroyed_this_interval=0 total_destroyed=0
+[gossip] reputation_entries_total=0
+[leaders] factions_with_leader=2 leader_changes_this_interval=3
+[factions] cliques(size>=2)=2 largest_member_count=3
+[relationships] directed_edges=49 max_affection=100.00
+[resources] available=5 depleted=13 total=18
+[build_sites] count=4
+  site id=29 wood=8/8 complete=true contributors=#20, #21, #28
+  site id=30 wood=8/8 complete=true contributors=#28, #26, #68
+  site id=71 wood=8/8 complete=true contributors=#26, #89, #68
+  site id=167 wood=4/8 complete=false contributors=Sora-1
+[critical_needs] Sora-1[hunger]
+========== END DIAGNOSTIC ==========
+[sim 521.9] [faction] clique fid=152 members=[152, 153, 162, 163, 165] color=0052d9 inherit=151
+[sim 521.9] [color] Veda-2: faction 151→152 0052d9→0052d9
+[sim 521.9] [color] Dex-0: faction 151→152 0052d9→0052d9
+[sim 521.9] [color] Dex-1: faction 162→152 0052d9→0052d9
+[sim 521.9] [color] Lyse-1: faction 162→152 0052d9→0052d9
+[sim 521.9] [color] Toma-1: faction 162→152 0052d9→0052d9
+[sim 522.4] [social] Dex-0 ↔ Sora-1 socialize
+[sim 523.4] [social] Sora-0 ↔ Mira-1 socialize
+[sim 525.8] [gather] Sora-1 gathered wood
+[sim 526.5] [social] Dex-0 ↔ Sora-1 socialize
+========== SIM DIAGNOSTIC (sim_time=526.75s wall_clock=11.6s frames=31604) ==========
+[agents] data_entries=13 alive=10
+[actions] wander=0 gather=6 eat=0 rest=1 socialize=3 build=0 attack=0 attack_wall=0 other=0
+[combat] melee_hits=0 deaths_combat=0 deaths_natural=26 shelters_completed=3
+[reproduction] births_this_interval=0 total_births=26 population=10
+[aging] elderly_count=2 natural_deaths_this_interval=0 total_natural_deaths=26
+[territory] factions_with_territory=0 total_radius_sum=0.0
+[walls] total_walls=112 destroyed_this_interval=0 total_destroyed=0
+[gossip] reputation_entries_total=0
+[leaders] factions_with_leader=1 leader_changes_this_interval=3
+[factions] cliques(size>=2)=1 largest_member_count=5
+[relationships] directed_edges=49 max_affection=100.00
+[resources] available=7 depleted=11 total=18
+[build_sites] count=4
+  site id=29 wood=8/8 complete=true contributors=#20, #21, #28
+  site id=30 wood=8/8 complete=true contributors=#28, #26, #68
+  site id=71 wood=8/8 complete=true contributors=#26, #89, #68
+  site id=167 wood=4/8 complete=false contributors=Sora-1
+[critical_needs] Dex-1[hunger], Sora-1[hunger]
+========== END DIAGNOSTIC ==========
+[sim 527.9] [color] Sora-1: faction -1→152 d1d1db→0052d9
+[sim 529.6] [social] Nim-0 ↔ Dex-1 socialize
+[sim 530.3] [gather] Lyse-1 gathered food
+[sim 530.8] [eat] Lyse-1 ate food
+========== SIM DIAGNOSTIC (sim_time=531.77s wall_clock=11.7s frames=31905) ==========
+[agents] data_entries=10 alive=10
+[actions] wander=0 gather=8 eat=0 rest=0 socialize=1 build=1 attack=0 attack_wall=0 other=0
+[combat] melee_hits=0 deaths_combat=0 deaths_natural=26 shelters_completed=3
+[reproduction] births_this_interval=0 total_births=26 population=10
+[aging] elderly_count=2 natural_deaths_this_interval=0 total_natural_deaths=26
+[territory] factions_with_territory=0 total_radius_sum=0.0
+[walls] total_walls=112 destroyed_this_interval=0 total_destroyed=0
+[gossip] reputation_entries_total=0
+[leaders] factions_with_leader=1 leader_changes_this_interval=0
+[factions] cliques(size>=2)=1 largest_member_count=6
+[relationships] directed_edges=38 max_affection=59.47
+[resources] available=9 depleted=9 total=18
+[build_sites] count=4
+  site id=29 wood=8/8 complete=true contributors=#20, #21, #28
+  site id=30 wood=8/8 complete=true contributors=#28, #26, #68
+  site id=71 wood=8/8 complete=true contributors=#26, #89, #68
+  site id=167 wood=4/8 complete=false contributors=Sora-1
+[critical_needs] Dex-1[hunger], Sora-1[hunger]
+========== END DIAGNOSTIC ==========
+[sim 531.8] [social] Sora-0 ↔ Mira-1 socialize
+[sim 532.9] [build] Sora-1 contributed wood (5/8) site=167
+[sim 533.3] [gather] Toma-1 gathered food
+[sim 533.7] [eat] Toma-1 ate food
+[sim 533.9] [social] Sora-0 ↔ Mira-1 socialize
+[sim 534.9] [gather] Veda-2 gathered food
+[sim 535.2] [eat] Veda-2 ate food
+========== SIM DIAGNOSTIC (sim_time=536.78s wall_clock=11.8s frames=32206) ==========
+[agents] data_entries=10 alive=10
+[actions] wander=0 gather=10 eat=0 rest=0 socialize=0 build=0 attack=0 attack_wall=0 other=0
+[combat] melee_hits=0 deaths_combat=0 deaths_natural=26 shelters_completed=3
+[reproduction] births_this_interval=0 total_births=26 population=10
+[aging] elderly_count=2 natural_deaths_this_interval=0 total_natural_deaths=26
+[territory] factions_with_territory=0 total_radius_sum=0.0
+[walls] total_walls=112 destroyed_this_interval=0 total_destroyed=0
+[gossip] reputation_entries_total=0
+[leaders] factions_with_leader=1 leader_changes_this_interval=0
+[factions] cliques(size>=2)=1 largest_member_count=6
+[relationships] directed_edges=38 max_affection=59.47
+[resources] available=10 depleted=8 total=18
+[build_sites] count=4
+  site id=29 wood=8/8 complete=true contributors=#20, #21, #28
+  site id=30 wood=8/8 complete=true contributors=#28, #26, #68
+  site id=71 wood=8/8 complete=true contributors=#26, #89, #68
+  site id=167 wood=5/8 complete=false contributors=Sora-1
+[critical_needs] Dex-1[hunger], Sora-1[hunger]
+========== END DIAGNOSTIC ==========
+[sim 537.1] [gather] Sora-1 gathered wood
+[sim 538.5] [gather] Dex-1 gathered food
+[sim 538.8] [eat] Dex-1 ate food
+[sim 539.1] [social] Toma-1 ↔ Nim-0 socialize
+[sim 539.4] [social] Dex-0 ↔ Veda-2 socialize
+[sim 540.6] [gather] Sora-0 gathered food
+[sim 540.7] [eat] Sora-0 ate food
+[sim 541.0] [social] Lyse-1 ↔ Dex-1 socialize
+[sim 541.7] [gather] Nim-0 gathered food
+========== SIM DIAGNOSTIC (sim_time=541.80s wall_clock=11.9s frames=32507) ==========
+[agents] data_entries=10 alive=10
+[actions] wander=0 gather=3 eat=0 rest=6 socialize=1 build=0 attack=0 attack_wall=0 other=0
+[combat] melee_hits=0 deaths_combat=0 deaths_natural=26 shelters_completed=3
+[reproduction] births_this_interval=0 total_births=26 population=10
+[aging] elderly_count=2 natural_deaths_this_interval=0 total_natural_deaths=26
+[territory] factions_with_territory=0 total_radius_sum=0.0
+[walls] total_walls=112 destroyed_this_interval=0 total_destroyed=0
+[gossip] reputation_entries_total=0
+[leaders] factions_with_leader=1 leader_changes_this_interval=0
+[factions] cliques(size>=2)=1 largest_member_count=6
+[relationships] directed_edges=40 max_affection=60.00
+[resources] available=6 depleted=12 total=18
+[build_sites] count=4
+  site id=29 wood=8/8 complete=true contributors=#20, #21, #28
+  site id=30 wood=8/8 complete=true contributors=#28, #26, #68
+  site id=71 wood=8/8 complete=true contributors=#26, #89, #68
+  site id=167 wood=5/8 complete=false contributors=Sora-1
+[critical_needs] Sora-1[hunger]
+========== END DIAGNOSTIC ==========
+[sim 542.0] [eat] Nim-0 ate food
+[sim 542.1] [gather] Mira-1 gathered food
+[sim 542.2] [eat] Mira-1 ate food
+[sim 543.0] [faction] clique fid=164 members=[164, 169] color=d93900 inherit=new
+[sim 543.0] [color] Mira-1: faction -1→164 d1d1db→d93900
+[sim 543.0] [color] Sora-0: faction -1→164 d1d1db→d93900
+[sim 543.9] [gather] Veda-2 gathered food
+[sim 544.0] [eat] Veda-2 ate food
+[sim 544.3] [death] Sora-1 died (starvation)
+[sim 544.7] [social] Veda-2 ↔ Dex-0 socialize
+[sim 545.6] [social] Nim-0 ↔ Mira-1 socialize
+[sim 546.2] [social] Sora-0 ↔ Nim-0 socialize
+========== SIM DIAGNOSTIC (sim_time=546.82s wall_clock=12.0s frames=32808) ==========
+[agents] data_entries=10 alive=9
+[actions] wander=0 gather=6 eat=0 rest=1 socialize=2 build=0 attack=0 attack_wall=0 other=0
+[combat] melee_hits=0 deaths_combat=0 deaths_natural=27 shelters_completed=3
+[reproduction] births_this_interval=0 total_births=26 population=9
+[aging] elderly_count=3 natural_deaths_this_interval=1 total_natural_deaths=27
+[territory] factions_with_territory=0 total_radius_sum=0.0
+[walls] total_walls=112 destroyed_this_interval=0 total_destroyed=0
+[gossip] reputation_entries_total=0
+[leaders] factions_with_leader=2 leader_changes_this_interval=1
+[factions] cliques(size>=2)=2 largest_member_count=5
+[relationships] directed_edges=41 max_affection=66.25
+[resources] available=8 depleted=10 total=18
+[build_sites] count=4
+  site id=29 wood=8/8 complete=true contributors=#20, #21, #28
+  site id=30 wood=8/8 complete=true contributors=#28, #26, #68
+  site id=71 wood=8/8 complete=true contributors=#26, #89, #68
+  site id=167 wood=5/8 complete=false contributors=Sora-1
+[critical_needs] none
+========== END DIAGNOSTIC ==========
+[sim 547.4] [gather] Lyse-1 gathered food
+[sim 547.9] [eat] Lyse-1 ate food
+[sim 548.4] [social] Veda-2 ↔ Dex-0 socialize
+[sim 550.4] [social] Lyse-1 ↔ Dex-1 socialize
+[sim 550.5] [birth] Child Bram-1 (parents Veda-2 + Dex-0) faction_id=152
+[sim 550.7] [social] Veda-2 ↔ Bram-1 socialize
+========== SIM DIAGNOSTIC (sim_time=551.83s wall_clock=12.1s frames=33109) ==========
+[agents] data_entries=11 alive=10
+[actions] wander=0 gather=7 eat=0 rest=1 socialize=2 build=0 attack=0 attack_wall=0 other=0
+[combat] melee_hits=0 deaths_combat=0 deaths_natural=27 shelters_completed=3
+[reproduction] births_this_interval=1 total_births=27 population=10
+[aging] elderly_count=3 natural_deaths_this_interval=0 total_natural_deaths=27
+[territory] factions_with_territory=0 total_radius_sum=0.0
+[walls] total_walls=112 destroyed_this_interval=0 total_destroyed=0
+[gossip] reputation_entries_total=0
+[leaders] factions_with_leader=2 leader_changes_this_interval=0
+[factions] cliques(size>=2)=2 largest_member_count=6
+[relationships] directed_edges=43 max_affection=84.25
+[resources] available=7 depleted=11 total=18
+[build_sites] count=4
+  site id=29 wood=8/8 complete=true contributors=#20, #21, #28
+  site id=30 wood=8/8 complete=true contributors=#28, #26, #68
+  site id=71 wood=8/8 complete=true contributors=#26, #89, #68
+  site id=167 wood=5/8 complete=false contributors=Sora-1
+[critical_needs] none
+========== END DIAGNOSTIC ==========
+[sim 552.0] [color] Bram-1: faction 152→-1 d1d1db→d1d1db
+[sim 552.4] [social] Lyse-1 ↔ Bram-1 socialize
+[sim 553.8] [social] Veda-2 ↔ Dex-1 socialize
+[sim 556.1] [gather] Toma-1 gathered food
+[sim 556.3] [social] Rook-0 ↔ Mira-1 socialize
+[sim 556.4] [eat] Toma-1 ate food
+========== SIM DIAGNOSTIC (sim_time=556.85s wall_clock=12.2s frames=33410) ==========
+[agents] data_entries=10 alive=10
+[actions] wander=0 gather=7 eat=1 rest=0 socialize=2 build=0 attack=0 attack_wall=0 other=0
+[combat] melee_hits=0 deaths_combat=0 deaths_natural=27 shelters_completed=3
+[reproduction] births_this_interval=0 total_births=27 population=10
+[aging] elderly_count=3 natural_deaths_this_interval=0 total_natural_deaths=27
+[territory] factions_with_territory=0 total_radius_sum=0.0
+[walls] total_walls=112 destroyed_this_interval=0 total_destroyed=0
+[gossip] reputation_entries_total=0
+[leaders] factions_with_leader=2 leader_changes_this_interval=0
+[factions] cliques(size>=2)=2 largest_member_count=5
+[relationships] directed_edges=44 max_affection=84.25
+[resources] available=7 depleted=11 total=18
+[build_sites] count=4
+  site id=29 wood=8/8 complete=true contributors=#20, #21, #28
+  site id=30 wood=8/8 complete=true contributors=#28, #26, #68
+  site id=71 wood=8/8 complete=true contributors=#26, #89, #68
+  site id=167 wood=5/8 complete=false contributors=#166
+[critical_needs] Dex-0[hunger]
+========== END DIAGNOSTIC ==========
+[sim 557.4] [social] Veda-2 ↔ Dex-1 socialize
+[sim 557.7] [gather] Mira-1 gathered food
+[sim 558.2] [eat] Mira-1 ate food
+[sim 558.9] [social] Nim-0 ↔ Sora-0 socialize
+[sim 559.4] [social] Toma-1 ↔ Veda-2 socialize
+[sim 561.0] [gather] Rook-0 gathered food
+[sim 561.1] [color] Nim-0: faction -1→164 d1d1db→d93900
+[sim 561.4] [eat] Rook-0 ate food
+========== SIM DIAGNOSTIC (sim_time=561.87s wall_clock=12.3s frames=33711) ==========
+[agents] data_entries=10 alive=10
+[actions] wander=0 gather=4 eat=1 rest=4 socialize=1 build=0 attack=0 attack_wall=0 other=0
+[combat] melee_hits=0 deaths_combat=0 deaths_natural=27 shelters_completed=3
+[reproduction] births_this_interval=0 total_births=27 population=10
+[aging] elderly_count=3 natural_deaths_this_interval=0 total_natural_deaths=27
+[territory] factions_with_territory=0 total_radius_sum=0.0
+[walls] total_walls=112 destroyed_this_interval=0 total_destroyed=0
+[gossip] reputation_entries_total=0
+[leaders] factions_with_leader=2 leader_changes_this_interval=2
+[factions] cliques(size>=2)=2 largest_member_count=5
+[relationships] directed_edges=48 max_affection=89.75
+[resources] available=6 depleted=12 total=18
+[build_sites] count=4
+  site id=29 wood=8/8 complete=true contributors=#20, #21, #28
+  site id=30 wood=8/8 complete=true contributors=#28, #26, #68
+  site id=71 wood=8/8 complete=true contributors=#26, #89, #68
+  site id=167 wood=5/8 complete=false contributors=#166
+[critical_needs] Dex-0[hunger]
+========== END DIAGNOSTIC ==========
+[sim 562.3] [social] Mira-1 ↔ Sora-0 socialize
+[sim 563.6] [social] Veda-2 ↔ Toma-1 socialize
+[sim 563.7] [social] Toma-1 ↔ Veda-2 socialize
+[sim 563.8] [gather] Bram-1 gathered food
+[sim 564.0] [eat] Bram-1 ate food
+[sim 565.9] [gather] Nim-0 gathered food
+[sim 566.3] [eat] Nim-0 ate food
+[sim 566.3] [social] Bram-1 ↔ Lyse-1 socialize
+========== SIM DIAGNOSTIC (sim_time=566.88s wall_clock=12.4s frames=34012) ==========
+[agents] data_entries=10 alive=10
+[actions] wander=0 gather=5 eat=0 rest=1 socialize=4 build=0 attack=0 attack_wall=0 other=0
+[combat] melee_hits=0 deaths_combat=0 deaths_natural=27 shelters_completed=3
+[reproduction] births_this_interval=0 total_births=27 population=10
+[aging] elderly_count=3 natural_deaths_this_interval=0 total_natural_deaths=27
+[territory] factions_with_territory=0 total_radius_sum=0.0
+[walls] total_walls=112 destroyed_this_interval=0 total_destroyed=0
+[gossip] reputation_entries_total=0
+[leaders] factions_with_leader=2 leader_changes_this_interval=0
+[factions] cliques(size>=2)=2 largest_member_count=5
+[relationships] directed_edges=50 max_affection=89.75
+[resources] available=6 depleted=12 total=18
+[build_sites] count=4
+  site id=29 wood=8/8 complete=true contributors=#20, #21, #28
+  site id=30 wood=8/8 complete=true contributors=#28, #26, #68
+  site id=71 wood=8/8 complete=true contributors=#26, #89, #68
+  site id=167 wood=5/8 complete=false contributors=#166
+[critical_needs] Dex-0[hunger]
+========== END DIAGNOSTIC ==========
+[sim 566.9] [social] Mira-1 ↔ Sora-0 socialize
+[sim 568.3] [social] Dex-0 ↔ Dex-1 socialize
+[sim 569.3] [social] Bram-1 ↔ Mira-1 socialize
+[sim 569.4] [social] Nim-0 ↔ Mira-1 socialize
+[sim 571.6] [gather] Lyse-1 gathered food
+[sim 571.7] [eat] Lyse-1 ate food
+========== SIM DIAGNOSTIC (sim_time=571.90s wall_clock=12.5s frames=34313) ==========
+[agents] data_entries=10 alive=10
+[actions] wander=0 gather=7 eat=1 rest=0 socialize=2 build=0 attack=0 attack_wall=0 other=0
+[combat] melee_hits=0 deaths_combat=0 deaths_natural=27 shelters_completed=3
+[reproduction] births_this_interval=0 total_births=27 population=10
+[aging] elderly_count=4 natural_deaths_this_interval=0 total_natural_deaths=27
+[territory] factions_with_territory=0 total_radius_sum=0.0
+[walls] total_walls=112 destroyed_this_interval=0 total_destroyed=0
+[gossip] reputation_entries_total=0
+[leaders] factions_with_leader=2 leader_changes_this_interval=0
+[factions] cliques(size>=2)=2 largest_member_count=5
+[relationships] directed_edges=54 max_affection=89.75
+[resources] available=9 depleted=9 total=18
+[build_sites] count=4
+  site id=29 wood=8/8 complete=true contributors=#20, #21, #28
+  site id=30 wood=8/8 complete=true contributors=#28, #26, #68
+  site id=71 wood=8/8 complete=true contributors=#26, #89, #68
+  site id=167 wood=5/8 complete=false contributors=#166
+[critical_needs] Dex-0[hunger], Dex-1[hunger]
+========== END DIAGNOSTIC ==========
+[sim 572.6] [social] Dex-0 ↔ Dex-1 socialize
+[sim 572.6] [social] Lyse-1 ↔ Toma-1 socialize
+[sim 574.6] [social] Dex-0 ↔ Lyse-1 socialize
+[sim 575.6] [social] Rook-0 ↔ Mira-1 socialize
+[sim 576.2] [social] Lyse-1 ↔ Dex-0 socialize
+[sim 576.2] [gather] Bram-1 gathered food
+[sim 576.4] [eat] Bram-1 ate food
+========== SIM DIAGNOSTIC (sim_time=576.92s wall_clock=12.6s frames=34614) ==========
+[agents] data_entries=10 alive=10
+[actions] wander=0 gather=7 eat=0 rest=1 socialize=2 build=0 attack=0 attack_wall=0 other=0
+[combat] melee_hits=0 deaths_combat=0 deaths_natural=27 shelters_completed=3
+[reproduction] births_this_interval=0 total_births=27 population=10
+[aging] elderly_count=4 natural_deaths_this_interval=0 total_natural_deaths=27
+[territory] factions_with_territory=0 total_radius_sum=0.0
+[walls] total_walls=112 destroyed_this_interval=0 total_destroyed=0
+[gossip] reputation_entries_total=0
+[leaders] factions_with_leader=2 leader_changes_this_interval=0
+[factions] cliques(size>=2)=2 largest_member_count=5
+[relationships] directed_edges=56 max_affection=90.00
+[resources] available=10 depleted=8 total=18
+[build_sites] count=4
+  site id=29 wood=8/8 complete=true contributors=#20, #21, #28
+  site id=30 wood=8/8 complete=true contributors=#28, #26, #68
+  site id=71 wood=8/8 complete=true contributors=#26, #89, #68
+  site id=167 wood=5/8 complete=false contributors=#166
+[critical_needs] Dex-0[hunger], Dex-1[hunger]
+========== END DIAGNOSTIC ==========
+[sim 578.7] [social] Lyse-1 ↔ Dex-0 socialize
+[sim 578.9] [gather] Sora-0 gathered food
+[sim 578.9] [eat] Sora-0 ate food
+[sim 579.4] [gather] Veda-2 gathered food
+[sim 579.7] [eat] Veda-2 ate food
+[sim 580.5] [social] Rook-0 ↔ Bram-1 socialize
+[sim 580.7] [social] Bram-1 ↔ Rook-0 socialize
+[sim 580.8] [birth] Child Mira-2 (parents Veda-2 + Dex-0) faction_id=152
+========== SIM DIAGNOSTIC (sim_time=581.93s wall_clock=12.7s frames=34915) ==========
+[agents] data_entries=11 alive=11
+[actions] wander=0 gather=1 eat=0 rest=10 socialize=0 build=0 attack=0 attack_wall=0 other=0
+[combat] melee_hits=0 deaths_combat=0 deaths_natural=27 shelters_completed=3
+[reproduction] births_this_interval=1 total_births=28 population=11
+[aging] elderly_count=5 natural_deaths_this_interval=0 total_natural_deaths=27
+[territory] factions_with_territory=0 total_radius_sum=0.0
+[walls] total_walls=112 destroyed_this_interval=0 total_destroyed=0
+[gossip] reputation_entries_total=0
+[leaders] factions_with_leader=2 leader_changes_this_interval=0
+[factions] cliques(size>=2)=2 largest_member_count=6
+[relationships] directed_edges=62 max_affection=100.00
+[resources] available=9 depleted=9 total=18
+[build_sites] count=4
+  site id=29 wood=8/8 complete=true contributors=#20, #21, #28
+  site id=30 wood=8/8 complete=true contributors=#28, #26, #68
+  site id=71 wood=8/8 complete=true contributors=#26, #89, #68
+  site id=167 wood=5/8 complete=false contributors=#166
+[critical_needs] Dex-0[hunger], Dex-1[hunger]
+========== END DIAGNOSTIC ==========
+[sim 582.2] [color] Mira-2: faction 152→-1 d1d1db→d1d1db
+[sim 582.8] [social] Sora-0 ↔ Nim-0 socialize
+[sim 583.3] [gather] Toma-1 gathered food
+[sim 583.8] [eat] Toma-1 ate food
+[sim 583.9] [social] Lyse-1 ↔ Dex-0 socialize
+[sim 584.6] [social] Rook-0 ↔ Mira-1 socialize
+[sim 585.3] [social] Veda-2 ↔ Dex-0 socialize
+[sim 585.3] [social] Toma-1 ↔ Bram-1 socialize
+[sim 586.5] [gather] Bram-1 gathered food
+[sim 586.6] [death] Dex-0 died (starvation)
+[sim 586.7] [eat] Bram-1 ate food
+========== SIM DIAGNOSTIC (sim_time=586.95s wall_clock=12.8s frames=35216) ==========
+[agents] data_entries=11 alive=10
+[actions] wander=0 gather=5 eat=1 rest=3 socialize=1 build=0 attack=0 attack_wall=0 other=0
+[combat] melee_hits=0 deaths_combat=0 deaths_natural=28 shelters_completed=3
+[reproduction] births_this_interval=0 total_births=28 population=10
+[aging] elderly_count=4 natural_deaths_this_interval=1 total_natural_deaths=28
+[territory] factions_with_territory=0 total_radius_sum=0.0
+[walls] total_walls=112 destroyed_this_interval=0 total_destroyed=0
+[gossip] reputation_entries_total=0
+[leaders] factions_with_leader=2 leader_changes_this_interval=0
+[factions] cliques(size>=2)=2 largest_member_count=4
+[relationships] directed_edges=64 max_affection=100.00
+[resources] available=8 depleted=10 total=18
+[build_sites] count=4
+  site id=29 wood=8/8 complete=true contributors=#20, #21, #28
+  site id=30 wood=8/8 complete=true contributors=#28, #26, #68
+  site id=71 wood=8/8 complete=true contributors=#26, #89, #68
+  site id=167 wood=5/8 complete=false contributors=#166
+[critical_needs] Dex-1[hunger]
+========== END DIAGNOSTIC ==========
+[sim 587.1] [social] Rook-0 ↔ Toma-1 socialize
+[sim 588.2] [gather] Mira-2 gathered food
+[sim 588.5] [eat] Mira-2 ate food
+========== SIM DIAGNOSTIC (sim_time=591.97s wall_clock=12.9s frames=35517) ==========
+[agents] data_entries=11 alive=10
+[actions] wander=0 gather=8 eat=0 rest=0 socialize=2 build=0 attack=0 attack_wall=0 other=0
+[combat] melee_hits=0 deaths_combat=0 deaths_natural=28 shelters_completed=3
+[reproduction] births_this_interval=0 total_births=28 population=10
+[aging] elderly_count=4 natural_deaths_this_interval=0 total_natural_deaths=28
+[territory] factions_with_territory=0 total_radius_sum=0.0
+[walls] total_walls=112 destroyed_this_interval=0 total_destroyed=0
+[gossip] reputation_entries_total=0
+[leaders] factions_with_leader=2 leader_changes_this_interval=1
+[factions] cliques(size>=2)=2 largest_member_count=4
+[relationships] directed_edges=64 max_affection=100.00
+[resources] available=9 depleted=9 total=18
+[build_sites] count=4
+  site id=29 wood=8/8 complete=true contributors=#20, #21, #28
+  site id=30 wood=8/8 complete=true contributors=#28, #26, #68
+  site id=71 wood=8/8 complete=true contributors=#26, #89, #68
+  site id=167 wood=5/8 complete=false contributors=#166
+[critical_needs] Dex-1[hunger]
+========== END DIAGNOSTIC ==========
+[sim 592.7] [social] Bram-1 ↔ Nim-0 socialize
+[sim 592.9] [death] Veda-2 died (old_age)
+[sim 594.3] [faction] clique fid=162 members=[162, 163, 165] color=0052d9 inherit=152
+[sim 594.3] [color] Dex-1: faction 152→162 0052d9→0052d9
+[sim 594.3] [color] Lyse-1: faction 152→162 0052d9→0052d9
+[sim 594.3] [color] Toma-1: faction 152→162 0052d9→0052d9
+[sim 595.1] [social] Mira-2 ↔ Lyse-1 socialize
+[sim 595.9] [social] Bram-1 ↔ Nim-0 socialize
+[sim 596.3] [gather] Sora-0 gathered food
+[sim 596.3] [gather] Rook-0 gathered food
+[sim 596.5] [eat] Sora-0 ate food
+[sim 596.5] [eat] Rook-0 ate food
+========== SIM DIAGNOSTIC (sim_time=596.98s wall_clock=13.0s frames=35818) ==========
+[agents] data_entries=10 alive=9
+[actions] wander=0 gather=5 eat=2 rest=1 socialize=1 build=0 attack=0 attack_wall=0 other=0
+[combat] melee_hits=0 deaths_combat=0 deaths_natural=29 shelters_completed=3
+[reproduction] births_this_interval=0 total_births=28 population=9
+[aging] elderly_count=3 natural_deaths_this_interval=1 total_natural_deaths=29
+[territory] factions_with_territory=0 total_radius_sum=0.0
+[walls] total_walls=112 destroyed_this_interval=0 total_destroyed=0
+[gossip] reputation_entries_total=0
+[leaders] factions_with_leader=2 leader_changes_this_interval=2
+[factions] cliques(size>=2)=2 largest_member_count=3
+[relationships] directed_edges=52 max_affection=68.02
+[resources] available=9 depleted=9 total=18
+[build_sites] count=4
+  site id=29 wood=8/8 complete=true contributors=#20, #21, #28
+  site id=30 wood=8/8 complete=true contributors=#28, #26, #68
+  site id=71 wood=8/8 complete=true contributors=#26, #89, #68
+  site id=167 wood=5/8 complete=false contributors=#166
+[critical_needs] Dex-1[hunger]
+========== END DIAGNOSTIC ==========
+[sim 597.5] [gather] Lyse-1 gathered food
+[sim 597.8] [social] Dex-1 ↔ Rook-0 socialize
+[sim 598.0] [eat] Lyse-1 ate food
+[sim 598.3] [social] Mira-2 ↔ Lyse-1 socialize
+[sim 599.3] [social] Sora-0 ↔ Rook-0 socialize
+[cleanup_verify] witness_keys=0 (cap=500) orphan_relationship_refs=0 orphan_reputation_refs=0
+========== FINAL METRICS (sim_time=600.00s frames=36000) ==========
+alive_agents=9 data_entries=10 distinct_factions_active=2
+total_births=28 deaths_combat=0 deaths_natural=29
+walls_built_total=112 walls_destroyed_total=0 walls_remaining=112
+shelters_completed=3 territories_established=2 leader_changes_total=70
+combat_melee_hits=0 max_affection=70.77 reputation_entries_total=0
+========== END FINAL METRICS ==========
+SimDebugLog: exported 1053 interaction events to /Users/davidcapone/Library/Application Support/Godot/app_userdata/ThePaleVs1/headless_sim_debug_log.json
+WARNING: ObjectDB instances leaked at exit (run with --verbose for details).
+     at: cleanup (core/object/object.cpp:2641)

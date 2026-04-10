@@ -20,6 +20,8 @@ var caution: float = 0.5
 var hunger: float = 100.0
 var rest: float = 100.0
 var social: float = 100.0
+## Sim seconds spent consecutively at/below WorldManager.STARVATION_HUNGER_THRESHOLD; reset when fed.
+var hunger_critical_time: float = 0.0
 
 # Position in world space. Updated by AgentBody when bodied.
 var position: Vector3 = Vector3.ZERO
@@ -71,6 +73,7 @@ func record_memory(description: String) -> void:
 	memory.append({"description": description, "timestamp": Time.get_ticks_msec() / 1000.0})
 	while memory.size() > MAX_MEMORIES:
 		memory.pop_front()
+	SimAuditLog.log_memory(id, agent_name, description)
 
 
 func get_affection(other_id: int) -> float:
@@ -79,7 +82,11 @@ func get_affection(other_id: int) -> float:
 
 func modify_affection(other_id: int, delta: float) -> void:
 	var current: float = get_affection(other_id)
-	relationships[other_id] = clamp(current + delta, -100.0, 100.0)
+	var new_val: float = clamp(current + delta, -100.0, 100.0)
+	relationships[other_id] = new_val
+	var actual: float = new_val - current
+	if absf(actual) > 1e-5:
+		SimAuditLog.log_affection(id, agent_name, other_id, actual, current, new_val, "")
 
 
 func get_reputation(target_agent_id: int) -> float:
@@ -88,7 +95,11 @@ func get_reputation(target_agent_id: int) -> float:
 
 func modify_reputation(target_agent_id: int, delta: float) -> void:
 	var current: float = get_reputation(target_agent_id)
-	reputation[target_agent_id] = clamp(current + delta, -100.0, 100.0)
+	var new_val: float = clamp(current + delta, -100.0, 100.0)
+	reputation[target_agent_id] = new_val
+	var actual: float = new_val - current
+	if absf(actual) > 1e-5:
+		SimAuditLog.log_reputation(id, agent_name, target_agent_id, actual, current, new_val, "")
 
 
 func has_memory_containing(substr: String) -> bool:

@@ -4,8 +4,8 @@
 [ext_resource type="PackedScene" uid="uid://6d5814xhg3d1" path="res://prefabs/food_source.tscn" id="2_fd"]
 [ext_resource type="PackedScene" uid="uid://b6r1nvd8kx681" path="res://prefabs/wood_source.tscn" id="3_wd"]
 [ext_resource type="PackedScene" uid="uid://c5ts47xbu5l4k" path="res://prefabs/build_site.tscn" id="4_bs"]
-[ext_resource type="PackedScene" path="res://prefabs/wall_segment.tscn" id="4_ws"]
-[ext_resource type="PackedScene" path="res://prefabs/wall_gate.tscn" id="4_wg"]
+[ext_resource type="PackedScene" uid="uid://dyev1chjxueoe" path="res://prefabs/wall_gate.tscn" id="4_wg"]
+[ext_resource type="PackedScene" uid="uid://dxp8ape3yfbqu" path="res://prefabs/wall_segment.tscn" id="4_ws"]
 [ext_resource type="Script" uid="uid://doskd2hs12i3e" path="res://scripts/world_manager.gd" id="5_wm"]
 [ext_resource type="Script" uid="uid://bd0qfitsw8bfi" path="res://scripts/debug_overlay.gd" id="6_db"]
 [ext_resource type="Script" uid="uid://cq7c384kwm3q2" path="res://scripts/fly_camera.gd" id="7_fc"]
@@ -62,5 +62,3 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("6_db")
-world_manager = NodePath("../WorldManager")
-camera = NodePath("../Camera3D")

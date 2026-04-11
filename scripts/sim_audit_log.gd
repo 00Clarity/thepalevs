@@ -19,9 +19,10 @@ func begin_session(world: Node, audit_level: int) -> void:
 		return
 	var dir_rel := "user://audit_logs"
 	var dir_abs := ProjectSettings.globalize_path(dir_rel)
-	var err := DirAccess.make_dir_recursive_absolute(dir_abs)
-	if err != OK and err != ERR_ALREADY_EXISTS:
-		push_warning("AuditLog: make_dir_recursive_absolute %s returned %d" % [dir_abs, err])
+	if not DirAccess.dir_exists_absolute(dir_abs):
+		var err := DirAccess.make_dir_recursive_absolute(dir_abs)
+		if err != OK:
+			push_warning("AuditLog: make_dir_recursive_absolute %s returned %d" % [dir_abs, err])
 	var stamp := int(Time.get_unix_time_from_system())
 	_session_relpath = "%s/run_%d.jsonl" % [dir_rel, stamp]
 	_file = FileAccess.open(_session_relpath, FileAccess.WRITE)

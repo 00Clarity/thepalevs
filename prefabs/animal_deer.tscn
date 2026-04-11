@@ -1,4 +1,4 @@
-[gd_scene load_steps=4 format=3 uid="uid://bqj8deerprefab01"]
+[gd_scene format=3 uid="uid://cw0hknj74k4fc"]
 
 [ext_resource type="Script" path="res://scripts/animal_deer.gd" id="1_deer"]
 

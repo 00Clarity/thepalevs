@@ -50,6 +50,10 @@ var home_site_id: int = -1
 # What the agent is currently doing
 var current_action: String = "wander"
 var current_target_id: int = -1
+## Sim seconds remaining for committed multi-step actions (hunt/build/craft/deposit/withdraw); skips utility re-pick while > 0.
+var current_action_commitment_remaining: float = 0.0
+## Set true when this agent takes melee damage; AgentBody clears commitment on next tick.
+var commitment_interrupt_attack: bool = false
 
 # Carrying - simple single-slot inventory for v1. "none" / "food" / "wood" / "food_rich"
 var carrying: String = "none"

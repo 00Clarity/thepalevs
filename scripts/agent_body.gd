@@ -21,6 +21,7 @@ var _base_move_speed: float = 3.5
 var _social_debug_cooldown: float = 0.0
 var _audit_state_accum: float = 0.0
 var _gather_progress: float = 0.0
+var _needs_immediate_reeval: bool = false
 
 
 func initialize(agent_data: AgentData, world_ref: WorldManager) -> void:
@@ -91,6 +92,25 @@ func _physics_process(delta: float) -> void:
 	else:
 		data.hunger_critical_time = 0.0
 
+	if data.commitment_interrupt_attack:
+		data.commitment_interrupt_attack = false
+		if data.current_action_commitment_remaining > 0.0:
+			_commitment_emergency_cancel("attacked")
+
+	if data.current_action_commitment_remaining > 0.0:
+		if data.hunger < 20.0:
+			_commitment_emergency_cancel("hunger_critical")
+		elif data.rest < 15.0:
+			_commitment_emergency_cancel("rest_critical")
+		elif not world.is_agent_commitment_target_valid(data):
+			_commitment_emergency_cancel("invalid_target")
+
+	if data.current_action_commitment_remaining > 0.0:
+		data.current_action_commitment_remaining = maxf(0.0, data.current_action_commitment_remaining - delta)
+		if data.current_action_commitment_remaining <= 0.0:
+			world.clear_hunt_reservation_for_agent(data.id)
+			world.clear_resource_reservation_for_agent(data.id)
+
 	if SimAuditLog.level >= SimAuditLog.Level.FULL:
 		_audit_state_accum += delta
 		while _audit_state_accum >= 1.0:
@@ -111,11 +131,16 @@ func _physics_process(delta: float) -> void:
 				world.get_gather_speed_multiplier(data)
 			)
 
-	# Periodically re-evaluate what to do
+	# Periodically re-evaluate what to do (skipped while action commitment active)
 	action_timer += delta
-	if action_timer >= ACTION_INTERVAL:
+	if _needs_immediate_reeval:
+		_needs_immediate_reeval = false
 		action_timer = 0.0
 		reevaluate_action()
+	elif action_timer >= ACTION_INTERVAL:
+		action_timer = 0.0
+		if data.current_action_commitment_remaining <= 0.0:
+			reevaluate_action()
 
 	tint_timer += delta
 	if tint_timer >= TINT_INTERVAL:
@@ -126,10 +151,26 @@ func _physics_process(delta: float) -> void:
 	move_along_path(delta)
 
 
+func _commitment_emergency_cancel(reason: String) -> void:
+	if data.current_action_commitment_remaining <= 0.0:
+		return
+	data.current_action_commitment_remaining = 0.0
+	world.clear_hunt_reservation_for_agent(data.id)
+	world.clear_resource_reservation_for_agent(data.id)
+	world.log_commitment_override(data.agent_name, data.id, reason)
+	_needs_immediate_reeval = true
+
+
 func reevaluate_action() -> void:
+	if data.current_action != "gather":
+		_gather_progress = 0.0
+	var prev_action: String = data.current_action
+	var prev_target: int = data.current_target_id
 	var choice: Dictionary = UtilityAI.choose_action(data, world)
 	var na: String = choice.action
 	var nt: int = int(choice.target_id)
+	if prev_action == "gather" and prev_target >= 0 and (na != "gather" or nt != prev_target):
+		world.release_resource_reservation_for_agent_on_resource(data.id, prev_target)
 	data.withdraw_kind = str(choice.get("withdraw_kind", "")) if na == "withdraw" else ""
 	if na != data.current_action:
 		_gather_progress = 0.0
@@ -141,10 +182,25 @@ func reevaluate_action() -> void:
 	data.current_action = na
 	data.current_target_id = nt
 
+	if na == "hunt" or na == "build" or na == "craft" or na == "deposit" or na == "withdraw":
+		# Avoid commitment when already in crisis — would cancel next frame and fight utility every tick.
+		if data.hunger >= 20.0 and data.rest >= 15.0:
+			data.current_action_commitment_remaining = WorldManager.ACTION_COMMITMENT_DURATION_SEC
+			if na == "hunt" and nt >= 0:
+				world.reserve_hunt_target(nt, data.id)
+		else:
+			data.current_action_commitment_remaining = 0.0
+			world.clear_hunt_reservation_for_agent(data.id)
+			world.clear_resource_reservation_for_agent(data.id)
+	else:
+		data.current_action_commitment_remaining = 0.0
+		world.clear_hunt_reservation_for_agent(data.id)
+		world.clear_resource_reservation_for_agent(data.id)
+
 	match na:
 		"gather":
-			var pos = world.get_resource_position(nt)
-			if pos != null:
+			var pos: Vector3 = world.get_resource_position(nt)
+			if pos != Vector3.ZERO:
 				nav_agent.target_position = pos
 		"socialize":
 			var pos = world.get_agent_position(nt)
@@ -158,6 +214,8 @@ func reevaluate_action() -> void:
 			var wander_target: Vector3 = global_position + Vector3(
 				randf_range(-10.0, 10.0), 0, randf_range(-10.0, 10.0)
 			)
+			wander_target.y = global_position.y
+			wander_target = world.clamp_position_xz_to_play_area(wander_target)
 			nav_agent.target_position = wander_target
 		"rest", "eat":
 			nav_agent.target_position = global_position
@@ -231,16 +289,24 @@ func execute_current_action(delta: float) -> void:
 		"rest":
 			data.rest = min(100.0, data.rest + delta * 8.0)
 		"gather":
-			if nav_agent.is_navigation_finished():
+			var target_pos: Vector3 = world.get_resource_position(data.current_target_id)
+			var at_target: bool = target_pos != Vector3.ZERO and global_position.distance_to(target_pos) <= 2.5
+			if nav_agent.is_navigation_finished() and at_target:
 				var spd: float = world.get_gather_speed_multiplier(data)
 				_gather_progress += delta * spd
 				if _gather_progress >= 1.0:
 					_gather_progress = 0.0
+					world.log_debug_event(
+						"gather",
+						"agent_at_harvest name=%s apos=(%.1f,%.1f) target=%d" % [data.agent_name, global_position.x, global_position.z, data.current_target_id]
+					)
 					var item: String = world.harvest_resource(data.current_target_id)
 					if item != "none":
 						data.carrying = item
 						data.record_memory("Gathered " + item)
 						world.log_debug_event("gather", "%s gathered %s" % [data.agent_name, item])
+					else:
+						world.clear_resource_reservation_for_agent(data.id)
 		"hunt":
 			if nav_agent.is_navigation_finished():
 				var apos = world.get_animal_position(data.current_target_id)
@@ -271,6 +337,12 @@ func execute_current_action(delta: float) -> void:
 					data.social = min(100.0, data.social + delta * 15.0)
 					other.social = min(100.0, other.social + delta * 15.0)
 					var bump: float = delta * 15.0
+					if (
+						data.faction_id != other.faction_id
+						and not world.is_bandit_agent(data)
+						and not world.is_bandit_agent(other)
+					):
+						bump *= 0.3
 					data.modify_affection(other.id, bump)
 					other.modify_affection(data.id, bump)
 		"build":
